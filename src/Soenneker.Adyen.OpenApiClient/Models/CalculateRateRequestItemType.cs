@@ -23,5 +23,9 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         #pragma warning disable CS1591
         SplitRefund,
         #pragma warning restore CS1591
+        [EnumMember(Value = "mcpDirect")]
+        #pragma warning disable CS1591
+        McpDirect,
+        #pragma warning restore CS1591
     }
 }

@@ -55,6 +55,10 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         #pragma warning disable CS1591
         DisputeDefensePeriodEnded,
         #pragma warning restore CS1591
+        [EnumMember(Value = "DISPUTE_OPENED_WITH_CHARGEBACK")]
+        #pragma warning disable CS1591
+        DisputeOpenedWithChargeback,
+        #pragma warning restore CS1591
         [EnumMember(Value = "EXPIRE")]
         #pragma warning disable CS1591
         Expire,

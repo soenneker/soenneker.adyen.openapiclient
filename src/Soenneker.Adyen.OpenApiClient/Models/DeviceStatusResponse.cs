@@ -19,6 +19,8 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("deviceId") is null) { _explicitNullValueDeviceId = default!; _explicitNullProperties?.Remove("deviceId"); }
             else if (parseNode.GetChildNode("deviceId") is { } nullNodeDeviceId && nullNodeDeviceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeviceId = null;
+            if (parseNode.GetChildNode("lastSeenOnlineAt") is null) { _explicitNullValueLastSeenOnlineAt = default!; _explicitNullProperties?.Remove("lastSeenOnlineAt"); }
+            else if (parseNode.GetChildNode("lastSeenOnlineAt") is { } nullNodeLastSeenOnlineAt && nullNodeLastSeenOnlineAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastSeenOnlineAt = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
         }
@@ -35,6 +37,9 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string DeviceId { get => _explicitNullValueDeviceId; set { _explicitNullValueDeviceId = value; AdditionalData?.Remove("deviceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deviceId"); else _explicitNullProperties?.Remove("deviceId"); } }
         private string _explicitNullValueDeviceId = default!;
 #endif
+        /// <summary>The date and time when the device last had an active cloud connection, in ISO 8601 format. Only returned when the device is **OFFLINE** and we have a record of the device being connected before. </summary>
+        public DateTimeOffset? LastSeenOnlineAt { get => _explicitNullValueLastSeenOnlineAt; set { _explicitNullValueLastSeenOnlineAt = value; AdditionalData?.Remove("lastSeenOnlineAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lastSeenOnlineAt"); else _explicitNullProperties?.Remove("lastSeenOnlineAt"); } }
+        private DateTimeOffset? _explicitNullValueLastSeenOnlineAt = default!;
         /// <summary>Indicates if the device has an active cloud connection. Possible values: * **ONLINE** * **OFFLINE** </summary>
         public global::Soenneker.Adyen.OpenApiClient.Models.DeviceStatusResponseStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.DeviceStatusResponseStatus? _explicitNullValueStatus = default!;
@@ -64,6 +69,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "deviceId", n => { DeviceId = n.GetStringValue(); } },
+                { "lastSeenOnlineAt", n => { LastSeenOnlineAt = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.DeviceStatusResponseStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
             };
         }
@@ -75,6 +81,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("deviceId", DeviceId);
+            writer.WriteDateTimeOffsetValue("lastSeenOnlineAt", LastSeenOnlineAt);
             writer.WriteEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.DeviceStatusResponseStatus>("status", Status);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

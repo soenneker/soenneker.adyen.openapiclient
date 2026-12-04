@@ -21907,7 +21907,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful operation",
+            "description": "OK - the request has succeeded.",
             "content": {
               "application/json": {
                 "schema": {
@@ -21932,8 +21932,20 @@
               }
             }
           },
+          "308": {
+            "description": "Redirection - the resource is located in a different region",
+            "headers": {
+              "Location": {
+                "description": "The URL to redirect the request to the correct region.",
+                "style": "simple",
+                "schema": {
+                  "x-client-original-format": "uri"
+                }
+              }
+            }
+          },
           "401": {
-            "description": "Unauthorized",
+            "description": "Unauthorized - Authentication required.",
             "content": {
               "application/json": {
                 "schema": {
@@ -21955,7 +21967,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden - insufficient permissions to process the request.",
             "content": {
               "application/json": {
                 "schema": {
@@ -22038,6 +22050,18 @@
                 }
               }
             }
+          },
+          "308": {
+            "description": "Redirection - the resource is located in a different region",
+            "headers": {
+              "Location": {
+                "description": "The URL to redirect the request to the correct region.",
+                "style": "simple",
+                "schema": {
+                  "x-client-original-format": "uri"
+                }
+              }
+            }
           }
         },
         "security": [ ],
@@ -22047,7 +22071,7 @@
             "description": "Test environment"
           }
         ],
-        "x-methodName": "sendAsyncDeviceMessageRequest",
+        "x-methodName": "async",
         "x-sortIndex": 2
       }
     },
@@ -22081,7 +22105,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful operation",
+            "description": "OK - the request has succeeded.",
             "content": {
               "application/json": {
                 "schema": {
@@ -22100,8 +22124,20 @@
               }
             }
           },
+          "308": {
+            "description": "Redirection - the resource is located in a different region",
+            "headers": {
+              "Location": {
+                "description": "The URL to redirect the request to the correct region.",
+                "style": "simple",
+                "schema": {
+                  "x-client-original-format": "uri"
+                }
+              }
+            }
+          },
           "401": {
-            "description": "Unauthorized",
+            "description": "Unauthorized - authentication required.",
             "content": {
               "application/json": {
                 "schema": {
@@ -22123,7 +22159,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden - insufficient permissions to process the request.",
             "content": {
               "application/json": {
                 "schema": {
@@ -22205,6 +22241,18 @@
                 }
               }
             }
+          },
+          "308": {
+            "description": "Redirection - the resource is located in a different region",
+            "headers": {
+              "Location": {
+                "description": "The URL to redirect the request to the correct region.",
+                "style": "simple",
+                "schema": {
+                  "x-client-original-format": "uri"
+                }
+              }
+            }
           }
         },
         "security": [ ],
@@ -22214,7 +22262,7 @@
             "description": "Test environment"
           }
         ],
-        "x-methodName": "sendSyncDeviceMessageRequest",
+        "x-methodName": "sync",
         "x-sortIndex": 1
       }
     },
@@ -23220,11 +23268,13 @@
                       "invalidFields": [
                         {
                           "name": "exchangeCalculations[0].sourceAmount.currency",
-                          "message": "The currency is invalid."
+                          "message": "The currency is invalid.",
+                          "value": "EURO"
                         },
                         {
                           "name": "exchangeCalculations[0].sourceAmount.value",
-                          "message": "The value can't be negative."
+                          "message": "The value can't be negative.",
+                          "value": "-100"
                         }
                       ]
                     }
@@ -124440,6 +124490,9 @@
         ]
       },
       "ConnectedDevicesResponse": {
+        "required": [
+          "uniqueDeviceIds"
+        ],
         "type": "object",
         "properties": {
           "uniqueDeviceIds": {
@@ -124500,28 +124553,6 @@
           "url": "https://www.rfc-editor.org/rfc/rfc7807"
         }
       },
-      "CloudDeviceService_v1_InvalidField": {
-        "required": [
-          "message",
-          "name",
-          "value"
-        ],
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "The field that has an invalid value."
-          },
-          "value": {
-            "type": "string",
-            "description": "The invalid value."
-          },
-          "message": {
-            "type": "string",
-            "description": "Description of the validation error."
-          }
-        }
-      },
       "DeviceStatus": {
         "enum": [
           "ONLINE",
@@ -124550,6 +124581,12 @@
             "type": "string",
             "description": "The unique identification of the device. \nThis can be a payment terminal ID in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or an SDK installation ID as used in Mobile solutions. "
           },
+          "lastSeenOnlineAt": {
+            "type": "string",
+            "description": "The date and time when the device last had an active cloud connection, in ISO 8601 format. \nOnly returned when the device is **OFFLINE** and we have a record of the device being connected before. ",
+            "format": "date-time",
+            "example": "2025-11-05T14:32:11.812Z"
+          },
           "status": {
             "allOf": [
               {
@@ -124557,6 +124594,28 @@
               }
             ],
             "description": "Indicates if the device has an active cloud connection. Possible values: \n* **ONLINE** \n* **OFFLINE** "
+          }
+        }
+      },
+      "CloudDeviceService_v1_InvalidField": {
+        "required": [
+          "message",
+          "name",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Description of the validation error."
+          },
+          "name": {
+            "type": "string",
+            "description": "The field that has an invalid value."
+          },
+          "value": {
+            "type": "string",
+            "description": "The invalid value."
           }
         }
       },
@@ -125119,11 +125178,11 @@
         "properties": {
           "currency": {
             "type": "string",
-            "description": "The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes)."
+            "description": "The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes) of the amount."
           },
           "value": {
             "type": "integer",
-            "description": "The amount of the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).",
+            "description": "The numeric value of the amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).",
             "format": "int64"
           }
         }
@@ -125185,58 +125244,6 @@
           }
         },
         "description": "The request parameters required to calculate an amount in a different currency."
-      },
-      "ExchangeSide": {
-        "enum": [
-          "buy",
-          "sell"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "ExchangeSide",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "buy",
-              "name": "Buy"
-            },
-            {
-              "value": "sell",
-              "name": "Sell"
-            }
-          ]
-        }
-      },
-      "RateType": {
-        "enum": [
-          "splitPayment",
-          "balanceConversion",
-          "transfer",
-          "splitRefund"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "RateType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "splitPayment",
-              "name": "SplitPayment"
-            },
-            {
-              "value": "balanceConversion",
-              "name": "BalanceConversion"
-            },
-            {
-              "value": "transfer",
-              "name": "Transfer"
-            },
-            {
-              "value": "splitRefund",
-              "name": "SplitRefund"
-            }
-          ]
-        }
       },
       "CalculateRateResponse": {
         "type": "object",
@@ -125334,6 +125341,27 @@
           "url": "https://www.rfc-editor.org/rfc/rfc7807"
         }
       },
+      "ExchangeSide": {
+        "enum": [
+          "buy",
+          "sell"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ExchangeSide",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "buy",
+              "name": "Buy"
+            },
+            {
+              "value": "sell",
+              "name": "Sell"
+            }
+          ]
+        }
+      },
       "ForeignExchangeService_v1_InvalidField": {
         "required": [
           "message",
@@ -125342,6 +125370,10 @@
         ],
         "type": "object",
         "properties": {
+          "message": {
+            "type": "string",
+            "description": "Description of the validation error."
+          },
           "name": {
             "type": "string",
             "description": "The field that has an invalid value."
@@ -125349,11 +125381,43 @@
           "value": {
             "type": "string",
             "description": "The invalid value."
-          },
-          "message": {
-            "type": "string",
-            "description": "Description of the validation error."
           }
+        }
+      },
+      "RateType": {
+        "enum": [
+          "splitPayment",
+          "balanceConversion",
+          "transfer",
+          "splitRefund",
+          "mcpDirect"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "RateType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "splitPayment",
+              "name": "SplitPayment"
+            },
+            {
+              "value": "balanceConversion",
+              "name": "BalanceConversion"
+            },
+            {
+              "value": "transfer",
+              "name": "Transfer"
+            },
+            {
+              "value": "splitRefund",
+              "name": "SplitRefund"
+            },
+            {
+              "value": "mcpDirect",
+              "name": "McpDirect"
+            }
+          ]
         }
       },
       "ForwardApiNotificationData": {
@@ -193104,6 +193168,25 @@
           "not": { }
         }
       },
+      "DisputeOpenedWithChargebackNotificationRequest": {
+        "type": "object",
+        "properties": {
+          "live": {
+            "type": "string",
+            "description": "Informs about the origin of the notification. The value is **true** when originating from the live environment, **false** for the test environment."
+          },
+          "notificationItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DisputesNotificationRequestItemWrapper"
+            },
+            "description": "A container object for the details included in the notification."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        }
+      },
       "DisputesNotificationAdditionalData": {
         "type": "object",
         "properties": {
@@ -193166,6 +193249,10 @@
           "nofSchemeCode": {
             "type": "string",
             "description": "The card scheme for the Notification of Fraud (NOF)."
+          },
+          "paymentLinkId": {
+            "type": "string",
+            "description": "The ID of the [payment link](https://docs.adyen.com/unified-commerce/pay-by-link/create-payment-links/api). Use this to match the disputed payment with the payment link, if applicable."
           },
           "paymentMethodVariant": {
             "type": "string",
@@ -196600,6 +196687,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -196685,6 +196773,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -196934,6 +197026,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -197019,6 +197112,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -197161,6 +197258,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -197246,6 +197344,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -197425,6 +197527,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -197510,6 +197613,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -197652,6 +197759,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -197737,6 +197845,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -197971,6 +198083,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -198056,6 +198169,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -198229,6 +198346,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -198314,6 +198432,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -198456,6 +198578,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -198541,6 +198664,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -198720,6 +198847,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -198805,6 +198933,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -198964,6 +199096,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -199049,6 +199182,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -199245,6 +199382,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -199330,6 +199468,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -199489,6 +199631,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -199574,6 +199717,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -199716,6 +199863,7 @@
           "CHARGEBACK",
           "CHARGEBACK_REVERSED",
           "DISPUTE_DEFENSE_PERIOD_ENDED",
+          "DISPUTE_OPENED_WITH_CHARGEBACK",
           "EXPIRE",
           "HANDLED_EXTERNALLY",
           "INFORMATION_SUPPLIED",
@@ -199801,6 +199949,10 @@
             {
               "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
               "name": "DisputeDefensePeriodEnded"
+            },
+            {
+              "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+              "name": "DisputeOpenedWithChargeback"
             },
             {
               "value": "EXPIRE",
@@ -224786,6 +224938,42 @@
           ]
         }
       },
+      "post-DISPUTE_OPENED_WITH_CHARGEBACK-dispute_opened_with_chargeback": {
+        "summary": "DISPUTE_OPENED_WITH_CHARGEBACK example",
+        "value": {
+          "live": "true",
+          "notificationItems": [
+            {
+              "NotificationRequestItem": {
+                "additionalData": {
+                  "captureMerchantReference": "YOUR_CAPTURE_MERCHANT_REFERENCE",
+                  "defendable": "true",
+                  "chargebackReasonCode": "4853",
+                  "chargebackSchemeCode": "mc",
+                  "capturePspReference": "Z58FGTKBRCQ2WN27",
+                  "paymentLinkId": "YOUR_PAYMENT_LINK_ID",
+                  "modificationMerchantReferences": "YOUR_MODIFICATION_REFERENCE",
+                  "defensePeriodEndsAt": "2026-08-23T14:34:57+02:00",
+                  "paymentMethodVariant": "mc"
+                },
+                "amount": {
+                  "currency": "EUR",
+                  "value": 1500
+                },
+                "eventCode": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                "eventDate": "2026-07-14T14:34:57+02:00",
+                "merchantAccountCode": "YOUR_MERCHANT_ACCOUNT",
+                "merchantReference": "YOUR_MERCHANT_REFERENCE",
+                "originalReference": "MKR8T9CRT65ZGN15",
+                "paymentMethod": "mc",
+                "pspReference": "QFQTPCQ8HXSKGK82",
+                "reason": "Cardholder dispute - Defective/Not as described",
+                "success": "true"
+              }
+            }
+          ]
+        }
+      },
       "post-EXPIRE-expire": {
         "summary": "EXPIRE example",
         "value": {
@@ -237675,12 +237863,12 @@
             "description": "Live environment for Australia"
           },
           {
-            "url": "https://device-api-live-apse.adyen.com/v1",
-            "description": "Live environment for East Asia"
-          },
-          {
             "url": "https://device-api-live.adyen.com/v1",
             "description": "Live environment for Europe"
+          },
+          {
+            "url": "https://device-api-live-nea.adyen.com/v1",
+            "description": "Live environment for Northeast Asia"
           },
           {
             "url": "https://device-api-live-us.adyen.com/v1",
@@ -243837,6 +244025,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -243922,6 +244111,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -244090,6 +244283,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -244175,6 +244369,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -244317,6 +244515,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -244402,6 +244601,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -244544,6 +244747,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -244629,6 +244833,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -244771,6 +244979,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -244856,6 +245065,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -244998,6 +245211,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -245083,6 +245297,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -245225,6 +245443,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -245310,6 +245529,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -245452,6 +245675,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -245537,6 +245761,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -245679,6 +245907,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -245764,6 +245993,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -245906,6 +246139,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -245991,6 +246225,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -246133,6 +246371,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -246218,6 +246457,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -246360,6 +246603,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -246445,6 +246689,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -246587,6 +246835,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -246672,6 +246921,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -246814,6 +247067,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -246899,6 +247153,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -247041,6 +247299,7 @@
               "CHARGEBACK",
               "CHARGEBACK_REVERSED",
               "DISPUTE_DEFENSE_PERIOD_ENDED",
+              "DISPUTE_OPENED_WITH_CHARGEBACK",
               "EXPIRE",
               "HANDLED_EXTERNALLY",
               "INFORMATION_SUPPLIED",
@@ -247126,6 +247385,10 @@
                 {
                   "value": "DISPUTE_DEFENSE_PERIOD_ENDED",
                   "name": "DisputeDefensePeriodEnded"
+                },
+                {
+                  "value": "DISPUTE_OPENED_WITH_CHARGEBACK",
+                  "name": "DisputeOpenedWithChargeback"
                 },
                 {
                   "value": "EXPIRE",
@@ -252726,6 +252989,47 @@
         ],
         "x-sortIndex": 0,
         "x-methodName": "disputeDefensePeriodEnded"
+      }
+    },
+    "Webhooks_v1_/DISPUTE_OPENED_WITH_CHARGEBACK": {
+      "post": {
+        "tags": [
+          "Dispute"
+        ],
+        "summary": "Dispute process opened with chargeback",
+        "description": "The [dispute process](https://docs.adyen.com/risk-management/understanding-disputes/dispute-process-and-flow#dispute-process) was opened. In rare cases, Adyen receives a **CHARGEBACK** event without a preceding **NOTIFICATION_OF_CHARGEBACK** event. When this happens, we send you a **DISPUTE_OPENED_WITH_CHARGEBACK** webhook message. You should investigate the dispute and, if the dispute is defendable, [supply defense documents](https://docs.adyen.com/risk-management/disputes-api#supply-dispute-defense-documents).",
+        "operationId": "Webhooks_v1_PostDisputeOpenedWithChargeback",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisputeOpenedWithChargebackNotificationRequest"
+              },
+              "examples": {
+                "dispute_opened_with_chargeback": {
+                  "$ref": "#/components/examples/post-DISPUTE_OPENED_WITH_CHARGEBACK-dispute_opened_with_chargeback"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "No Content - webhook events are accepted on the basis of the HTTP status code."
+          }
+        },
+        "security": [
+          {
+            "Webhooks_v1_BasicAuth": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "/"
+          }
+        ],
+        "x-sortIndex": 0,
+        "x-methodName": "disputeProcessOpenedWithChargeback"
       }
     },
     "Webhooks_v1_/EXPIRE": {

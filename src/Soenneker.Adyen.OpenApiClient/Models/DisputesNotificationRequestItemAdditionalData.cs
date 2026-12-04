@@ -50,6 +50,8 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             else if (parseNode.GetChildNode("nofReasonCode") is { } nullNodeNofReasonCode && nullNodeNofReasonCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NofReasonCode = null;
             if (parseNode.GetChildNode("nofSchemeCode") is null) { _explicitNullValueNofSchemeCode = default!; _explicitNullProperties?.Remove("nofSchemeCode"); }
             else if (parseNode.GetChildNode("nofSchemeCode") is { } nullNodeNofSchemeCode && nullNodeNofSchemeCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NofSchemeCode = null;
+            if (parseNode.GetChildNode("paymentLinkId") is null) { _explicitNullValuePaymentLinkId = default!; _explicitNullProperties?.Remove("paymentLinkId"); }
+            else if (parseNode.GetChildNode("paymentLinkId") is { } nullNodePaymentLinkId && nullNodePaymentLinkId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PaymentLinkId = null;
             if (parseNode.GetChildNode("paymentMethodVariant") is null) { _explicitNullValuePaymentMethodVariant = default!; _explicitNullProperties?.Remove("paymentMethodVariant"); }
             else if (parseNode.GetChildNode("paymentMethodVariant") is { } nullNodePaymentMethodVariant && nullNodePaymentMethodVariant.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PaymentMethodVariant = null;
             if (parseNode.GetChildNode("rfiReasonCode") is null) { _explicitNullValueRfiReasonCode = default!; _explicitNullProperties?.Remove("rfiReasonCode"); }
@@ -215,6 +217,16 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string NofSchemeCode { get => _explicitNullValueNofSchemeCode; set { _explicitNullValueNofSchemeCode = value; AdditionalData?.Remove("nofSchemeCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nofSchemeCode"); else _explicitNullProperties?.Remove("nofSchemeCode"); } }
         private string _explicitNullValueNofSchemeCode = default!;
 #endif
+        /// <summary>The ID of the [payment link](https://docs.adyen.com/unified-commerce/pay-by-link/create-payment-links/api). Use this to match the disputed payment with the payment link, if applicable.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PaymentLinkId { get => _explicitNullValuePaymentLinkId; set { _explicitNullValuePaymentLinkId = value; AdditionalData?.Remove("paymentLinkId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("paymentLinkId"); else _explicitNullProperties?.Remove("paymentLinkId"); } }
+        private string? _explicitNullValuePaymentLinkId = default!;
+#nullable restore
+#else
+        public string PaymentLinkId { get => _explicitNullValuePaymentLinkId; set { _explicitNullValuePaymentLinkId = value; AdditionalData?.Remove("paymentLinkId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("paymentLinkId"); else _explicitNullProperties?.Remove("paymentLinkId"); } }
+        private string _explicitNullValuePaymentLinkId = default!;
+#endif
         /// <summary>The Adyen [sub-variant of the payment method](https://docs.adyen.com/development-resources/paymentmethodvariant) used for the payment request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -278,7 +290,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(20)
+            return new Dictionary<string, Action<IParseNode>>(21)
             {
                 { "arn", n => { Arn = n.GetStringValue(); } },
                 { "autoDefended", n => { AutoDefended = n.GetStringValue(); } },
@@ -296,6 +308,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
                 { "modificationMerchantReferences", n => { ModificationMerchantReferences = n.GetStringValue(); } },
                 { "nofReasonCode", n => { NofReasonCode = n.GetStringValue(); } },
                 { "nofSchemeCode", n => { NofSchemeCode = n.GetStringValue(); } },
+                { "paymentLinkId", n => { PaymentLinkId = n.GetStringValue(); } },
                 { "paymentMethodVariant", n => { PaymentMethodVariant = n.GetStringValue(); } },
                 { "rfiReasonCode", n => { RfiReasonCode = n.GetStringValue(); } },
                 { "rfiSchemeCode", n => { RfiSchemeCode = n.GetStringValue(); } },
@@ -325,6 +338,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             writer.WriteStringValue("modificationMerchantReferences", ModificationMerchantReferences);
             writer.WriteStringValue("nofReasonCode", NofReasonCode);
             writer.WriteStringValue("nofSchemeCode", NofSchemeCode);
+            writer.WriteStringValue("paymentLinkId", PaymentLinkId);
             writer.WriteStringValue("paymentMethodVariant", PaymentMethodVariant);
             writer.WriteStringValue("rfiReasonCode", RfiReasonCode);
             writer.WriteStringValue("rfiSchemeCode", RfiSchemeCode);
