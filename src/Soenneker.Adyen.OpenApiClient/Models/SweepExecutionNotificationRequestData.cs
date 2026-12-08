@@ -76,7 +76,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
 #endif
-        /// <summary>The outcome of the sweep execution.Possible results:- **succeeded**: The sweep payout was completed successfully.- **failed**: The sweep payout was not completed due to an error.- **skipped**: The sweep payout was not triggered as expected.</summary>
+        /// <summary>The outcome of the sweep execution.Possible results:- **succeeded**: The sweep payout was completed successfully.- **failed**: The sweep payout was not completed due to an error.</summary>
         public global::Soenneker.Adyen.OpenApiClient.Models.SweepExecutionNotificationDataResult? Result { get => _explicitNullValueResult; set { _explicitNullValueResult = value; AdditionalData?.Remove("result"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("result"); else _explicitNullProperties?.Remove("result"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.SweepExecutionNotificationDataResult? _explicitNullValueResult = default!;
         /// <summary>The resultDetails property</summary>

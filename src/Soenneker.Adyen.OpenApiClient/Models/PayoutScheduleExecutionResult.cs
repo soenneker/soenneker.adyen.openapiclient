@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Adyen.OpenApiClient.Models
 {
-    /// <summary>The status of the payout execution.Possible values:- **succeeded**: The payout was sent successfully.- **failed**: The payout could not be sent because an error occurred.- **skipped**: The payout was not triggered as expected.</summary>
+    /// <summary>The status of the payout execution.Possible values:- **succeeded**: The payout was sent successfully.- **failed**: The payout could not be sent because an error occurred.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PayoutScheduleExecutionResult
     {
@@ -14,10 +14,6 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         [EnumMember(Value = "succeeded")]
         #pragma warning disable CS1591
         Succeeded,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "skipped")]
-        #pragma warning disable CS1591
-        Skipped,
         #pragma warning restore CS1591
     }
 }

@@ -39,7 +39,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
 #endif
-        /// <summary>The status of the payout execution.Possible values:- **succeeded**: The payout was sent successfully.- **failed**: The payout could not be sent because an error occurred.- **skipped**: The payout was not triggered as expected.</summary>
+        /// <summary>The status of the payout execution.Possible values:- **succeeded**: The payout was sent successfully.- **failed**: The payout could not be sent because an error occurred.</summary>
         public global::Soenneker.Adyen.OpenApiClient.Models.PayoutScheduleExecutionResult? Result { get => _explicitNullValueResult; set { _explicitNullValueResult = value; AdditionalData?.Remove("result"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("result"); else _explicitNullProperties?.Remove("result"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.PayoutScheduleExecutionResult? _explicitNullValueResult = default!;
         /// <summary>Contains information about the result of the payout execution.</summary>

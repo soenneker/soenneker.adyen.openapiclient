@@ -111,7 +111,7 @@ namespace Soenneker.Adyen.OpenApiClient.BalancePlatformServiceV2.BalanceAccounts
             /// <summary>The number of items returned per page. By default, the response returns 10 items per page.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.Possible results:- **succeeded**: The sweep payout was completed successfully.- **failed**: The sweep payout was not completed due to an error.- **skipped**: The sweep payout was not triggered as expected.</summary>
+            /// <summary>Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.Possible results:- **succeeded**: The sweep payout was completed successfully.- **failed**: The sweep payout was not completed due to an error.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("results")]
