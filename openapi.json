@@ -95980,6 +95980,10 @@
       },
       "ModificationStatus": {
         "enum": [
+          "adviceAuthAdjustmentAuthorised",
+          "adviceAuthAdjustmentRefused",
+          "adviceAuthorised",
+          "adviceRefused",
           "approvalPending",
           "atmWithdrawal",
           "atmWithdrawalReversalPending",
@@ -96059,6 +96063,22 @@
           "name": "ModificationStatus",
           "modelAsString": false,
           "values": [
+            {
+              "value": "adviceAuthAdjustmentAuthorised",
+              "name": "AdviceAuthAdjustmentAuthorised"
+            },
+            {
+              "value": "adviceAuthAdjustmentRefused",
+              "name": "AdviceAuthAdjustmentRefused"
+            },
+            {
+              "value": "adviceAuthorised",
+              "name": "AdviceAuthorised"
+            },
+            {
+              "value": "adviceRefused",
+              "name": "AdviceRefused"
+            },
             {
               "value": "approvalPending",
               "name": "ApprovalPending"
@@ -97058,6 +97078,10 @@
       },
       "TransferDataStatus": {
         "enum": [
+          "adviceAuthAdjustmentAuthorised",
+          "adviceAuthAdjustmentRefused",
+          "adviceAuthorised",
+          "adviceRefused",
           "approvalPending",
           "atmWithdrawal",
           "atmWithdrawalReversalPending",
@@ -97137,6 +97161,22 @@
           "name": "TransferDataStatus",
           "modelAsString": false,
           "values": [
+            {
+              "value": "adviceAuthAdjustmentAuthorised",
+              "name": "AdviceAuthAdjustmentAuthorised"
+            },
+            {
+              "value": "adviceAuthAdjustmentRefused",
+              "name": "AdviceAuthAdjustmentRefused"
+            },
+            {
+              "value": "adviceAuthorised",
+              "name": "AdviceAuthorised"
+            },
+            {
+              "value": "adviceRefused",
+              "name": "AdviceRefused"
+            },
             {
               "value": "approvalPending",
               "name": "ApprovalPending"
@@ -98082,6 +98122,10 @@
       },
       "BalancePlatformTransferNotification_v4_TransferEventStatus": {
         "enum": [
+          "adviceAuthAdjustmentAuthorised",
+          "adviceAuthAdjustmentRefused",
+          "adviceAuthorised",
+          "adviceRefused",
           "approvalPending",
           "atmWithdrawal",
           "atmWithdrawalReversalPending",
@@ -98161,6 +98205,22 @@
           "name": "TransferEventStatus",
           "modelAsString": false,
           "values": [
+            {
+              "value": "adviceAuthAdjustmentAuthorised",
+              "name": "AdviceAuthAdjustmentAuthorised"
+            },
+            {
+              "value": "adviceAuthAdjustmentRefused",
+              "name": "AdviceAuthAdjustmentRefused"
+            },
+            {
+              "value": "adviceAuthorised",
+              "name": "AdviceAuthorised"
+            },
+            {
+              "value": "adviceRefused",
+              "name": "AdviceRefused"
+            },
             {
               "value": "approvalPending",
               "name": "ApprovalPending"
@@ -185466,6 +185526,10 @@
       },
       "TransferService_v4_ModificationStatus": {
         "enum": [
+          "adviceAuthAdjustmentAuthorised",
+          "adviceAuthAdjustmentRefused",
+          "adviceAuthorised",
+          "adviceRefused",
           "approvalPending",
           "atmWithdrawal",
           "atmWithdrawalReversalPending",
@@ -185545,6 +185609,22 @@
           "name": "ModificationStatus",
           "modelAsString": false,
           "values": [
+            {
+              "value": "adviceAuthAdjustmentAuthorised",
+              "name": "AdviceAuthAdjustmentAuthorised"
+            },
+            {
+              "value": "adviceAuthAdjustmentRefused",
+              "name": "AdviceAuthAdjustmentRefused"
+            },
+            {
+              "value": "adviceAuthorised",
+              "name": "AdviceAuthorised"
+            },
+            {
+              "value": "adviceRefused",
+              "name": "AdviceRefused"
+            },
             {
               "value": "approvalPending",
               "name": "ApprovalPending"
@@ -186617,6 +186697,10 @@
       },
       "TransferStatus": {
         "enum": [
+          "adviceAuthAdjustmentAuthorised",
+          "adviceAuthAdjustmentRefused",
+          "adviceAuthorised",
+          "adviceRefused",
           "approvalPending",
           "atmWithdrawal",
           "atmWithdrawalReversalPending",
@@ -186696,6 +186780,22 @@
           "name": "TransferStatus",
           "modelAsString": false,
           "values": [
+            {
+              "value": "adviceAuthAdjustmentAuthorised",
+              "name": "AdviceAuthAdjustmentAuthorised"
+            },
+            {
+              "value": "adviceAuthAdjustmentRefused",
+              "name": "AdviceAuthAdjustmentRefused"
+            },
+            {
+              "value": "adviceAuthorised",
+              "name": "AdviceAuthorised"
+            },
+            {
+              "value": "adviceRefused",
+              "name": "AdviceRefused"
+            },
             {
               "value": "approvalPending",
               "name": "ApprovalPending"
@@ -187717,6 +187817,10 @@
       },
       "TransferService_v4_TransferDataStatus": {
         "enum": [
+          "adviceAuthAdjustmentAuthorised",
+          "adviceAuthAdjustmentRefused",
+          "adviceAuthorised",
+          "adviceRefused",
           "approvalPending",
           "atmWithdrawal",
           "atmWithdrawalReversalPending",
@@ -187796,6 +187900,22 @@
           "name": "TransferDataStatus",
           "modelAsString": false,
           "values": [
+            {
+              "value": "adviceAuthAdjustmentAuthorised",
+              "name": "AdviceAuthAdjustmentAuthorised"
+            },
+            {
+              "value": "adviceAuthAdjustmentRefused",
+              "name": "AdviceAuthAdjustmentRefused"
+            },
+            {
+              "value": "adviceAuthorised",
+              "name": "AdviceAuthorised"
+            },
+            {
+              "value": "adviceRefused",
+              "name": "AdviceRefused"
+            },
             {
               "value": "approvalPending",
               "name": "ApprovalPending"
@@ -188741,6 +188861,10 @@
       },
       "TransferService_v4_TransferEventStatus": {
         "enum": [
+          "adviceAuthAdjustmentAuthorised",
+          "adviceAuthAdjustmentRefused",
+          "adviceAuthorised",
+          "adviceRefused",
           "approvalPending",
           "atmWithdrawal",
           "atmWithdrawalReversalPending",
@@ -188820,6 +188944,22 @@
           "name": "TransferEventStatus",
           "modelAsString": false,
           "values": [
+            {
+              "value": "adviceAuthAdjustmentAuthorised",
+              "name": "AdviceAuthAdjustmentAuthorised"
+            },
+            {
+              "value": "adviceAuthAdjustmentRefused",
+              "name": "AdviceAuthAdjustmentRefused"
+            },
+            {
+              "value": "adviceAuthorised",
+              "name": "AdviceAuthorised"
+            },
+            {
+              "value": "adviceRefused",
+              "name": "AdviceRefused"
+            },
             {
               "value": "approvalPending",
               "name": "ApprovalPending"

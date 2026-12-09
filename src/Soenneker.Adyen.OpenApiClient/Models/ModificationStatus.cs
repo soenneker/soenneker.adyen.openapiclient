@@ -7,6 +7,22 @@ namespace Soenneker.Adyen.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ModificationStatus
     {
+        [EnumMember(Value = "adviceAuthAdjustmentAuthorised")]
+        #pragma warning disable CS1591
+        AdviceAuthAdjustmentAuthorised,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "adviceAuthAdjustmentRefused")]
+        #pragma warning disable CS1591
+        AdviceAuthAdjustmentRefused,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "adviceAuthorised")]
+        #pragma warning disable CS1591
+        AdviceAuthorised,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "adviceRefused")]
+        #pragma warning disable CS1591
+        AdviceRefused,
+        #pragma warning restore CS1591
         [EnumMember(Value = "approvalPending")]
         #pragma warning disable CS1591
         ApprovalPending,
