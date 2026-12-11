@@ -28,7 +28,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <summary>The total number of nights the room is booked for.* Format: Numeric* Must be a number between 1 and 99* **additionalData key:** `lodging.room[N].numberOfNights`</summary>
         public int? NumberOfNights { get => _explicitNullValueNumberOfNights; set { _explicitNullValueNumberOfNights = value; AdditionalData?.Remove("numberOfNights"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("numberOfNights"); else _explicitNullProperties?.Remove("numberOfNights"); } }
         private int? _explicitNullValueNumberOfNights = default!;
-        /// <summary>Room rate per night, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* **additionalData key:** `lodging.room[N].rate`</summary>
+        /// <summary>Room rate per night, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* Min value: 1* **additionalData key:** `lodging.room[N].rate`</summary>
         public long? Rate { get => _explicitNullValueRate; set { _explicitNullValueRate = value; AdditionalData?.Remove("rate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rate"); else _explicitNullProperties?.Remove("rate"); } }
         private long? _explicitNullValueRate = default!;
         /// <summary>

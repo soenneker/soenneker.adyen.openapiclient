@@ -19,15 +19,21 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("amount") is null) { _explicitNullValueAmount = default!; _explicitNullProperties?.Remove("amount"); }
             else if (parseNode.GetChildNode("amount") is { } nullNodeAmount && nullNodeAmount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Amount = null;
+            if (parseNode.GetChildNode("lineItems") is null) { _explicitNullValueLineItems = default!; _explicitNullProperties?.Remove("lineItems"); }
+            else if (parseNode.GetChildNode("lineItems") is { } nullNodeLineItems && nullNodeLineItems.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LineItems = null;
             if (parseNode.GetChildNode("payable") is null) { _explicitNullValuePayable = default!; _explicitNullProperties?.Remove("payable"); }
             else if (parseNode.GetChildNode("payable") is { } nullNodePayable && nullNodePayable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Payable = null;
+            if (parseNode.GetChildNode("returnUrl") is null) { _explicitNullValueReturnUrl = default!; _explicitNullProperties?.Remove("returnUrl"); }
+            else if (parseNode.GetChildNode("returnUrl") is { } nullNodeReturnUrl && nullNodeReturnUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReturnUrl = null;
             if (parseNode.GetChildNode("sessionData") is null) { _explicitNullValueSessionData = default!; _explicitNullProperties?.Remove("sessionData"); }
             else if (parseNode.GetChildNode("sessionData") is { } nullNodeSessionData && nullNodeSessionData.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionData = null;
+            if (parseNode.GetChildNode("splits") is null) { _explicitNullValueSplits = default!; _explicitNullProperties?.Remove("splits"); }
+            else if (parseNode.GetChildNode("splits") is { } nullNodeSplits && nullNodeSplits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Splits = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The amount to update for the payment session.</summary>
+        /// <summary>The amount to update for the payment session. If you do not include this field, the session keeps its current amount.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Adyen.OpenApiClient.Models.CheckoutSessionPatchSessionRequestAmount? Amount { get => _explicitNullValueAmount; set { _explicitNullValueAmount = value; AdditionalData?.Remove("amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("amount"); else _explicitNullProperties?.Remove("amount"); } }
@@ -37,10 +43,30 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public global::Soenneker.Adyen.OpenApiClient.Models.CheckoutSessionPatchSessionRequestAmount Amount { get => _explicitNullValueAmount; set { _explicitNullValueAmount = value; AdditionalData?.Remove("amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("amount"); else _explicitNullProperties?.Remove("amount"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.CheckoutSessionPatchSessionRequestAmount _explicitNullValueAmount = default!;
 #endif
+        /// <summary>The price and product information about the purchased items. Replaces all line items of the session.* If you do not include this field, or send `null`, the session keeps its current line items.* If you send an empty array, the session&apos;s line items are removed.* Otherwise, the total of the line items must equal the session amount after the update.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchLineItem>? LineItems { get => _explicitNullValueLineItems; set { _explicitNullValueLineItems = value; AdditionalData?.Remove("lineItems"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lineItems"); else _explicitNullProperties?.Remove("lineItems"); } }
+        private List<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchLineItem>? _explicitNullValueLineItems = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchLineItem> LineItems { get => _explicitNullValueLineItems; set { _explicitNullValueLineItems = value; AdditionalData?.Remove("lineItems"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lineItems"); else _explicitNullProperties?.Remove("lineItems"); } }
+        private List<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchLineItem> _explicitNullValueLineItems = default!;
+#endif
         /// <summary>Indicates if the session is payable. If the payment amount is final, set this to **true** to indicate that the session is payable, so that the shopper can proceed to submit the payment. When you set this to **true**, you can no longer update the session.If you set this to **false**, you must make another request to update the session and set this to **true** before the shopper can submit the payment.</summary>
         public bool? Payable { get => _explicitNullValuePayable; set { _explicitNullValuePayable = value; AdditionalData?.Remove("payable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payable"); else _explicitNullProperties?.Remove("payable"); } }
         private bool? _explicitNullValuePayable = default!;
-        /// <summary>The encoded payment session data from the `beforeSubmit` callback from [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&amp;integration=Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&amp;integration=Components#update-the-session-amount).</summary>
+        /// <summary>The URL to return to in case of a redirection. Replaces the session&apos;s `returnUrl`. If you do not include this field, or send `null`, the session keeps its current `returnUrl`. It cannot be removed.The format depends on the channel. * For web, include the protocol `http://` or `https://`. You can also include your own additional query parameters, for example, shopper ID or order reference number.Example: `https://your-company.example.com/checkout?shopperOrder=12xy`* For iOS, use the custom URL for your app. To know more about setting custom URL schemes, refer to the [Apple Developer documentation](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app).Example: `my-app://`* For Android, use a custom URL handled by an Activity on your app. You can configure it with an [intent filter](https://developer.android.com/guide/components/intents-filters).Example: `my-app://your.package.name`If the URL to return to includes non-ASCII characters, like spaces or special letters, URL encode the value.&gt; The URL must not include personally identifiable information (PII), for example name or email address.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ReturnUrl { get => _explicitNullValueReturnUrl; set { _explicitNullValueReturnUrl = value; AdditionalData?.Remove("returnUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("returnUrl"); else _explicitNullProperties?.Remove("returnUrl"); } }
+        private string? _explicitNullValueReturnUrl = default!;
+#nullable restore
+#else
+        public string ReturnUrl { get => _explicitNullValueReturnUrl; set { _explicitNullValueReturnUrl = value; AdditionalData?.Remove("returnUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("returnUrl"); else _explicitNullProperties?.Remove("returnUrl"); } }
+        private string _explicitNullValueReturnUrl = default!;
+#endif
+        /// <summary>For a session that you have not updated: The encoded payment session data from the `beforeSubmit` callback from [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&amp;integration=Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&amp;integration=Components#update-the-session-amount).If you have already updated the session: The `sessionData` returned by your previous update of this session.Each successful update returns a new `sessionData` value. Use it for further updates to the session, and pass it to Drop-in or the Component. Previous `sessionData` can no longer be used to update the session.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SessionData { get => _explicitNullValueSessionData; set { _explicitNullValueSessionData = value; AdditionalData?.Remove("sessionData"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessionData"); else _explicitNullProperties?.Remove("sessionData"); } }
@@ -49,6 +75,16 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 #else
         public string SessionData { get => _explicitNullValueSessionData; set { _explicitNullValueSessionData = value; AdditionalData?.Remove("sessionData"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessionData"); else _explicitNullProperties?.Remove("sessionData"); } }
         private string _explicitNullValueSessionData = default!;
+#endif
+        /// <summary>An array of objects specifying how to split a payment when using [Adyen for Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information), [Classic Platforms integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information), or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the session.* If you do not include this field, or send `null`, the session keeps its current splits.* If you send an empty array, the session&apos;s splits are removed.* Otherwise, the splits are validated against the session amount after the update.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchSplit>? Splits { get => _explicitNullValueSplits; set { _explicitNullValueSplits = value; AdditionalData?.Remove("splits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("splits"); else _explicitNullProperties?.Remove("splits"); } }
+        private List<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchSplit>? _explicitNullValueSplits = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchSplit> Splits { get => _explicitNullValueSplits; set { _explicitNullValueSplits = value; AdditionalData?.Remove("splits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("splits"); else _explicitNullProperties?.Remove("splits"); } }
+        private List<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchSplit> _explicitNullValueSplits = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Adyen.OpenApiClient.Models.CheckoutSessionPatchSessionRequest"/> and sets the default values.
@@ -73,11 +109,14 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "amount", n => { Amount = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.CheckoutSessionPatchSessionRequestAmount>(global::Soenneker.Adyen.OpenApiClient.Models.CheckoutSessionPatchSessionRequestAmount.CreateFromDiscriminatorValue); } },
+                { "lineItems", n => { LineItems = n.GetCollectionOfObjectValues<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchLineItem>(global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchLineItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "payable", n => { Payable = n.GetBoolValue(); } },
+                { "returnUrl", n => { ReturnUrl = n.GetStringValue(); } },
                 { "sessionData", n => { SessionData = n.GetStringValue(); } },
+                { "splits", n => { Splits = n.GetCollectionOfObjectValues<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchSplit>(global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchSplit.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -88,8 +127,11 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.CheckoutSessionPatchSessionRequestAmount>("amount", Amount);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchLineItem>("lineItems", LineItems);
             writer.WriteBoolValue("payable", Payable);
+            writer.WriteStringValue("returnUrl", ReturnUrl);
             writer.WriteStringValue("sessionData", SessionData);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Adyen.OpenApiClient.Models.SessionPatchSplit>("splits", Splits);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

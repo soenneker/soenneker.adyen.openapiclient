@@ -47,7 +47,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string TaxCalculationReference { get => _explicitNullValueTaxCalculationReference; set { _explicitNullValueTaxCalculationReference = value; AdditionalData?.Remove("taxCalculationReference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taxCalculationReference"); else _explicitNullProperties?.Remove("taxCalculationReference"); } }
         private string _explicitNullValueTaxCalculationReference = default!;
 #endif
-        /// <summary>The encrypted and signed token representing the tax calculation. Submit this value as `taxCalculation.taxCalculationToken` in `/payments`.</summary>
+        /// <summary>The encrypted and signed token representing the tax calculation. Submit this value as `taxCalculation.taxCalculationToken` in `/payments`. The token expires 21600 seconds (six hours) after issuance by default. `/payments` rejects expired tokens. Call `/calculateTax` again to obtain a new token.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TaxCalculationToken { get => _explicitNullValueTaxCalculationToken; set { _explicitNullValueTaxCalculationToken = value; AdditionalData?.Remove("taxCalculationToken"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taxCalculationToken"); else _explicitNullProperties?.Remove("taxCalculationToken"); } }

@@ -46,7 +46,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The customer service phone number of the car rental company.* Format: Alphanumeric* maxLength: 17* For US and CA numbers must be 10 characters in length* Must not contain any special characters such as + or -* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `carRental.customerServiceTollFreeNumber`</summary>
+        /// <summary>The customer service phone number of the car rental company.* Format: Alphanumeric* maxLength: 17* For US and CA numbers must be 10 characters in length* Must not contain any special characters such as + or -* Must not end with a space.* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `carRental.customerServiceTollFreeNumber`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CustomerServicePhoneNumber { get => _explicitNullValueCustomerServicePhoneNumber; set { _explicitNullValueCustomerServicePhoneNumber = value; AdditionalData?.Remove("customerServicePhoneNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customerServicePhoneNumber"); else _explicitNullProperties?.Remove("customerServicePhoneNumber"); } }
@@ -72,7 +72,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <summary>Indicates whether the rental rate is daily or weekly.* **additionalData key:** `carRental.rateIndicator`</summary>
         public global::Soenneker.Adyen.OpenApiClient.Models.CarRentalRateType? RateType { get => _explicitNullValueRateType; set { _explicitNullValueRateType = value; AdditionalData?.Remove("rateType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rateType"); else _explicitNullProperties?.Remove("rateType"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.CarRentalRateType? _explicitNullValueRateType = default!;
-        /// <summary>The rental agreement number for the car rental.* Format: ASCII* maxLength: 9 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `carRental.rentalAgreementNumber`</summary>
+        /// <summary>The rental agreement number for the car rental.* Format: ASCII* minLength: 1 character* maxLength: 9 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `carRental.rentalAgreementNumber`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RentalAgreementNumber { get => _explicitNullValueRentalAgreementNumber; set { _explicitNullValueRentalAgreementNumber = value; AdditionalData?.Remove("rentalAgreementNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rentalAgreementNumber"); else _explicitNullProperties?.Remove("rentalAgreementNumber"); } }
@@ -82,7 +82,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string RentalAgreementNumber { get => _explicitNullValueRentalAgreementNumber; set { _explicitNullValueRentalAgreementNumber = value; AdditionalData?.Remove("rentalAgreementNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rentalAgreementNumber"); else _explicitNullProperties?.Remove("rentalAgreementNumber"); } }
         private string _explicitNullValueRentalAgreementNumber = default!;
 #endif
-        /// <summary>The classification of the rental car.* Format: Alphanumeric* maxLength: 4 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `carRental.rentalClassId`</summary>
+        /// <summary>The classification of the rental car.* Format: Alphanumeric* minLength: 4 characters* maxLength: 4 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `carRental.rentalClassId`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RentalClassId { get => _explicitNullValueRentalClassId; set { _explicitNullValueRentalClassId = value; AdditionalData?.Remove("rentalClassId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rentalClassId"); else _explicitNullProperties?.Remove("rentalClassId"); } }
@@ -92,10 +92,10 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string RentalClassId { get => _explicitNullValueRentalClassId; set { _explicitNullValueRentalClassId = value; AdditionalData?.Remove("rentalClassId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rentalClassId"); else _explicitNullProperties?.Remove("rentalClassId"); } }
         private string _explicitNullValueRentalClassId = default!;
 #endif
-        /// <summary>The number of days the car is rented for.* Format: Numeric* Max value: 9999* **additionalData key:** `carRental.daysRented`</summary>
+        /// <summary>The number of days the car is rented for.* Format: Numeric* Min value: 1* Max value: 9999* **additionalData key:** `carRental.daysRented`</summary>
         public int? RentalDays { get => _explicitNullValueRentalDays; set { _explicitNullValueRentalDays = value; AdditionalData?.Remove("rentalDays"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rentalDays"); else _explicitNullProperties?.Remove("rentalDays"); } }
         private int? _explicitNullValueRentalDays = default!;
-        /// <summary>Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* Frequency of the rental rate is specified in the rateType field.* **additionalData key:** `carRental.rate`</summary>
+        /// <summary>Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* Min value: 1* Frequency of the rental rate is specified in the rateType field.* **additionalData key:** `carRental.rate`</summary>
         public long? RentalRate { get => _explicitNullValueRentalRate; set { _explicitNullValueRentalRate = value; AdditionalData?.Remove("rentalRate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rentalRate"); else _explicitNullProperties?.Remove("rentalRate"); } }
         private long? _explicitNullValueRentalRate = default!;
         /// <summary>The rentalSurcharges property</summary>
@@ -108,7 +108,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public global::Soenneker.Adyen.OpenApiClient.Models.RentalSurcharges RentalSurcharges { get => _explicitNullValueRentalSurcharges; set { _explicitNullValueRentalSurcharges = value; AdditionalData?.Remove("rentalSurcharges"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rentalSurcharges"); else _explicitNullProperties?.Remove("rentalSurcharges"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.RentalSurcharges _explicitNullValueRentalSurcharges = default!;
 #endif
-        /// <summary>The name of the person renting the car.* Format: ASCII* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `carRental.renterName`</summary>
+        /// <summary>The name of the person renting the car.* Format: ASCII* minLength: 1 character* maxLength: 40 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `carRental.renterName`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RenterName { get => _explicitNullValueRenterName; set { _explicitNullValueRenterName = value; AdditionalData?.Remove("renterName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("renterName"); else _explicitNullProperties?.Remove("renterName"); } }

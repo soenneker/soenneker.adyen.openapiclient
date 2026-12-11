@@ -21342,7 +21342,7 @@
           "Payments"
         ],
         "summary": "Update a payment session",
-        "description": "Updates an existing payment session with the `sessionId` specified in the path.\n\nYou can update the session's `amount` and `payable` fields. The session can only be updated if it is not yet payable.",
+        "description": "Updates an existing payment session with the `sessionId` specified in the path.\n\nYou can update the following fields of the session:\n\n* `amount`\n* `lineItems`\n* `splits`\n* `returnUrl`\n* `payable`\n\nFields that you do not include keep their current value. `lineItems` and `splits` replace the whole array. Send an empty array to remove them.\n\nThe session can only be updated when you have set it to not payable.\n\nAfter you set `payable` to **true** or after the shopper submits the payment, you can no longer make updates to the session.\n\nThe response contains new `sessionData`. Use it for any further update and pass it to Drop-in or the Component; the previous `sessionData` can no longer be used to update the session. If an update is rejected, the session is unchanged and your current `sessionData` remains valid.",
         "operationId": "CheckoutService_v72_PatchSessionsSessionId",
         "parameters": [
           {
@@ -21671,7 +21671,7 @@
             }
           },
           "500": {
-            "description": "Internal Server Error - the server could not process the request.",
+            "description": "An internal error happened. No tax token is issued.",
             "content": {
               "application/json": {
                 "schema": {
@@ -102900,11 +102900,11 @@
         "properties": {
           "invoiceNumber": {
             "type": "string",
-            "description": "The reference number for the invoice, issued by the agency.\n* Encoding: ASCII\n* minLength: 1 character\n* maxLength: 6 characters\n* **additionalData key:** `airline.agency_invoice_number`"
+            "description": "The reference number for the invoice, issued by the agency.\n* Encoding: ASCII\n* Format: Alphanumeric (A-Z, a-z, 0-9)\n* minLength: 1 character\n* maxLength: 6 characters\n* **additionalData key:** `airline.agency_invoice_number`"
           },
           "planName": {
             "type": "string",
-            "description": "The two-letter agency plan identifier.\n* Encoding: ASCII\n* minLength: 2 characters\n* maxLength: 2 characters\n* **additionalData key:** `airline.agency_plan_name`"
+            "description": "The two-letter agency plan identifier.\n* Encoding: ASCII\n* Format: Alphanumeric (A-Z, a-z, 0-9)\n* minLength: 2 characters\n* maxLength: 2 characters\n* **additionalData key:** `airline.agency_plan_name`"
           }
         },
         "additionalProperties": {
@@ -102931,19 +102931,19 @@
           },
           "computerizedReservationSystem": {
             "type": "string",
-            "description": " The [CRS](https://en.wikipedia.org/wiki/Computer_reservation_system) used to make the reservation and purchase the ticket.\n* Encoding: ASCII\n* minLength: 4 characters\n* maxLength: 4 characters\n* **additionalData key:** `airline.computerized_reservation_system`"
+            "description": " The [CRS](https://en.wikipedia.org/wiki/Computer_reservation_system) used to make the reservation and purchase the ticket.\n* Encoding: ASCII\n* Format: Alphanumeric (A-Z, a-z, 0-9)\n* minLength: 4 characters\n* maxLength: 4 characters\n* **additionalData key:** `airline.computerized_reservation_system`"
           },
           "customerReferenceNumber": {
             "type": "string",
-            "description": "The alphanumeric customer reference number.\n* Encoding: ASCII\n* maxLength: 20 characters\n* If you send more than 20 characters, the customer reference number is truncated\n* Must not start with a space or be all spaces.\n* **additionalData key:** `airline.customer_reference_number`"
+            "description": "The alphanumeric customer reference number.\n* Encoding: ASCII\n* maxLength: 20 characters\n* If you send more than 20 characters, the customer reference number is truncated\n* Allowed characters: letters, digits, spaces, and `_ - . , ' & = :`\n* Must not start with a space or be all spaces.\n* **additionalData key:** `airline.customer_reference_number`"
           },
           "designatorCode": {
             "type": "string",
-            "description": "The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier.\n* Encoding: ASCII\n* Example: KLM = KL\n* minLength: 2 characters\n* maxLength: 2 characters\n* Must not start with a space or be all spaces.\n* **additionalData key:** `airline.airline_designator_code`"
+            "description": "The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier.\n* Encoding: ASCII\n* Example: KLM = KL\n* minLength: 2 characters\n* maxLength: 2 characters\n* Format: Alphanumeric (A-Z, a-z, 0-9)\n* Must not start with a space or be all spaces.\n* **additionalData key:** `airline.airline_designator_code`"
           },
           "documentType": {
             "type": "string",
-            "description": "A code that identifies the type of item bought. The description of the code can appear on credit card statements.\n* Encoding: ASCII\n* Example: Passenger ticket = 01\n* minLength: 2 characters\n* maxLength: 2 characters\n* **additionalData key:** `airline.document_type`"
+            "description": "A code that identifies the type of item bought. The description of the code can appear on credit card statements.\n* Encoding: ASCII\n* Format: Numeric (0-9)\n* Example: Passenger ticket = 01\n* minLength: 2 characters\n* maxLength: 2 characters\n* **additionalData key:** `airline.document_type`"
           },
           "flightDate": {
             "type": "string",
@@ -102958,7 +102958,7 @@
           },
           "passengerName": {
             "type": "string",
-            "description": "The passenger's name, initials, and title.\n* Format: last name + first name or initials + title\n* Example: *FLYER / MARY MS*\n* minLength: 1 character\n* maxLength: 20 characters\n* If you send more than 20 characters, the name is truncated\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.passenger_name`"
+            "description": "The passenger's name, initials, and title.\n* Format: last name + first name or initials + title\n* Example: *FLYER / MARY MS*\n* minLength: 1 character\n* maxLength: 49 characters\n* The name is truncated to 20 characters for Visa clearing.\n* Allowed characters: letters, digits, spaces, and `' ’ . _ * / \\ , : & -`\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.passenger_name`"
           },
           "passengers": {
             "type": "array",
@@ -103060,6 +103060,10 @@
           "merchantIdentifier": {
             "type": "string",
             "description": "Your merchant identifier registered with Apple Pay.\n\nUse the value of the `configuration.merchantId` field from the [`/paymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/post/paymentMethods) response."
+          },
+          "validationURL": {
+            "type": "string",
+            "description": "The `validationURL` from the Apple Pay [`onvalidatemerchant`](https://developer.apple.com/documentation/applepayontheweb/applepaysession/onvalidatemerchant) event. Adyen uses it to select the Apple Pay gateway for the merchant session, for example the China gateway for China UnionPay (CUP) Apple Pay.\n\nIf omitted, the global Apple Pay gateway is used."
           }
         },
         "additionalProperties": {
@@ -103635,7 +103639,7 @@
         "properties": {
           "customerServicePhoneNumber": {
             "type": "string",
-            "description": "The customer service phone number of the car rental company.\n* Format: Alphanumeric\n* maxLength: 17\n* For US and CA numbers must be 10 characters in length\n* Must not contain any special characters such as + or -\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.customerServiceTollFreeNumber`"
+            "description": "The customer service phone number of the car rental company.\n* Format: Alphanumeric\n* maxLength: 17\n* For US and CA numbers must be 10 characters in length\n* Must not contain any special characters such as + or -\n* Must not end with a space.\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.customerServiceTollFreeNumber`"
           },
           "noShow": {
             "type": "boolean",
@@ -103649,20 +103653,20 @@
           },
           "rentalAgreementNumber": {
             "type": "string",
-            "description": "The rental agreement number for the car rental.\n* Format: ASCII\n* maxLength: 9 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.rentalAgreementNumber`"
+            "description": "The rental agreement number for the car rental.\n* Format: ASCII\n* minLength: 1 character\n* maxLength: 9 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.rentalAgreementNumber`"
           },
           "rentalClassId": {
             "type": "string",
-            "description": "The classification of the rental car.\n* Format: Alphanumeric\n* maxLength: 4 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.rentalClassId`"
+            "description": "The classification of the rental car.\n* Format: Alphanumeric\n* minLength: 4 characters\n* maxLength: 4 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.rentalClassId`"
           },
           "rentalDays": {
             "type": "integer",
-            "description": "The number of days the car is rented for.\n* Format: Numeric\n* Max value: 9999\n* **additionalData key:** `carRental.daysRented`",
+            "description": "The number of days the car is rented for.\n* Format: Numeric\n* Min value: 1\n* Max value: 9999\n* **additionalData key:** `carRental.daysRented`",
             "format": "int32"
           },
           "rentalRate": {
             "type": "integer",
-            "description": "Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Frequency of the rental rate is specified in the rateType field.\n* **additionalData key:** `carRental.rate`",
+            "description": "Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Min value: 1\n* Frequency of the rental rate is specified in the rateType field.\n* **additionalData key:** `carRental.rate`",
             "format": "int64"
           },
           "rentalSurcharges": {
@@ -103670,7 +103674,7 @@
           },
           "renterName": {
             "type": "string",
-            "description": "The name of the person renting the car.\n* Format: ASCII\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.renterName`"
+            "description": "The name of the person renting the car.\n* Format: ASCII\n* minLength: 1 character\n* maxLength: 40 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.renterName`"
           },
           "returnInfo": {
             "$ref": "#/components/schemas/ReturnInfo"
@@ -105350,15 +105354,15 @@
         "properties": {
           "countryCode": {
             "type": "string",
-            "description": "The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or three-letter [ISO 3166-1 alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address.\n* Encoding: ASCII\n* Min length: 2 characters\n* Max length: 3 characters\n* **additionalData key:** `enhancedSchemeData.destinationCountryCode`"
+            "description": "The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or three-letter [ISO 3166-1 alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address.\n* Encoding: ASCII\n* Min length: 2 characters\n* Max length: 3 characters\n* Must contain only uppercase letters (A-Z).\n* **additionalData key:** `enhancedSchemeData.destinationCountryCode`"
           },
           "postalCode": {
             "type": "string",
-            "description": "The postal code of the destination address.\n* Encoding: ASCII\n* Max length: 10 characters\n* Must not start with a space.\n* For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000.\n* For Canada, it must be in 6 digits format. For example, M4B 1G5.\n* **additionalData key:** `enhancedSchemeData.destinationPostalCode`"
+            "description": "The postal code of the destination address.\n* Encoding: ASCII\n* Max length: 10 characters\n* Must not start with a space.\n* For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000.\n* For Canada, it must be in 6 digits format. For example, M4B 1G5.\n* Must not be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `enhancedSchemeData.destinationPostalCode`"
           },
           "stateOrProvince": {
             "type": "string",
-            "description": "The state or province code of the destination address.\n* Encoding: ASCII\n* Max length: 3 characters\n* Must not start with a space.\n* **additionalData key:** `enhancedSchemeData.destinationStateProvinceCode`"
+            "description": "The state or province code of the destination address.\n* Encoding: ASCII\n* Max length: 3 characters\n* Must not start with a space.\n* Min length: 2 characters\n* Must contain only uppercase letters (A-Z).\n* **additionalData key:** `enhancedSchemeData.destinationStateProvinceCode`"
           }
         },
         "additionalProperties": {
@@ -105917,12 +105921,12 @@
         "properties": {
           "cashAdvances": {
             "type": "integer",
-            "description": "The folio cash advances, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* **additionalData key:** `lodging.folioCashAdvances`",
+            "description": "The folio cash advances, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Must not be negative.\n* **additionalData key:** `lodging.folioCashAdvances`",
             "format": "int64"
           },
           "number": {
             "type": "string",
-            "description": "The card acceptor's internal invoice or billing ID reference number.\n* Format: Alphanumeric\n* Must not start with a space\n* Must not contain any special characters\n* Must not be all zeros.\n* **additionalData key:** `lodging.folioNumber`"
+            "description": "The card acceptor's internal invoice or billing ID reference number.\n* Format: Alphanumeric\n* Max length: 25 characters\n* Must not start with a space\n* Must not contain any special characters\n* Must not be all zeros.\n* **additionalData key:** `lodging.folioNumber`"
           }
         },
         "additionalProperties": {
@@ -106190,7 +106194,7 @@
           },
           "totalHealthcareValue": {
             "type": "integer",
-            "description": "The total healthcare amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000",
+            "description": "The total healthcare amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Min value: 1\n* Must not be less than the sum of the positive values of prescriptionValue, visionPrescriptionValue, dentalValue, and otherMedicalValue. Zero and negative sub-amounts do not contribute to this sum.\n* Must not exceed the payment amount.",
             "format": "int64"
           },
           "visionPrescriptionValue": {
@@ -106351,7 +106355,7 @@
           },
           "productCode": {
             "type": "string",
-            "description": "The product code. Must be a unique product code associated with the item or service. This can be your unique code for the item, or the manufacturer's product code. \n* Encoding: ASCII.\n* Max length: 12 characters\n* **additionalData key:** `enhancedSchemeData.itemDetailLine[N].productCode`"
+            "description": "The product code. Must be a unique product code associated with the item or service. This can be your unique code for the item, or the manufacturer's product code. \n* Encoding: ASCII.\n* Max length: 12 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `enhancedSchemeData.itemDetailLine[N].productCode`"
           },
           "quantity": {
             "type": "integer",
@@ -106365,7 +106369,7 @@
           },
           "unitOfMeasure": {
             "type": "string",
-            "description": "The unit of measurement for an item.\n* Encoding: ASCII\n* Max length: 3 characters\n* **additionalData key:** `enhancedSchemeData.itemDetailLine[N].unitOfMeasure`"
+            "description": "The unit of measurement for an item.\n* Encoding: ASCII\n* Max length: 3 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `enhancedSchemeData.itemDetailLine[N].unitOfMeasure`"
           },
           "unitPrice": {
             "type": "integer",
@@ -106382,11 +106386,11 @@
         "properties": {
           "carrierCode": {
             "type": "string",
-            "description": "The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier.\nThis field is required if the airline data includes leg details.\n* Example: KLM = KL\n* minLength: 2 characters\n* maxLength: 2 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.leg[N].carrier_code`"
+            "description": "The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier.\nThis field is required if the airline data includes leg details.\n* Example: KLM = KL\n* Format: Alphanumeric (A-Z, a-z, 0-9)\n* minLength: 2 characters\n* maxLength: 2 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.leg[N].carrier_code`"
           },
           "classOfTravel": {
             "type": "string",
-            "description": "A one-letter travel class identifier.\n The following are common:\n * F: first class\n* J: business class\n* Y: economy class\n* W: premium economy\n\n* Encoding: ASCII\n* minLength: 1 character\n* maxLength: 1 character\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.leg[N].class_of_travel`"
+            "description": "A one-letter travel class identifier.\n The following are common:\n * F: first class\n* J: business class\n* Y: economy class\n* W: premium economy\n\n* Encoding: ASCII\n* Must contain only letters (A-Z, a-z).\n* minLength: 1 character\n* maxLength: 1 character\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.leg[N].class_of_travel`"
           },
           "dateOfTravel": {
             "type": "string",
@@ -106395,7 +106399,7 @@
           },
           "departureAirportCode": {
             "type": "string",
-            "description": "The [IATA](https://www.iata.org/services/pages/codes.aspx) three-letter airport code of the departure airport.\nThis field is required if the airline data includes leg details.\n\n* Encoding: ASCII\n* Example: Amsterdam = AMS\n* minLength: 3 characters\n* maxLength: 3 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.leg[N].depart_airport`"
+            "description": "The [IATA](https://www.iata.org/services/pages/codes.aspx) three-letter airport code of the departure airport.\nThis field is required if the airline data includes leg details.\n\n* Encoding: ASCII\n* Example: Amsterdam = AMS\n* Must contain only letters (A-Z, a-z).\n* minLength: 3 characters\n* maxLength: 3 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.leg[N].depart_airport`"
           },
           "departureTax": {
             "type": "integer",
@@ -106404,7 +106408,7 @@
           },
           "destinationAirportCode": {
             "type": "string",
-            "description": "The [IATA](https://www.iata.org/services/pages/codes.aspx) 3-letter airport code of the destination airport.\nThis field is required if the airline data includes leg details.\n* Example: Amsterdam = AMS\n* Encoding: ASCII\n* minLength: 3 characters\n* maxLength: 3 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.leg[N].destination_code`"
+            "description": "The [IATA](https://www.iata.org/services/pages/codes.aspx) 3-letter airport code of the destination airport.\nThis field is required if the airline data includes leg details.\n* Example: Amsterdam = AMS\n* Encoding: ASCII\n* Must contain only letters (A-Z, a-z).\n* minLength: 3 characters\n* maxLength: 3 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.leg[N].destination_code`"
           },
           "fareBasisCode": {
             "type": "string",
@@ -106412,7 +106416,7 @@
           },
           "flightNumber": {
             "type": "string",
-            "description": "The flight identifier.\n* minLength: 1 character\n* maxLength: 5 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.leg[N].flight_number`"
+            "description": "The flight identifier.\n* Format: Alphanumeric (A-Z, a-z, 0-9)\n* minLength: 1 character\n* maxLength: 5 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.leg[N].flight_number`"
           },
           "stopOverCode": {
             "type": "string",
@@ -106462,7 +106466,7 @@
           },
           "shipFromPostalCode": {
             "type": "string",
-            "description": "The postal code of the address where the item is shipped from.\n* Encoding: ASCII\n* Max length: 10 characters\n* For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000.\n* For Canada, it must be in 6 digits format. For example, M4B 1G5.\n* **additionalData key:** `enhancedSchemeData.shipFromPostalCode`"
+            "description": "The postal code of the address where the item is shipped from.\n* Encoding: ASCII\n* Max length: 10 characters\n* For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000.\n* For Canada, it must be in 6 digits format. For example, M4B 1G5.\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `enhancedSchemeData.shipFromPostalCode`"
           },
           "totalTaxAmount": {
             "type": "integer",
@@ -106646,7 +106650,7 @@
           },
           "customerServicePhoneNumber": {
             "type": "string",
-            "description": "The toll-free phone number for the lodging customer service.\n* Format: Alphanumeric\n* For US and CA numbers must be 10 characters in length\n* Must not start with a space\n* Must not contain any special characters such as + or -\n* Must not be all zeros.\n* **additionalData key:** `lodging.customerServiceTollFreeNumber`"
+            "description": "The toll-free phone number for the lodging customer service.\n* Format: Alphanumeric\n* Max length: 17 characters\n* For US and CA numbers must be 10 characters in length\n* Must not start or end with a space, or be all spaces\n* Must not contain any special characters such as + or -\n* Must not be all zeros.\n* **additionalData key:** `lodging.customerServiceTollFreeNumber`"
           },
           "fireSafetyCompliance": {
             "type": "boolean",
@@ -106662,7 +106666,7 @@
           },
           "foodBeverageCharges": {
             "type": "integer",
-            "description": "Any charges for food and beverages associated with the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* **additionalData key:** `lodging.foodBeverageCharges`",
+            "description": "Any charges for food and beverages associated with the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Must not be negative.\n* **additionalData key:** `lodging.foodBeverageCharges`",
             "format": "int64"
           },
           "lodgingChargeType": {
@@ -106674,32 +106678,32 @@
           },
           "prepaidExpenses": {
             "type": "integer",
-            "description": "The prepaid expenses for the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* **additionalData key:** `lodging.prepaidExpenses`",
+            "description": "The prepaid expenses for the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Must not be negative.\n* **additionalData key:** `lodging.prepaidExpenses`",
             "format": "int64"
           },
           "propertyPhoneNumber": {
             "type": "string",
-            "description": "The lodging property location's phone number.\n* Format: Alphanumeric\n* Min length: 10 characters\n* For US and CA numbers must be 10 characters in length\n* Must not start with a space\n* Must not contain any special characters such as + or -\n* Must not be all zeros.\n* **additionalData key:** `lodging.propertyPhoneNumber`"
+            "description": "The lodging property location's phone number.\n* Format: Alphanumeric\n* Min length: 10 characters\n* Max length: 17 characters\n* For US and CA numbers must be 10 characters in length\n* Must not start or end with a space, or be all spaces\n* Must not contain any special characters such as + or -\n* Must not be all zeros.\n* **additionalData key:** `lodging.propertyPhoneNumber`"
           },
           "renterName": {
             "type": "string",
-            "description": "The name of the person renting the room.\n* Format: ASCII\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `lodging.renterName`"
+            "description": "The name of the person renting the room.\n* Format: ASCII\n* Min length: 1 character\n* Max length: 40 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `lodging.renterName`"
           },
           "rooms": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Room"
             },
-            "description": "The list of rooms booked."
+            "description": "The list of rooms booked.\n* Maximum number of rooms: 100"
           },
           "totalRoomTax": {
             "type": "integer",
-            "description": "The total room tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* **additionalData key:** `lodging.totalRoomTax`",
+            "description": "The total room tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Must not be negative.\n* **additionalData key:** `lodging.totalRoomTax`",
             "format": "int64"
           },
           "totalTax": {
             "type": "integer",
-            "description": "The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* **additionalData key:** `lodging.totalTax`",
+            "description": "The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Must not be negative.\n* **additionalData key:** `lodging.totalTax`",
             "format": "int64"
           }
         },
@@ -106914,11 +106918,11 @@
           },
           "firstName": {
             "type": "string",
-            "description": "The passenger's first name.\n> This field is required if the airline data includes passenger details or leg details.\n* Encoding: ASCII\n* **additionalData key:** `airline.passenger[N].first_name`"
+            "description": "The passenger's first name.\n> This field is required if the airline data includes passenger details or leg details.\n* Encoding: UTF-8\n* minLength: 1 character\n* maxLength: 49 characters\n* Allowed characters: letters, digits, spaces, and `' ’ . _ * / \\ , : & -`\n* **additionalData key:** `airline.passenger[N].first_name`"
           },
           "lastName": {
             "type": "string",
-            "description": "The passenger's last name.\n> This field is required if the airline data includes passenger details or leg details.\n* Encoding: ASCII\n* **additionalData key:** `airline.passenger[N].last_name`"
+            "description": "The passenger's last name.\n> This field is required if the airline data includes passenger details or leg details.\n* Encoding: UTF-8\n* minLength: 1 character\n* maxLength: 49 characters\n* Allowed characters: letters, digits, spaces, and `' ’ . _ * / \\ , : & -`\n* **additionalData key:** `airline.passenger[N].last_name`"
           },
           "phoneNumber": {
             "type": "string",
@@ -106926,7 +106930,7 @@
           },
           "travellerType": {
             "type": "string",
-            "description": "The IATA passenger type code (PTC).\n* Encoding: ASCII\n* minLength: 3 characters\n* maxLength: 6 characters\n* **additionalData key:** `airline.passenger[N].traveller_type`"
+            "description": "The IATA passenger type code (PTC).\n* Encoding: ASCII\n* Format: Alphanumeric (A-Z, a-z, 0-9)\n* minLength: 3 characters\n* maxLength: 6 characters\n* **additionalData key:** `airline.passenger[N].traveller_type`"
           }
         },
         "additionalProperties": {
@@ -108249,9 +108253,21 @@
             "type": "string",
             "description": "The name of the card holder."
           },
+          "networkTxReference": {
+            "type": "string",
+            "description": "The network transaction reference associated with the stored payment method.",
+            "x-addedInVersion": "72"
+          },
           "number": {
             "type": "string",
             "description": "The card number. Only collect raw card data if you are [fully PCI compliant](https://docs.adyen.com/development-resources/pci-dss-compliance-guide)."
+          },
+          "transactionLinkId": {
+            "maxLength": 22,
+            "minLength": 22,
+            "type": "string",
+            "description": "The Mastercard transaction link ID from the original transaction. Send the value exactly as you received it. Must be 22 printable ASCII characters.\n\nThis parameter is ignored if:\n\n * The payment method is not Mastercard.\n\n * The value has an invalid format.\n\n * `networkTxReference` is missing or invalid.",
+            "x-addedInVersion": "72"
           },
           "type": {
             "type": "string",
@@ -109450,11 +109466,11 @@
         "properties": {
           "city": {
             "type": "string",
-            "description": "The city where the car is rented.\n* Format: ASCII\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.locationCity`"
+            "description": "The city where the car is rented.\n* Format: ASCII\n* maxLength: 18 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.locationCity`"
           },
           "countryCode": {
             "type": "string",
-            "description": "The country where the car is rented, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format.\n* maxLength: 2 characters\n* **additionalData key:** `carRental.locationCountry`"
+            "description": "The country where the car is rented, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format.\n* minLength: 2 characters\n* maxLength: 2 characters\n* Must contain only letters (A-Z, a-z).\n* **additionalData key:** `carRental.locationCountry`"
           },
           "date": {
             "type": "string",
@@ -109463,7 +109479,7 @@
           },
           "stateOrProvince": {
             "type": "string",
-            "description": "The state or province where the car is rented.\n* maxLength: 3 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.locationStateProvince`"
+            "description": "The state or province where the car is rented.\n* maxLength: 3 characters\n* Must contain only letters (A-Z, a-z).\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.locationStateProvince`"
           }
         },
         "additionalProperties": {
@@ -109615,17 +109631,17 @@
         "properties": {
           "fuel": {
             "type": "integer",
-            "description": "The fuel charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* **additionalData key:** `carRental.fuelCharges`",
+            "description": "The fuel charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Must not be negative.\n* **additionalData key:** `carRental.fuelCharges`",
             "format": "int64"
           },
           "insurance": {
             "type": "integer",
-            "description": "Any insurance charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* **additionalData key:** `carRental.insuranceCharges`",
+            "description": "Any insurance charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Must not be negative.\n* **additionalData key:** `carRental.insuranceCharges`",
             "format": "int64"
           },
           "oneWayDropOff": {
             "type": "integer",
-            "description": "The charge for not returning a car to the original rental location, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* **additionalData key:** `carRental.oneWayDropOffCharges`",
+            "description": "The charge for not returning a car to the original rental location, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Must not be negative.\n* **additionalData key:** `carRental.oneWayDropOffCharges`",
             "format": "int64"
           }
         },
@@ -110181,7 +110197,7 @@
           },
           "countryCode": {
             "type": "string",
-            "description": "The country where the car must be returned, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format.\n* maxLength: 2 characters\n* **additionalData key:** `carRental.returnCountry`"
+            "description": "The country where the car must be returned, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format.\n* minLength: 2 characters\n* maxLength: 2 characters\n* Must contain only letters (A-Z, a-z).\n* **additionalData key:** `carRental.returnCountry`"
           },
           "date": {
             "type": "string",
@@ -110194,7 +110210,7 @@
           },
           "stateOrProvince": {
             "type": "string",
-            "description": "The state or province where the car must be returned.\n* Format: ASCII\n* maxLength: 3 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.returnStateProvince`"
+            "description": "The state or province where the car must be returned.\n* Format: ASCII\n* maxLength: 3 characters\n* Must contain only letters (A-Z, a-z).\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `carRental.returnStateProvince`"
           }
         },
         "additionalProperties": {
@@ -110238,7 +110254,7 @@
           },
           "rate": {
             "type": "integer",
-            "description": "Room rate per night, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* **additionalData key:** `lodging.room[N].rate`",
+            "description": "Room rate per night, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* Min value: 1\n* **additionalData key:** `lodging.room[N].rate`",
             "format": "int64"
           }
         },
@@ -110620,6 +110636,11 @@
             },
             "description": "The supported shopper interactions for this stored payment method."
           },
+          "transactionLinkId": {
+            "type": "string",
+            "description": "The Mastercard transaction link ID associated with the stored payment method. Treat this value as an opaque identifier.",
+            "x-addedInVersion": "72"
+          },
           "type": {
             "type": "string",
             "description": "The type of payment method."
@@ -110806,6 +110827,11 @@
             "description": "Defines a recurring payment type.\nAllowed values:\n* `Subscription` – A transaction for a fixed or variable amount, which follows a fixed schedule.\n* `CardOnFile` – With a card-on-file (CoF) transaction, card details are stored to enable one-click or omnichannel journeys, or simply to streamline the checkout process. Any subscription not following a fixed schedule is also considered a card-on-file transaction.\n* `UnscheduledCardOnFile` – An unscheduled card-on-file (UCoF) transaction is a transaction that occurs on a non-fixed schedule and/or have variable amounts. For example, automatic top-ups when a cardholder's balance drops below a certain amount.",
             "x-addedInVersion": "70"
           },
+          "transactionLinkId": {
+            "type": "string",
+            "description": "The Mastercard transaction link ID associated with the stored card details, from the original transaction.\n\nSend the value exactly as you received it.\n\nYou must also include a valid value in `networkTxReference`.",
+            "x-addedInVersion": "72"
+          },
           "type": {
             "type": "string",
             "description": "The type of payment method."
@@ -110967,7 +110993,7 @@
         "properties": {
           "employeeName": {
             "type": "string",
-            "description": "The name or ID of the person working in a temporary capacity.\n* Format: ASCII\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `enhancedSchemeData.employeeName`"
+            "description": "The name or ID of the person working in a temporary capacity.\n* Format: ASCII\n* Max length: 40 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `enhancedSchemeData.employeeName`"
           },
           "endDate": {
             "type": "string",
@@ -110976,21 +111002,21 @@
           },
           "hourRate": {
             "type": "integer",
-            "description": "The hourly rate for the temporary services, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max value: 10000000000\n* **additionalData key:** `enhancedSchemeData.regularHoursRate`",
+            "description": "The hourly rate for the temporary services, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Min value: 1\n* Max value: 9999999\n* **additionalData key:** `enhancedSchemeData.regularHoursRate`",
             "format": "int32"
           },
           "hoursWorked": {
             "type": "integer",
-            "description": "The number of hours worked during the billing period.\n* Format: Numeric\n* **additionalData key:** `enhancedSchemeData.regularHoursWorked`",
+            "description": "The number of hours worked during the billing period.\n* Format: Numeric\n* Min value: 1\n* Max value: 99999\n* **additionalData key:** `enhancedSchemeData.regularHoursWorked`",
             "format": "int32"
           },
           "jobDescription": {
             "type": "string",
-            "description": "The job description of the person working in a temporary capacity.\n* Format: ASCII\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `enhancedSchemeData.jobDescription`"
+            "description": "The job description of the person working in a temporary capacity.\n* Format: ASCII\n* Max length: 40 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `enhancedSchemeData.jobDescription`"
           },
           "serviceRequestor": {
             "type": "string",
-            "description": "The name of the person requesting the temporary services.\n* Format: ASCII\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `enhancedSchemeData.requestName`"
+            "description": "The name of the person requesting the temporary services.\n* Format: ASCII\n* Max length: 40 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `enhancedSchemeData.requestName`"
           },
           "startDate": {
             "type": "string",
@@ -111683,7 +111709,7 @@
           },
           "number": {
             "type": "string",
-            "description": "The ticket's unique identifier.\n* minLength: 1 character\n* maxLength: 15 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.ticket_number`"
+            "description": "The ticket's unique identifier.\n* Format: Alphanumeric (A-Z, a-z, 0-9)\n* minLength: 1 character\n* maxLength: 15 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.ticket_number`"
           }
         },
         "additionalProperties": {
@@ -111830,11 +111856,11 @@
         "properties": {
           "code": {
             "type": "string",
-            "description": "The unique identifier from IATA or ARC for the travel agency that issues the ticket.\n* Encoding: ASCII\n* minLength: 1 character\n* maxLength: 8 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.travel_agency_code`"
+            "description": "The unique identifier from IATA or ARC for the travel agency that issues the ticket.\n* Encoding: ASCII\n* Format: Alphanumeric (A-Z, a-z, 0-9)\n* minLength: 1 character\n* maxLength: 8 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.travel_agency_code`"
           },
           "name": {
             "type": "string",
-            "description": "The name of the travel agency.\n\n* Encoding: ASCII\n* minLength: 1 character\n* maxLength: 25 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.travel_agency_name`"
+            "description": "The name of the travel agency.\n\n* Encoding: UTF-8\n* minLength: 1 character\n* maxLength: 25 characters\n* Allowed characters: letters, digits, spaces, and `' ’ . _ * / \\ , : & -`\n* Must not start with a space or be all spaces.\n* Must not be all zeros.\n* **additionalData key:** `airline.travel_agency_name`"
           }
         },
         "additionalProperties": {
@@ -111933,7 +111959,7 @@
           },
           "taxCalculationToken": {
             "type": "string",
-            "description": "The encrypted and signed token representing the tax calculation. Submit this value as `taxCalculation.taxCalculationToken` in `/payments`."
+            "description": "The encrypted and signed token representing the tax calculation. Submit this value as `taxCalculation.taxCalculationToken` in `/payments`. The token expires 21600 seconds (six hours) after issuance by default. `/payments` rejects expired tokens. Call `/calculateTax` again to obtain a new token."
           }
         }
       },
@@ -111981,7 +112007,6 @@
       },
       "CheckoutSessionPatchSessionRequest": {
         "required": [
-          "amount",
           "sessionData"
         ],
         "type": "object",
@@ -111992,16 +112017,34 @@
                 "$ref": "#/components/schemas/SessionAmountUpdate"
               }
             ],
-            "description": "The amount to update for the payment session."
+            "description": "The amount to update for the payment session. If you do not include this field, the session keeps its current amount."
+          },
+          "lineItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionPatchLineItem"
+            },
+            "description": "The price and product information about the purchased items. Replaces all line items of the session.\n\n* If you do not include this field, or send `null`, the session keeps its current line items.\n* If you send an empty array, the session's line items are removed.\n* Otherwise, the total of the line items must equal the session amount after the update."
           },
           "payable": {
             "type": "boolean",
             "description": "Indicates if the session is payable. If the payment amount is final, set this to **true** to indicate that the session is payable, so that the shopper can proceed to submit the payment. When you set this to **true**, you can no longer update the session.\n\nIf you set this to **false**, you must make another request to update the session and set this to **true** before the shopper can submit the payment.\n"
           },
+          "returnUrl": {
+            "type": "string",
+            "description": "The URL to return to in case of a redirection. Replaces the session's `returnUrl`. If you do not include this field, or send `null`, the session keeps its current `returnUrl`. It cannot be removed.\n\nThe format depends on the channel. \n* For web, include the protocol `http://` or `https://`. You can also include your own additional query parameters, for example, shopper ID or order reference number.\nExample: `https://your-company.example.com/checkout?shopperOrder=12xy`\n* For iOS, use the custom URL for your app. To know more about setting custom URL schemes, refer to the [Apple Developer documentation](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app).\nExample: `my-app://`\n* For Android, use a custom URL handled by an Activity on your app. You can configure it with an [intent filter](https://developer.android.com/guide/components/intents-filters).\nExample: `my-app://your.package.name`\n\nIf the URL to return to includes non-ASCII characters, like spaces or special letters, URL encode the value.\n> The URL must not include personally identifiable information (PII), for example name or email address."
+          },
           "sessionData": {
             "minLength": 1,
             "type": "string",
-            "description": "The encoded payment session data from the `beforeSubmit` callback from [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Components#update-the-session-amount)."
+            "description": "For a session that you have not updated: The encoded payment session data from the `beforeSubmit` callback from [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Components#update-the-session-amount).\n\nIf you have already updated the session: The `sessionData` returned by your previous update of this session.\n\nEach successful update returns a new `sessionData` value. Use it for further updates to the session, and pass it to Drop-in or the Component. Previous `sessionData` can no longer be used to update the session."
+          },
+          "splits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionPatchSplit"
+            },
+            "description": "An array of objects specifying how to split a payment when using [Adyen for Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information), [Classic Platforms integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information), or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the session.\n\n* If you do not include this field, or send `null`, the session keeps its current splits.\n* If you send an empty array, the session's splits are removed.\n* Otherwise, the splits are validated against the session amount after the update."
           }
         }
       },
@@ -112136,6 +112179,168 @@
           }
         }
       },
+      "SessionPatchLineItem": {
+        "type": "object",
+        "properties": {
+          "amountExcludingTax": {
+            "type": "integer",
+            "description": "The purchase amount of the line item, excluding the tax, in [minor units](https://docs.adyen.com/development-resources/currency-codes/#minor-units).",
+            "format": "int64"
+          },
+          "amountIncludingTax": {
+            "type": "integer",
+            "description": "The purchase amount of the line item, including the tax, in [minor units](https://docs.adyen.com/development-resources/currency-codes/#minor-units).",
+            "format": "int64"
+          },
+          "brand": {
+            "type": "string",
+            "description": "The brand of the item."
+          },
+          "color": {
+            "type": "string",
+            "description": "The color of the item."
+          },
+          "description": {
+            "type": "string",
+            "description": "The description of the line item."
+          },
+          "id": {
+            "type": "string",
+            "description": "Your identifier for the line item."
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "The link to the picture of the purchased item."
+          },
+          "itemCategory": {
+            "type": "string",
+            "description": "The item category, used by the payment methods PayPal and Ratepay."
+          },
+          "manufacturer": {
+            "type": "string",
+            "description": "The manufacturer of the item."
+          },
+          "marketplaceSellerId": {
+            "type": "string",
+            "description": "The marketplace seller id."
+          },
+          "productUrl": {
+            "type": "string",
+            "description": "The link to the purchased item."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "The number of items.",
+            "format": "int64"
+          },
+          "receiverEmail": {
+            "type": "string",
+            "description": "The email associated with the given product in the basket (usually in electronic gift cards)."
+          },
+          "returnShippingCompany": {
+            "type": "string",
+            "description": "The shipping company handling the return of the item."
+          },
+          "returnTrackingNumber": {
+            "type": "string",
+            "description": "The tracking number for the return of the item."
+          },
+          "returnTrackingUri": {
+            "type": "string",
+            "description": "The tracking URI for the return of the item."
+          },
+          "riskCategory": {
+            "type": "string",
+            "description": "An optional, free-text category for the item to be used in the risk evaluation. When provided, Protect uses this value to evaluate custom risk rules."
+          },
+          "shippingCompany": {
+            "type": "string",
+            "description": "The shipping company handling the delivery of the item."
+          },
+          "shippingMethod": {
+            "type": "string",
+            "description": "The shipping method used to deliver the item."
+          },
+          "size": {
+            "type": "string",
+            "description": "The size of the item."
+          },
+          "sku": {
+            "type": "string",
+            "description": "The stock keeping unit."
+          },
+          "taxAmount": {
+            "type": "integer",
+            "description": "The tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes/#minor-units).",
+            "format": "int64"
+          },
+          "taxPercentage": {
+            "type": "integer",
+            "description": "The tax percentage, represented as a [basis point](https://en.wikipedia.org/wiki/Basis_point) integer. For example:\n - **530** for 5.3% (five point three percent) \n - **2100** for 21% (twenty-one percent)",
+            "format": "int64"
+          },
+          "trackingNumber": {
+            "type": "string",
+            "description": "The tracking number for the delivery of the item."
+          },
+          "trackingUri": {
+            "type": "string",
+            "description": "The tracking URI for the delivery of the item."
+          },
+          "upc": {
+            "type": "string",
+            "description": "The Universal Product Code."
+          }
+        }
+      },
+      "SessionPatchSplit": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The unique identifier of the account to which the split amount is booked. Required if `type` is **MarketPlace** or **BalanceAccount**.\n\n* [Classic Platforms integration](https://docs.adyen.com/classic-platforms): The [`accountCode`](https://docs.adyen.com/api-explorer/Account/latest/post/updateAccount#request-accountCode) of the account to which the split amount is booked.\n* [Balance Platform](https://docs.adyen.com/adyen-for-platforms-model): The [`balanceAccountId`](https://docs.adyen.com/api-explorer/balanceplatform/latest/get/balanceAccounts/_id_#path-id) of the account to which the split amount is booked."
+          },
+          "amount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SessionPatchSplitAmount"
+              }
+            ],
+            "description": "The amount of the split item.\n\n* Required for all split types in the [Classic Platforms integration](https://docs.adyen.com/classic-platforms).\n* Required if `type` is **BalanceAccount**, **Commission**, **Surcharge**, **Default**, or **VAT** in your [Balance Platform](https://docs.adyen.com/adyen-for-platforms-model) integration."
+          },
+          "description": {
+            "type": "string",
+            "description": "Your description for the split item."
+          },
+          "reference": {
+            "type": "string",
+            "description": "Your unique reference for the part of the payment booked to the specified `account`.\n\nThis is required if `type` is **MarketPlace** ([Classic Platforms integration](https://docs.adyen.com/classic-platforms)) or **BalanceAccount** ([Balance Platform](https://docs.adyen.com/adyen-for-platforms-model)).\n\nFor the other types, we also recommend providing a **unique** reference so you can reconcile the split and the associated payment in the transaction overview and in the reports."
+          },
+          "type": {
+            "$ref": "#/components/schemas/SessionPatchSplitType"
+          }
+        }
+      },
+      "SessionPatchSplitAmount": {
+        "required": [
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes). By default, this is the original payment currency."
+          },
+          "value": {
+            "type": "integer",
+            "description": "The value of the split amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).",
+            "format": "int64"
+          }
+        }
+      },
       "ShopperIdPaymentMethod": {
         "required": [
           "type"
@@ -112168,7 +112373,9 @@
         "type": "object",
         "properties": {
           "taxCountryCode": {
-            "minLength": 1,
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[a-zA-Z]{2}$",
             "type": "string",
             "description": "The two-letter country code governing the shopper's tax processing, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. Supported value: **IN**."
           },
@@ -112349,6 +112556,27 @@
           ]
         }
       },
+      "TaxVerificationResult": {
+        "enum": [
+          "valid",
+          "invalid"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "TaxVerificationResult",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "valid",
+              "name": "Valid"
+            },
+            {
+              "value": "invalid",
+              "name": "Invalid"
+            }
+          ]
+        }
+      },
       "TaxableAmount": {
         "required": [
           "currency",
@@ -112497,20 +112725,25 @@
         "properties": {
           "reason": {
             "type": "string",
-            "description": "The human-readable reason for an **INVALID** or **UNKNOWN** verification result."
+            "description": "The human-readable reason for an **invalid** verification result."
           },
           "reasonCode": {
             "type": "string",
-            "description": "The code for an unsuccessful verification, if available."
+            "description": "The code for an **invalid** verification result. Current codes include:\n\n* **invalidTaxIdentificationNumberFormat**: the tax identification number format is invalid.\n* **corporateTaxIdentificationNotAllowed**: a corporate tax identification number is not accepted for this merchant account.\n* **invalidTaxIdentificationNumber**: the tax identification number could not be verified as valid.\n* **verificationUnavailable**: the verification service did not return a response.\n* **missingVerifiedDetails**: verification did not return the required verified name or date of birth.\n\nAdditional codes can be introduced. Handle unrecognized codes using the `result` and `reason` fields.\n"
           },
           "result": {
-            "$ref": "#/components/schemas/ResultValue"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaxVerificationResult"
+              }
+            ],
+            "description": "The result of verifying the shopper's tax identification. Possible results for this endpoint:\n\n* **valid**: verification succeeded. The response includes a token and masked tax identification.\n* **invalid**: the tax identification is invalid or its verified details are incomplete. The response includes a `reason` and no token.\n\nWhen verified details are incomplete, `result` is **invalid** and `reasonCode` is **missingVerifiedDetails**.\nThe response does not include `verifiedShopperTaxIdentificationToken` or `verifiedShopperTaxIdentification`.\n"
           },
           "taxVerificationReference": {
             "maxLength": 64,
             "minLength": 8,
             "type": "string",
-            "description": "The unique reference for the verification. Returned only when `result` is **VALID**."
+            "description": "The unique reference for the verification. Returned only when `result` is **valid**."
           },
           "verifiedShopperTaxIdentification": {
             "allOf": [
@@ -112518,11 +112751,11 @@
                 "$ref": "#/components/schemas/VerifiedShopperTaxIdentification"
               }
             ],
-            "description": "The masked representation of the verified tax identification. Returned only when `result` is **VALID**."
+            "description": "The masked representation of the verified tax identification. Returned only when `result` is **valid**."
           },
           "verifiedShopperTaxIdentificationToken": {
             "type": "string",
-            "description": "The encrypted and signed token representing a successful verification. Returned only when `result` is **VALID**. Submit this value as `shopperTaxIdentification.verifiedShopperTaxIdentificationToken` in `/payments` with the same `shopperReference` used for verification."
+            "description": "The encrypted and signed token representing a successful verification. Returned only when `result` is **valid**. Submit this value as `shopperTaxIdentification.verifiedShopperTaxIdentificationToken` in `/payments` with the same `shopperReference` used for verification. The token expires 21600 seconds (six hours) after issuance by default. `/payments` rejects expired tokens. Call `/verifyShopperTaxIdentification` again to obtain a new token."
           }
         }
       },
@@ -115268,6 +115501,29 @@
           ]
         }
       },
+      "ApplePayDetailsSubtype": {
+        "enum": [
+          "express",
+          "sdk"
+        ],
+        "type": "string",
+        "description": "The type of flow to initiate. Set to **express** for the Apple Pay express checkout flow.",
+        "x-addedInVersion": "70",
+        "x-ms-enum": {
+          "name": "ApplePayDetailsSubtype",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "express",
+              "name": "Express"
+            },
+            {
+              "value": "sdk",
+              "name": "Sdk"
+            }
+          ]
+        }
+      },
       "ApplePayDonationsFundingSource": {
         "enum": [
           "credit",
@@ -115291,6 +115547,29 @@
             {
               "value": "prepaid",
               "name": "Prepaid"
+            }
+          ]
+        }
+      },
+      "ApplePayDonationsSubtype": {
+        "enum": [
+          "express",
+          "sdk"
+        ],
+        "type": "string",
+        "description": "The type of flow to initiate. Set to **express** for the Apple Pay express checkout flow.",
+        "x-addedInVersion": "70",
+        "x-ms-enum": {
+          "name": "ApplePayDonationsSubtype",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "express",
+              "name": "Express"
+            },
+            {
+              "value": "sdk",
+              "name": "Sdk"
             }
           ]
         }
@@ -116579,6 +116858,29 @@
           ]
         }
       },
+      "GooglePayDetailsSubtype": {
+        "enum": [
+          "express",
+          "sdk"
+        ],
+        "type": "string",
+        "description": "The type of flow to initiate. Set to **express** for the Google Pay express checkout flow.",
+        "x-addedInVersion": "70",
+        "x-ms-enum": {
+          "name": "GooglePayDetailsSubtype",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "express",
+              "name": "Express"
+            },
+            {
+              "value": "sdk",
+              "name": "Sdk"
+            }
+          ]
+        }
+      },
       "GooglePayDonationsFundingSource": {
         "enum": [
           "credit",
@@ -116602,6 +116904,29 @@
             {
               "value": "prepaid",
               "name": "Prepaid"
+            }
+          ]
+        }
+      },
+      "GooglePayDonationsSubtype": {
+        "enum": [
+          "express",
+          "sdk"
+        ],
+        "type": "string",
+        "description": "The type of flow to initiate. Set to **express** for the Google Pay express checkout flow.",
+        "x-addedInVersion": "70",
+        "x-ms-enum": {
+          "name": "GooglePayDonationsSubtype",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "express",
+              "name": "Express"
+            },
+            {
+              "value": "sdk",
+              "name": "Sdk"
             }
           ]
         }
@@ -117211,6 +117536,29 @@
           ]
         }
       },
+      "PayWithGoogleDetailsSubtype": {
+        "enum": [
+          "express",
+          "sdk"
+        ],
+        "type": "string",
+        "description": "The type of flow to initiate. Set to **express** for the Google Pay express checkout flow.",
+        "x-addedInVersion": "70",
+        "x-ms-enum": {
+          "name": "PayWithGoogleDetailsSubtype",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "express",
+              "name": "Express"
+            },
+            {
+              "value": "sdk",
+              "name": "Sdk"
+            }
+          ]
+        }
+      },
       "PayWithGoogleDonationsFundingSource": {
         "enum": [
           "credit",
@@ -117234,6 +117582,29 @@
             {
               "value": "prepaid",
               "name": "Prepaid"
+            }
+          ]
+        }
+      },
+      "PayWithGoogleDonationsSubtype": {
+        "enum": [
+          "express",
+          "sdk"
+        ],
+        "type": "string",
+        "description": "The type of flow to initiate. Set to **express** for the Google Pay express checkout flow.",
+        "x-addedInVersion": "70",
+        "x-ms-enum": {
+          "name": "PayWithGoogleDonationsSubtype",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "express",
+              "name": "Express"
+            },
+            {
+              "value": "sdk",
+              "name": "Sdk"
             }
           ]
         }
@@ -119280,6 +119651,43 @@
           ]
         }
       },
+      "SessionPatchSplitType": {
+        "enum": [
+          "Default",
+          "PaymentFee",
+          "VAT",
+          "Commission",
+          "MarketPlace",
+          "Verification",
+          "BalanceAccount",
+          "Remainder",
+          "Surcharge",
+          "Tip",
+          "TopUp",
+          "AcquiringFees",
+          "Interchange",
+          "SchemeFee",
+          "AdyenFees",
+          "AdyenCommission",
+          "AdyenMarkup"
+        ],
+        "type": "string",
+        "description": "The part of the payment you want to book to the specified `account`.\n\nPossible values for the [Balance Platform](https://docs.adyen.com/adyen-for-platforms-model):\n* **BalanceAccount**: Books part of the payment (specified in `amount`) to the specified `account`.\n* Transaction fees types that you can book to the specified `account`:\n   * **AcquiringFees**: The aggregated amount of the interchange and scheme fees.\n   * **PaymentFee**: The aggregated amount of all transaction fees.\n   * **AdyenFees**: The aggregated amount of Adyen's commission and markup fees.\n   * **AdyenCommission**: The transaction fees due to Adyen under [blended rates](https://www.adyen.com/knowledge-hub/interchange-fees-explained).\n   * **AdyenMarkup**: The transaction fees due to Adyen under [Interchange ++ pricing](https://www.adyen.com/knowledge-hub/interchange-fees-explained).\n   * **Interchange**: The fees paid to the issuer for each payment made with the card network.\n   * **SchemeFee**: The fees paid to the card scheme for using their network. \n* **Commission**: Your platform's commission on the payment (specified in `amount`), booked to your liable balance account.\n* **Remainder**: The amount left over after a currency conversion, booked to the specified `account`.\n* **Surcharge**: The payment acceptance fee imposed by the card scheme or debit network provider, paid by your user's customer.\n* **TopUp**: Allows you and your users to top up balance accounts using direct debit, card payments, or other payment methods.\n* **VAT**: The value-added tax charged on the payment, booked to your platforms liable balance account.\n* **Default**: In very specific use cases, allows you to book the specified `amount` to the specified `account`. For more information, contact Adyen support.\n\nPossible values for the [Classic Platforms integration](https://docs.adyen.com/classic-platforms): **Commission**, **Default**, **MarketPlace**, **PaymentFee**, **VAT**.",
+        "x-ms-enum": {
+          "name": "SessionPatchSplitType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "Default",
+              "name": "DefaultValue"
+            },
+            {
+              "value": "VAT",
+              "name": "Vat"
+            }
+          ]
+        }
+      },
       "DonationPaymentRequestPaymentMethodOneOf1Variant": {
         "allOf": [
           {
@@ -119322,6 +119730,9 @@
                 "type": "string",
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
+              },
+              "subtype": {
+                "$ref": "#/components/schemas/ApplePayDonationsSubtype"
               },
               "type": {
                 "enum": [
@@ -119581,6 +119992,9 @@
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
               },
+              "subtype": {
+                "$ref": "#/components/schemas/GooglePayDonationsSubtype"
+              },
               "threeDS2SdkVersion": {
                 "maxLength": 12,
                 "type": "string",
@@ -119714,6 +120128,9 @@
                 "type": "string",
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
+              },
+              "subtype": {
+                "$ref": "#/components/schemas/PayWithGoogleDonationsSubtype"
               },
               "threeDS2SdkVersion": {
                 "maxLength": 12,
@@ -120251,6 +120668,9 @@
                 "type": "string",
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
+              },
+              "subtype": {
+                "$ref": "#/components/schemas/ApplePayDetailsSubtype"
               },
               "type": {
                 "enum": [
@@ -121413,6 +121833,9 @@
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
               },
+              "subtype": {
+                "$ref": "#/components/schemas/GooglePayDetailsSubtype"
+              },
               "threeDS2SdkVersion": {
                 "maxLength": 12,
                 "type": "string",
@@ -122309,6 +122732,9 @@
                 "type": "string",
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
+              },
+              "subtype": {
+                "$ref": "#/components/schemas/PayWithGoogleDetailsSubtype"
               },
               "threeDS2SdkVersion": {
                 "maxLength": 12,
@@ -229971,6 +230397,9 @@
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
               },
+              "subtype": {
+                "$ref": "#/components/schemas/ApplePayDetailsSubtype"
+              },
               "type": {
                 "$ref": "#/components/schemas/ApplepayType"
               }
@@ -230014,6 +230443,9 @@
                 "type": "string",
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
+              },
+              "subtype": {
+                "$ref": "#/components/schemas/ApplePayDonationsSubtype"
               },
               "type": {
                 "$ref": "#/components/schemas/ApplepayType"
@@ -231203,6 +231635,9 @@
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
               },
+              "subtype": {
+                "$ref": "#/components/schemas/GooglePayDetailsSubtype"
+              },
               "threeDS2SdkVersion": {
                 "maxLength": 12,
                 "type": "string",
@@ -231255,6 +231690,9 @@
                 "type": "string",
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
+              },
+              "subtype": {
+                "$ref": "#/components/schemas/GooglePayDonationsSubtype"
               },
               "threeDS2SdkVersion": {
                 "maxLength": 12,
@@ -231914,6 +232352,9 @@
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
               },
+              "subtype": {
+                "$ref": "#/components/schemas/PayWithGoogleDetailsSubtype"
+              },
               "threeDS2SdkVersion": {
                 "maxLength": 12,
                 "type": "string",
@@ -231962,6 +232403,9 @@
                 "type": "string",
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
+              },
+              "subtype": {
+                "$ref": "#/components/schemas/PayWithGoogleDonationsSubtype"
               },
               "threeDS2SdkVersion": {
                 "maxLength": 12,
@@ -234764,6 +235208,9 @@
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
               },
+              "subtype": {
+                "$ref": "#/components/schemas/ApplePayDonationsSubtype"
+              },
               "type": {
                 "enum": [
                   "applepay"
@@ -235004,6 +235451,9 @@
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
               },
+              "subtype": {
+                "$ref": "#/components/schemas/GooglePayDonationsSubtype"
+              },
               "threeDS2SdkVersion": {
                 "maxLength": 12,
                 "type": "string",
@@ -235119,6 +235569,9 @@
                 "type": "string",
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
+              },
+              "subtype": {
+                "$ref": "#/components/schemas/PayWithGoogleDonationsSubtype"
               },
               "threeDS2SdkVersion": {
                 "maxLength": 12,
@@ -235527,6 +235980,9 @@
                 "type": "string",
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
+              },
+              "subtype": {
+                "$ref": "#/components/schemas/ApplePayDetailsSubtype"
               },
               "type": {
                 "enum": [
@@ -236227,6 +236683,9 @@
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
               },
+              "subtype": {
+                "$ref": "#/components/schemas/GooglePayDetailsSubtype"
+              },
               "threeDS2SdkVersion": {
                 "maxLength": 12,
                 "type": "string",
@@ -236641,6 +237100,9 @@
                 "type": "string",
                 "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
                 "x-addedInVersion": "49"
+              },
+              "subtype": {
+                "$ref": "#/components/schemas/PayWithGoogleDetailsSubtype"
               },
               "threeDS2SdkVersion": {
                 "maxLength": 12,

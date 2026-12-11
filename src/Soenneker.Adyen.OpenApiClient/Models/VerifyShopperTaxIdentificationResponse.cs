@@ -33,7 +33,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The human-readable reason for an **INVALID** or **UNKNOWN** verification result.</summary>
+        /// <summary>The human-readable reason for an **invalid** verification result.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; AdditionalData?.Remove("reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
@@ -43,7 +43,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; AdditionalData?.Remove("reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
         private string _explicitNullValueReason = default!;
 #endif
-        /// <summary>The code for an unsuccessful verification, if available.</summary>
+        /// <summary>The code for an **invalid** verification result. Current codes include:* **invalidTaxIdentificationNumberFormat**: the tax identification number format is invalid.* **corporateTaxIdentificationNotAllowed**: a corporate tax identification number is not accepted for this merchant account.* **invalidTaxIdentificationNumber**: the tax identification number could not be verified as valid.* **verificationUnavailable**: the verification service did not return a response.* **missingVerifiedDetails**: verification did not return the required verified name or date of birth.Additional codes can be introduced. Handle unrecognized codes using the `result` and `reason` fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ReasonCode { get => _explicitNullValueReasonCode; set { _explicitNullValueReasonCode = value; AdditionalData?.Remove("reasonCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reasonCode"); else _explicitNullProperties?.Remove("reasonCode"); } }
@@ -53,10 +53,10 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string ReasonCode { get => _explicitNullValueReasonCode; set { _explicitNullValueReasonCode = value; AdditionalData?.Remove("reasonCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reasonCode"); else _explicitNullProperties?.Remove("reasonCode"); } }
         private string _explicitNullValueReasonCode = default!;
 #endif
-        /// <summary>The result property</summary>
-        public global::Soenneker.Adyen.OpenApiClient.Models.ResultValue? Result { get => _explicitNullValueResult; set { _explicitNullValueResult = value; AdditionalData?.Remove("result"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("result"); else _explicitNullProperties?.Remove("result"); } }
-        private global::Soenneker.Adyen.OpenApiClient.Models.ResultValue? _explicitNullValueResult = default!;
-        /// <summary>The unique reference for the verification. Returned only when `result` is **VALID**.</summary>
+        /// <summary>The result of verifying the shopper&apos;s tax identification. Possible results for this endpoint:* **valid**: verification succeeded. The response includes a token and masked tax identification.* **invalid**: the tax identification is invalid or its verified details are incomplete. The response includes a `reason` and no token.When verified details are incomplete, `result` is **invalid** and `reasonCode` is **missingVerifiedDetails**.The response does not include `verifiedShopperTaxIdentificationToken` or `verifiedShopperTaxIdentification`.</summary>
+        public global::Soenneker.Adyen.OpenApiClient.Models.VerifyShopperTaxIdentificationResponseResult? Result { get => _explicitNullValueResult; set { _explicitNullValueResult = value; AdditionalData?.Remove("result"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("result"); else _explicitNullProperties?.Remove("result"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.VerifyShopperTaxIdentificationResponseResult? _explicitNullValueResult = default!;
+        /// <summary>The unique reference for the verification. Returned only when `result` is **valid**.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TaxVerificationReference { get => _explicitNullValueTaxVerificationReference; set { _explicitNullValueTaxVerificationReference = value; AdditionalData?.Remove("taxVerificationReference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taxVerificationReference"); else _explicitNullProperties?.Remove("taxVerificationReference"); } }
@@ -66,7 +66,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string TaxVerificationReference { get => _explicitNullValueTaxVerificationReference; set { _explicitNullValueTaxVerificationReference = value; AdditionalData?.Remove("taxVerificationReference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taxVerificationReference"); else _explicitNullProperties?.Remove("taxVerificationReference"); } }
         private string _explicitNullValueTaxVerificationReference = default!;
 #endif
-        /// <summary>The masked representation of the verified tax identification. Returned only when `result` is **VALID**.</summary>
+        /// <summary>The masked representation of the verified tax identification. Returned only when `result` is **valid**.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Adyen.OpenApiClient.Models.VerifyShopperTaxIdentificationResponseVerifiedShopperTaxIdentification? VerifiedShopperTaxIdentification { get => _explicitNullValueVerifiedShopperTaxIdentification; set { _explicitNullValueVerifiedShopperTaxIdentification = value; AdditionalData?.Remove("verifiedShopperTaxIdentification"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("verifiedShopperTaxIdentification"); else _explicitNullProperties?.Remove("verifiedShopperTaxIdentification"); } }
@@ -76,7 +76,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public global::Soenneker.Adyen.OpenApiClient.Models.VerifyShopperTaxIdentificationResponseVerifiedShopperTaxIdentification VerifiedShopperTaxIdentification { get => _explicitNullValueVerifiedShopperTaxIdentification; set { _explicitNullValueVerifiedShopperTaxIdentification = value; AdditionalData?.Remove("verifiedShopperTaxIdentification"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("verifiedShopperTaxIdentification"); else _explicitNullProperties?.Remove("verifiedShopperTaxIdentification"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.VerifyShopperTaxIdentificationResponseVerifiedShopperTaxIdentification _explicitNullValueVerifiedShopperTaxIdentification = default!;
 #endif
-        /// <summary>The encrypted and signed token representing a successful verification. Returned only when `result` is **VALID**. Submit this value as `shopperTaxIdentification.verifiedShopperTaxIdentificationToken` in `/payments` with the same `shopperReference` used for verification.</summary>
+        /// <summary>The encrypted and signed token representing a successful verification. Returned only when `result` is **valid**. Submit this value as `shopperTaxIdentification.verifiedShopperTaxIdentificationToken` in `/payments` with the same `shopperReference` used for verification. The token expires 21600 seconds (six hours) after issuance by default. `/payments` rejects expired tokens. Call `/verifyShopperTaxIdentification` again to obtain a new token.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? VerifiedShopperTaxIdentificationToken { get => _explicitNullValueVerifiedShopperTaxIdentificationToken; set { _explicitNullValueVerifiedShopperTaxIdentificationToken = value; AdditionalData?.Remove("verifiedShopperTaxIdentificationToken"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("verifiedShopperTaxIdentificationToken"); else _explicitNullProperties?.Remove("verifiedShopperTaxIdentificationToken"); } }
@@ -113,7 +113,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             {
                 { "reason", n => { Reason = n.GetStringValue(); } },
                 { "reasonCode", n => { ReasonCode = n.GetStringValue(); } },
-                { "result", n => { var parsed = n.GetEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.ResultValue>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueResult = default; _explicitNullProperties?.Remove("result"); AdditionalData["result"] = unknown; } else { Result = parsed; AdditionalData.Remove("result"); } } },
+                { "result", n => { var parsed = n.GetEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.VerifyShopperTaxIdentificationResponseResult>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueResult = default; _explicitNullProperties?.Remove("result"); AdditionalData["result"] = unknown; } else { Result = parsed; AdditionalData.Remove("result"); } } },
                 { "taxVerificationReference", n => { TaxVerificationReference = n.GetStringValue(); } },
                 { "verifiedShopperTaxIdentification", n => { VerifiedShopperTaxIdentification = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.VerifyShopperTaxIdentificationResponseVerifiedShopperTaxIdentification>(global::Soenneker.Adyen.OpenApiClient.Models.VerifyShopperTaxIdentificationResponseVerifiedShopperTaxIdentification.CreateFromDiscriminatorValue); } },
                 { "verifiedShopperTaxIdentificationToken", n => { VerifiedShopperTaxIdentificationToken = n.GetStringValue(); } },
@@ -128,7 +128,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("reason", Reason);
             writer.WriteStringValue("reasonCode", ReasonCode);
-            writer.WriteEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.ResultValue>("result", Result);
+            writer.WriteEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.VerifyShopperTaxIdentificationResponseResult>("result", Result);
             writer.WriteStringValue("taxVerificationReference", TaxVerificationReference);
             writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.VerifyShopperTaxIdentificationResponseVerifiedShopperTaxIdentification>("verifiedShopperTaxIdentification", VerifiedShopperTaxIdentification);
             writer.WriteStringValue("verifiedShopperTaxIdentificationToken", VerifiedShopperTaxIdentificationToken);

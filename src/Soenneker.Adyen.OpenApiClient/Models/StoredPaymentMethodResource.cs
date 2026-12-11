@@ -65,6 +65,8 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             else if (parseNode.GetChildNode("shopperReference") is { } nullNodeShopperReference && nullNodeShopperReference.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ShopperReference = null;
             if (parseNode.GetChildNode("supportedRecurringProcessingModels") is null) { _explicitNullValueSupportedRecurringProcessingModels = default!; _explicitNullProperties?.Remove("supportedRecurringProcessingModels"); }
             else if (parseNode.GetChildNode("supportedRecurringProcessingModels") is { } nullNodeSupportedRecurringProcessingModels && nullNodeSupportedRecurringProcessingModels.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportedRecurringProcessingModels = null;
+            if (parseNode.GetChildNode("transactionLinkId") is null) { _explicitNullValueTransactionLinkId = default!; _explicitNullProperties?.Remove("transactionLinkId"); }
+            else if (parseNode.GetChildNode("transactionLinkId") is { } nullNodeTransactionLinkId && nullNodeTransactionLinkId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TransactionLinkId = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
         }
@@ -304,6 +306,16 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public List<string> SupportedRecurringProcessingModels { get => _explicitNullValueSupportedRecurringProcessingModels; set { _explicitNullValueSupportedRecurringProcessingModels = value; AdditionalData?.Remove("supportedRecurringProcessingModels"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supportedRecurringProcessingModels"); else _explicitNullProperties?.Remove("supportedRecurringProcessingModels"); } }
         private List<string> _explicitNullValueSupportedRecurringProcessingModels = default!;
 #endif
+        /// <summary>The Mastercard transaction link ID associated with the stored card details, from the original transaction.Send the value exactly as you received it.You must also include a valid value in `networkTxReference`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TransactionLinkId { get => _explicitNullValueTransactionLinkId; set { _explicitNullValueTransactionLinkId = value; AdditionalData?.Remove("transactionLinkId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transactionLinkId"); else _explicitNullProperties?.Remove("transactionLinkId"); } }
+        private string? _explicitNullValueTransactionLinkId = default!;
+#nullable restore
+#else
+        public string TransactionLinkId { get => _explicitNullValueTransactionLinkId; set { _explicitNullValueTransactionLinkId = value; AdditionalData?.Remove("transactionLinkId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transactionLinkId"); else _explicitNullProperties?.Remove("transactionLinkId"); } }
+        private string _explicitNullValueTransactionLinkId = default!;
+#endif
         /// <summary>The type of payment method.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -337,7 +349,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(25)
+            return new Dictionary<string, Action<IParseNode>>(26)
             {
                 { "alias", n => { Alias = n.GetStringValue(); } },
                 { "aliasType", n => { AliasType = n.GetStringValue(); } },
@@ -363,6 +375,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
                 { "shopperEmail", n => { ShopperEmail = n.GetStringValue(); } },
                 { "shopperReference", n => { ShopperReference = n.GetStringValue(); } },
                 { "supportedRecurringProcessingModels", n => { SupportedRecurringProcessingModels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "transactionLinkId", n => { TransactionLinkId = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
         }
@@ -397,6 +410,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             writer.WriteStringValue("shopperEmail", ShopperEmail);
             writer.WriteStringValue("shopperReference", ShopperReference);
             writer.WriteCollectionOfPrimitiveValues<string>("supportedRecurringProcessingModels", SupportedRecurringProcessingModels);
+            writer.WriteStringValue("transactionLinkId", TransactionLinkId);
             writer.WriteStringValue("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

@@ -39,7 +39,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier.This field is required if the airline data includes leg details.* Example: KLM = KL* minLength: 2 characters* maxLength: 2 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.leg[N].carrier_code`</summary>
+        /// <summary>The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier.This field is required if the airline data includes leg details.* Example: KLM = KL* Format: Alphanumeric (A-Z, a-z, 0-9)* minLength: 2 characters* maxLength: 2 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.leg[N].carrier_code`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CarrierCode { get => _explicitNullValueCarrierCode; set { _explicitNullValueCarrierCode = value; AdditionalData?.Remove("carrierCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("carrierCode"); else _explicitNullProperties?.Remove("carrierCode"); } }
@@ -49,7 +49,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string CarrierCode { get => _explicitNullValueCarrierCode; set { _explicitNullValueCarrierCode = value; AdditionalData?.Remove("carrierCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("carrierCode"); else _explicitNullProperties?.Remove("carrierCode"); } }
         private string _explicitNullValueCarrierCode = default!;
 #endif
-        /// <summary>A one-letter travel class identifier. The following are common: * F: first class* J: business class* Y: economy class* W: premium economy* Encoding: ASCII* minLength: 1 character* maxLength: 1 character* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.leg[N].class_of_travel`</summary>
+        /// <summary>A one-letter travel class identifier. The following are common: * F: first class* J: business class* Y: economy class* W: premium economy* Encoding: ASCII* Must contain only letters (A-Z, a-z).* minLength: 1 character* maxLength: 1 character* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.leg[N].class_of_travel`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ClassOfTravel { get => _explicitNullValueClassOfTravel; set { _explicitNullValueClassOfTravel = value; AdditionalData?.Remove("classOfTravel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("classOfTravel"); else _explicitNullProperties?.Remove("classOfTravel"); } }
@@ -62,7 +62,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <summary>Date and time of travel in format `yyyy-MM-ddTHH:mm`.* Use local time of departure airport.* minLength: 16 characters* maxLength: 16 characters* **additionalData key:** `airline.leg[N].date_of_travel`</summary>
         public DateTimeOffset? DateOfTravel { get => _explicitNullValueDateOfTravel; set { _explicitNullValueDateOfTravel = value; AdditionalData?.Remove("dateOfTravel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dateOfTravel"); else _explicitNullProperties?.Remove("dateOfTravel"); } }
         private DateTimeOffset? _explicitNullValueDateOfTravel = default!;
-        /// <summary>The [IATA](https://www.iata.org/services/pages/codes.aspx) three-letter airport code of the departure airport.This field is required if the airline data includes leg details.* Encoding: ASCII* Example: Amsterdam = AMS* minLength: 3 characters* maxLength: 3 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.leg[N].depart_airport`</summary>
+        /// <summary>The [IATA](https://www.iata.org/services/pages/codes.aspx) three-letter airport code of the departure airport.This field is required if the airline data includes leg details.* Encoding: ASCII* Example: Amsterdam = AMS* Must contain only letters (A-Z, a-z).* minLength: 3 characters* maxLength: 3 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.leg[N].depart_airport`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DepartureAirportCode { get => _explicitNullValueDepartureAirportCode; set { _explicitNullValueDepartureAirportCode = value; AdditionalData?.Remove("departureAirportCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("departureAirportCode"); else _explicitNullProperties?.Remove("departureAirportCode"); } }
@@ -75,7 +75,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <summary>The amount of [departure tax](https://en.wikipedia.org/wiki/Departure_tax) charged, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* Encoding: Numeric* minLength: 1* maxLength: 11* Must not be all zeros.* **additionalData key:** `airline.leg[N].depart_tax`</summary>
         public long? DepartureTax { get => _explicitNullValueDepartureTax; set { _explicitNullValueDepartureTax = value; AdditionalData?.Remove("departureTax"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("departureTax"); else _explicitNullProperties?.Remove("departureTax"); } }
         private long? _explicitNullValueDepartureTax = default!;
-        /// <summary>The [IATA](https://www.iata.org/services/pages/codes.aspx) 3-letter airport code of the destination airport.This field is required if the airline data includes leg details.* Example: Amsterdam = AMS* Encoding: ASCII* minLength: 3 characters* maxLength: 3 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.leg[N].destination_code`</summary>
+        /// <summary>The [IATA](https://www.iata.org/services/pages/codes.aspx) 3-letter airport code of the destination airport.This field is required if the airline data includes leg details.* Example: Amsterdam = AMS* Encoding: ASCII* Must contain only letters (A-Z, a-z).* minLength: 3 characters* maxLength: 3 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.leg[N].destination_code`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DestinationAirportCode { get => _explicitNullValueDestinationAirportCode; set { _explicitNullValueDestinationAirportCode = value; AdditionalData?.Remove("destinationAirportCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("destinationAirportCode"); else _explicitNullProperties?.Remove("destinationAirportCode"); } }
@@ -95,7 +95,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string FareBasisCode { get => _explicitNullValueFareBasisCode; set { _explicitNullValueFareBasisCode = value; AdditionalData?.Remove("fareBasisCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fareBasisCode"); else _explicitNullProperties?.Remove("fareBasisCode"); } }
         private string _explicitNullValueFareBasisCode = default!;
 #endif
-        /// <summary>The flight identifier.* minLength: 1 character* maxLength: 5 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.leg[N].flight_number`</summary>
+        /// <summary>The flight identifier.* Format: Alphanumeric (A-Z, a-z, 0-9)* minLength: 1 character* maxLength: 5 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.leg[N].flight_number`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FlightNumber { get => _explicitNullValueFlightNumber; set { _explicitNullValueFlightNumber = value; AdditionalData?.Remove("flightNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flightNumber"); else _explicitNullProperties?.Remove("flightNumber"); } }

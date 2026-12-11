@@ -26,10 +26,10 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The folio cash advances, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* **additionalData key:** `lodging.folioCashAdvances`</summary>
+        /// <summary>The folio cash advances, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* Must not be negative.* **additionalData key:** `lodging.folioCashAdvances`</summary>
         public long? CashAdvances { get => _explicitNullValueCashAdvances; set { _explicitNullValueCashAdvances = value; AdditionalData?.Remove("cashAdvances"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cashAdvances"); else _explicitNullProperties?.Remove("cashAdvances"); } }
         private long? _explicitNullValueCashAdvances = default!;
-        /// <summary>The card acceptor&apos;s internal invoice or billing ID reference number.* Format: Alphanumeric* Must not start with a space* Must not contain any special characters* Must not be all zeros.* **additionalData key:** `lodging.folioNumber`</summary>
+        /// <summary>The card acceptor&apos;s internal invoice or billing ID reference number.* Format: Alphanumeric* Max length: 25 characters* Must not start with a space* Must not contain any special characters* Must not be all zeros.* **additionalData key:** `lodging.folioNumber`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Number { get => _explicitNullValueNumber; set { _explicitNullValueNumber = value; AdditionalData?.Remove("number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("number"); else _explicitNullProperties?.Remove("number"); } }

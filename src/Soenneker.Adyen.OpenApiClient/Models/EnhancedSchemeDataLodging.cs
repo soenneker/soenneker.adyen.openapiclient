@@ -57,7 +57,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <summary>The check-out date.* Min Length: 10 characters* Max Length: 10 characters* Format [ISO 8601](https://www.w3.org/TR/NOTE-datetime): yyyy-MM-dd* **additionalData key:** `lodging.checkOutDate`</summary>
         public Date? CheckOutDate { get => _explicitNullValueCheckOutDate; set { _explicitNullValueCheckOutDate = value; AdditionalData?.Remove("checkOutDate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("checkOutDate"); else _explicitNullProperties?.Remove("checkOutDate"); } }
         private Date? _explicitNullValueCheckOutDate = default!;
-        /// <summary>The toll-free phone number for the lodging customer service.* Format: Alphanumeric* For US and CA numbers must be 10 characters in length* Must not start with a space* Must not contain any special characters such as + or -* Must not be all zeros.* **additionalData key:** `lodging.customerServiceTollFreeNumber`</summary>
+        /// <summary>The toll-free phone number for the lodging customer service.* Format: Alphanumeric* Max length: 17 characters* For US and CA numbers must be 10 characters in length* Must not start or end with a space, or be all spaces* Must not contain any special characters such as + or -* Must not be all zeros.* **additionalData key:** `lodging.customerServiceTollFreeNumber`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CustomerServicePhoneNumber { get => _explicitNullValueCustomerServicePhoneNumber; set { _explicitNullValueCustomerServicePhoneNumber = value; AdditionalData?.Remove("customerServicePhoneNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customerServicePhoneNumber"); else _explicitNullProperties?.Remove("customerServicePhoneNumber"); } }
@@ -80,7 +80,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public global::Soenneker.Adyen.OpenApiClient.Models.CheckoutServiceV72LodgingFolio Folio { get => _explicitNullValueFolio; set { _explicitNullValueFolio = value; AdditionalData?.Remove("folio"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("folio"); else _explicitNullProperties?.Remove("folio"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.CheckoutServiceV72LodgingFolio _explicitNullValueFolio = default!;
 #endif
-        /// <summary>Any charges for food and beverages associated with the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* **additionalData key:** `lodging.foodBeverageCharges`</summary>
+        /// <summary>Any charges for food and beverages associated with the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* Must not be negative.* **additionalData key:** `lodging.foodBeverageCharges`</summary>
         public long? FoodBeverageCharges { get => _explicitNullValueFoodBeverageCharges; set { _explicitNullValueFoodBeverageCharges = value; AdditionalData?.Remove("foodBeverageCharges"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("foodBeverageCharges"); else _explicitNullProperties?.Remove("foodBeverageCharges"); } }
         private long? _explicitNullValueFoodBeverageCharges = default!;
         /// <summary>The category of lodging charges for the payment.* **additionalData key:** `lodging.specialProgramCode`</summary>
@@ -89,10 +89,10 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <summary>Indicates if the customer didn&apos;t check in for their booking.* **additionalData key:** `lodging.noShowIndicator`</summary>
         public bool? NoShow { get => _explicitNullValueNoShow; set { _explicitNullValueNoShow = value; AdditionalData?.Remove("noShow"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("noShow"); else _explicitNullProperties?.Remove("noShow"); } }
         private bool? _explicitNullValueNoShow = default!;
-        /// <summary>The prepaid expenses for the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* **additionalData key:** `lodging.prepaidExpenses`</summary>
+        /// <summary>The prepaid expenses for the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* Must not be negative.* **additionalData key:** `lodging.prepaidExpenses`</summary>
         public long? PrepaidExpenses { get => _explicitNullValuePrepaidExpenses; set { _explicitNullValuePrepaidExpenses = value; AdditionalData?.Remove("prepaidExpenses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prepaidExpenses"); else _explicitNullProperties?.Remove("prepaidExpenses"); } }
         private long? _explicitNullValuePrepaidExpenses = default!;
-        /// <summary>The lodging property location&apos;s phone number.* Format: Alphanumeric* Min length: 10 characters* For US and CA numbers must be 10 characters in length* Must not start with a space* Must not contain any special characters such as + or -* Must not be all zeros.* **additionalData key:** `lodging.propertyPhoneNumber`</summary>
+        /// <summary>The lodging property location&apos;s phone number.* Format: Alphanumeric* Min length: 10 characters* Max length: 17 characters* For US and CA numbers must be 10 characters in length* Must not start or end with a space, or be all spaces* Must not contain any special characters such as + or -* Must not be all zeros.* **additionalData key:** `lodging.propertyPhoneNumber`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PropertyPhoneNumber { get => _explicitNullValuePropertyPhoneNumber; set { _explicitNullValuePropertyPhoneNumber = value; AdditionalData?.Remove("propertyPhoneNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("propertyPhoneNumber"); else _explicitNullProperties?.Remove("propertyPhoneNumber"); } }
@@ -102,7 +102,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string PropertyPhoneNumber { get => _explicitNullValuePropertyPhoneNumber; set { _explicitNullValuePropertyPhoneNumber = value; AdditionalData?.Remove("propertyPhoneNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("propertyPhoneNumber"); else _explicitNullProperties?.Remove("propertyPhoneNumber"); } }
         private string _explicitNullValuePropertyPhoneNumber = default!;
 #endif
-        /// <summary>The name of the person renting the room.* Format: ASCII* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `lodging.renterName`</summary>
+        /// <summary>The name of the person renting the room.* Format: ASCII* Min length: 1 character* Max length: 40 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `lodging.renterName`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RenterName { get => _explicitNullValueRenterName; set { _explicitNullValueRenterName = value; AdditionalData?.Remove("renterName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("renterName"); else _explicitNullProperties?.Remove("renterName"); } }
@@ -112,7 +112,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string RenterName { get => _explicitNullValueRenterName; set { _explicitNullValueRenterName = value; AdditionalData?.Remove("renterName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("renterName"); else _explicitNullProperties?.Remove("renterName"); } }
         private string _explicitNullValueRenterName = default!;
 #endif
-        /// <summary>The list of rooms booked.</summary>
+        /// <summary>The list of rooms booked.* Maximum number of rooms: 100</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Adyen.OpenApiClient.Models.Room>? Rooms { get => _explicitNullValueRooms; set { _explicitNullValueRooms = value; AdditionalData?.Remove("rooms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rooms"); else _explicitNullProperties?.Remove("rooms"); } }
@@ -122,10 +122,10 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public List<global::Soenneker.Adyen.OpenApiClient.Models.Room> Rooms { get => _explicitNullValueRooms; set { _explicitNullValueRooms = value; AdditionalData?.Remove("rooms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rooms"); else _explicitNullProperties?.Remove("rooms"); } }
         private List<global::Soenneker.Adyen.OpenApiClient.Models.Room> _explicitNullValueRooms = default!;
 #endif
-        /// <summary>The total room tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* **additionalData key:** `lodging.totalRoomTax`</summary>
+        /// <summary>The total room tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* Must not be negative.* **additionalData key:** `lodging.totalRoomTax`</summary>
         public long? TotalRoomTax { get => _explicitNullValueTotalRoomTax; set { _explicitNullValueTotalRoomTax = value; AdditionalData?.Remove("totalRoomTax"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("totalRoomTax"); else _explicitNullProperties?.Remove("totalRoomTax"); } }
         private long? _explicitNullValueTotalRoomTax = default!;
-        /// <summary>The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* **additionalData key:** `lodging.totalTax`</summary>
+        /// <summary>The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* Must not be negative.* **additionalData key:** `lodging.totalTax`</summary>
         public long? TotalTax { get => _explicitNullValueTotalTax; set { _explicitNullValueTotalTax = value; AdditionalData?.Remove("totalTax"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("totalTax"); else _explicitNullProperties?.Remove("totalTax"); } }
         private long? _explicitNullValueTotalTax = default!;
         /// <summary>

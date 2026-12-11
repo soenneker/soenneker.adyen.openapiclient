@@ -25,7 +25,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The reference number for the invoice, issued by the agency.* Encoding: ASCII* minLength: 1 character* maxLength: 6 characters* **additionalData key:** `airline.agency_invoice_number`</summary>
+        /// <summary>The reference number for the invoice, issued by the agency.* Encoding: ASCII* Format: Alphanumeric (A-Z, a-z, 0-9)* minLength: 1 character* maxLength: 6 characters* **additionalData key:** `airline.agency_invoice_number`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? InvoiceNumber { get => _explicitNullValueInvoiceNumber; set { _explicitNullValueInvoiceNumber = value; AdditionalData?.Remove("invoiceNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("invoiceNumber"); else _explicitNullProperties?.Remove("invoiceNumber"); } }
@@ -35,7 +35,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string InvoiceNumber { get => _explicitNullValueInvoiceNumber; set { _explicitNullValueInvoiceNumber = value; AdditionalData?.Remove("invoiceNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("invoiceNumber"); else _explicitNullProperties?.Remove("invoiceNumber"); } }
         private string _explicitNullValueInvoiceNumber = default!;
 #endif
-        /// <summary>The two-letter agency plan identifier.* Encoding: ASCII* minLength: 2 characters* maxLength: 2 characters* **additionalData key:** `airline.agency_plan_name`</summary>
+        /// <summary>The two-letter agency plan identifier.* Encoding: ASCII* Format: Alphanumeric (A-Z, a-z, 0-9)* minLength: 2 characters* maxLength: 2 characters* **additionalData key:** `airline.agency_plan_name`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PlanName { get => _explicitNullValuePlanName; set { _explicitNullValuePlanName = value; AdditionalData?.Remove("planName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("planName"); else _explicitNullProperties?.Remove("planName"); } }

@@ -71,7 +71,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string Code { get => _explicitNullValueCode; set { _explicitNullValueCode = value; AdditionalData?.Remove("code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("code"); else _explicitNullProperties?.Remove("code"); } }
         private string _explicitNullValueCode = default!;
 #endif
-        /// <summary> The [CRS](https://en.wikipedia.org/wiki/Computer_reservation_system) used to make the reservation and purchase the ticket.* Encoding: ASCII* minLength: 4 characters* maxLength: 4 characters* **additionalData key:** `airline.computerized_reservation_system`</summary>
+        /// <summary> The [CRS](https://en.wikipedia.org/wiki/Computer_reservation_system) used to make the reservation and purchase the ticket.* Encoding: ASCII* Format: Alphanumeric (A-Z, a-z, 0-9)* minLength: 4 characters* maxLength: 4 characters* **additionalData key:** `airline.computerized_reservation_system`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ComputerizedReservationSystem { get => _explicitNullValueComputerizedReservationSystem; set { _explicitNullValueComputerizedReservationSystem = value; AdditionalData?.Remove("computerizedReservationSystem"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("computerizedReservationSystem"); else _explicitNullProperties?.Remove("computerizedReservationSystem"); } }
@@ -81,7 +81,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string ComputerizedReservationSystem { get => _explicitNullValueComputerizedReservationSystem; set { _explicitNullValueComputerizedReservationSystem = value; AdditionalData?.Remove("computerizedReservationSystem"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("computerizedReservationSystem"); else _explicitNullProperties?.Remove("computerizedReservationSystem"); } }
         private string _explicitNullValueComputerizedReservationSystem = default!;
 #endif
-        /// <summary>The alphanumeric customer reference number.* Encoding: ASCII* maxLength: 20 characters* If you send more than 20 characters, the customer reference number is truncated* Must not start with a space or be all spaces.* **additionalData key:** `airline.customer_reference_number`</summary>
+        /// <summary>The alphanumeric customer reference number.* Encoding: ASCII* maxLength: 20 characters* If you send more than 20 characters, the customer reference number is truncated* Allowed characters: letters, digits, spaces, and `_ - . , &apos; &amp; = :`* Must not start with a space or be all spaces.* **additionalData key:** `airline.customer_reference_number`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CustomerReferenceNumber { get => _explicitNullValueCustomerReferenceNumber; set { _explicitNullValueCustomerReferenceNumber = value; AdditionalData?.Remove("customerReferenceNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customerReferenceNumber"); else _explicitNullProperties?.Remove("customerReferenceNumber"); } }
@@ -91,7 +91,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string CustomerReferenceNumber { get => _explicitNullValueCustomerReferenceNumber; set { _explicitNullValueCustomerReferenceNumber = value; AdditionalData?.Remove("customerReferenceNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customerReferenceNumber"); else _explicitNullProperties?.Remove("customerReferenceNumber"); } }
         private string _explicitNullValueCustomerReferenceNumber = default!;
 #endif
-        /// <summary>The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier.* Encoding: ASCII* Example: KLM = KL* minLength: 2 characters* maxLength: 2 characters* Must not start with a space or be all spaces.* **additionalData key:** `airline.airline_designator_code`</summary>
+        /// <summary>The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier.* Encoding: ASCII* Example: KLM = KL* minLength: 2 characters* maxLength: 2 characters* Format: Alphanumeric (A-Z, a-z, 0-9)* Must not start with a space or be all spaces.* **additionalData key:** `airline.airline_designator_code`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DesignatorCode { get => _explicitNullValueDesignatorCode; set { _explicitNullValueDesignatorCode = value; AdditionalData?.Remove("designatorCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("designatorCode"); else _explicitNullProperties?.Remove("designatorCode"); } }
@@ -101,7 +101,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string DesignatorCode { get => _explicitNullValueDesignatorCode; set { _explicitNullValueDesignatorCode = value; AdditionalData?.Remove("designatorCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("designatorCode"); else _explicitNullProperties?.Remove("designatorCode"); } }
         private string _explicitNullValueDesignatorCode = default!;
 #endif
-        /// <summary>A code that identifies the type of item bought. The description of the code can appear on credit card statements.* Encoding: ASCII* Example: Passenger ticket = 01* minLength: 2 characters* maxLength: 2 characters* **additionalData key:** `airline.document_type`</summary>
+        /// <summary>A code that identifies the type of item bought. The description of the code can appear on credit card statements.* Encoding: ASCII* Format: Numeric (0-9)* Example: Passenger ticket = 01* minLength: 2 characters* maxLength: 2 characters* **additionalData key:** `airline.document_type`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DocumentType { get => _explicitNullValueDocumentType; set { _explicitNullValueDocumentType = value; AdditionalData?.Remove("documentType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("documentType"); else _explicitNullProperties?.Remove("documentType"); } }
@@ -124,7 +124,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public List<global::Soenneker.Adyen.OpenApiClient.Models.CheckoutServiceV72Leg> Legs { get => _explicitNullValueLegs; set { _explicitNullValueLegs = value; AdditionalData?.Remove("legs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("legs"); else _explicitNullProperties?.Remove("legs"); } }
         private List<global::Soenneker.Adyen.OpenApiClient.Models.CheckoutServiceV72Leg> _explicitNullValueLegs = default!;
 #endif
-        /// <summary>The passenger&apos;s name, initials, and title.* Format: last name + first name or initials + title* Example: *FLYER / MARY MS** minLength: 1 character* maxLength: 20 characters* If you send more than 20 characters, the name is truncated* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.passenger_name`</summary>
+        /// <summary>The passenger&apos;s name, initials, and title.* Format: last name + first name or initials + title* Example: *FLYER / MARY MS** minLength: 1 character* maxLength: 49 characters* The name is truncated to 20 characters for Visa clearing.* Allowed characters: letters, digits, spaces, and `&apos; ’ . _ * / \ , : &amp; -`* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.passenger_name`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PassengerName { get => _explicitNullValuePassengerName; set { _explicitNullValuePassengerName = value; AdditionalData?.Remove("passengerName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("passengerName"); else _explicitNullProperties?.Remove("passengerName"); } }

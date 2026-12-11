@@ -25,7 +25,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The unique identifier from IATA or ARC for the travel agency that issues the ticket.* Encoding: ASCII* minLength: 1 character* maxLength: 8 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.travel_agency_code`</summary>
+        /// <summary>The unique identifier from IATA or ARC for the travel agency that issues the ticket.* Encoding: ASCII* Format: Alphanumeric (A-Z, a-z, 0-9)* minLength: 1 character* maxLength: 8 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.travel_agency_code`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Code { get => _explicitNullValueCode; set { _explicitNullValueCode = value; AdditionalData?.Remove("code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("code"); else _explicitNullProperties?.Remove("code"); } }
@@ -35,7 +35,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string Code { get => _explicitNullValueCode; set { _explicitNullValueCode = value; AdditionalData?.Remove("code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("code"); else _explicitNullProperties?.Remove("code"); } }
         private string _explicitNullValueCode = default!;
 #endif
-        /// <summary>The name of the travel agency.* Encoding: ASCII* minLength: 1 character* maxLength: 25 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.travel_agency_name`</summary>
+        /// <summary>The name of the travel agency.* Encoding: UTF-8* minLength: 1 character* maxLength: 25 characters* Allowed characters: letters, digits, spaces, and `&apos; ’ . _ * / \ , : &amp; -`* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `airline.travel_agency_name`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }

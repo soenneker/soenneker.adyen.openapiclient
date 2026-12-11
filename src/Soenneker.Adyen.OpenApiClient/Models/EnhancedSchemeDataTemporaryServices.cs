@@ -37,7 +37,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The name or ID of the person working in a temporary capacity.* Format: ASCII* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `enhancedSchemeData.employeeName`</summary>
+        /// <summary>The name or ID of the person working in a temporary capacity.* Format: ASCII* Max length: 40 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `enhancedSchemeData.employeeName`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EmployeeName { get => _explicitNullValueEmployeeName; set { _explicitNullValueEmployeeName = value; AdditionalData?.Remove("employeeName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("employeeName"); else _explicitNullProperties?.Remove("employeeName"); } }
@@ -50,13 +50,13 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <summary>The billing period end date.* Format [ISO 8601](https://www.w3.org/TR/NOTE-datetime): yyyy-MM-dd* **additionalData key:** `enhancedSchemeData.tempWeekEnding`</summary>
         public Date? EndDate { get => _explicitNullValueEndDate; set { _explicitNullValueEndDate = value; AdditionalData?.Remove("endDate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("endDate"); else _explicitNullProperties?.Remove("endDate"); } }
         private Date? _explicitNullValueEndDate = default!;
-        /// <summary>The hourly rate for the temporary services, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Max value: 10000000000* **additionalData key:** `enhancedSchemeData.regularHoursRate`</summary>
+        /// <summary>The hourly rate for the temporary services, in [minor units](https://docs.adyen.com/development-resources/currency-codes).* For example, 2000 means USD 20.00.* Encoding: Numeric* Min value: 1* Max value: 9999999* **additionalData key:** `enhancedSchemeData.regularHoursRate`</summary>
         public int? HourRate { get => _explicitNullValueHourRate; set { _explicitNullValueHourRate = value; AdditionalData?.Remove("hourRate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hourRate"); else _explicitNullProperties?.Remove("hourRate"); } }
         private int? _explicitNullValueHourRate = default!;
-        /// <summary>The number of hours worked during the billing period.* Format: Numeric* **additionalData key:** `enhancedSchemeData.regularHoursWorked`</summary>
+        /// <summary>The number of hours worked during the billing period.* Format: Numeric* Min value: 1* Max value: 99999* **additionalData key:** `enhancedSchemeData.regularHoursWorked`</summary>
         public int? HoursWorked { get => _explicitNullValueHoursWorked; set { _explicitNullValueHoursWorked = value; AdditionalData?.Remove("hoursWorked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hoursWorked"); else _explicitNullProperties?.Remove("hoursWorked"); } }
         private int? _explicitNullValueHoursWorked = default!;
-        /// <summary>The job description of the person working in a temporary capacity.* Format: ASCII* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `enhancedSchemeData.jobDescription`</summary>
+        /// <summary>The job description of the person working in a temporary capacity.* Format: ASCII* Max length: 40 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `enhancedSchemeData.jobDescription`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? JobDescription { get => _explicitNullValueJobDescription; set { _explicitNullValueJobDescription = value; AdditionalData?.Remove("jobDescription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobDescription"); else _explicitNullProperties?.Remove("jobDescription"); } }
@@ -66,7 +66,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string JobDescription { get => _explicitNullValueJobDescription; set { _explicitNullValueJobDescription = value; AdditionalData?.Remove("jobDescription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobDescription"); else _explicitNullProperties?.Remove("jobDescription"); } }
         private string _explicitNullValueJobDescription = default!;
 #endif
-        /// <summary>The name of the person requesting the temporary services.* Format: ASCII* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `enhancedSchemeData.requestName`</summary>
+        /// <summary>The name of the person requesting the temporary services.* Format: ASCII* Max length: 40 characters* Must not start with a space or be all spaces.* Must not be all zeros.* **additionalData key:** `enhancedSchemeData.requestName`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ServiceRequestor { get => _explicitNullValueServiceRequestor; set { _explicitNullValueServiceRequestor = value; AdditionalData?.Remove("serviceRequestor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("serviceRequestor"); else _explicitNullProperties?.Remove("serviceRequestor"); } }

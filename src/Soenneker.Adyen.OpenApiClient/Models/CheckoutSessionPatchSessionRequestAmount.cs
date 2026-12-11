@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Adyen.OpenApiClient.Models
 {
     /// <summary>
-    /// The amount to update for the payment session.
+    /// The amount to update for the payment session. If you do not include this field, the session keeps its current amount.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CheckoutSessionPatchSessionRequestAmount : IAdditionalDataHolder, IParsable

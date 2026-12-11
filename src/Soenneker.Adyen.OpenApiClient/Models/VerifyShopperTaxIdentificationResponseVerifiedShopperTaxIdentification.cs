@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Adyen.OpenApiClient.Models
 {
     /// <summary>
-    /// The masked representation of the verified tax identification. Returned only when `result` is **VALID**.
+    /// The masked representation of the verified tax identification. Returned only when `result` is **valid**.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class VerifyShopperTaxIdentificationResponseVerifiedShopperTaxIdentification : IAdditionalDataHolder, IParsable

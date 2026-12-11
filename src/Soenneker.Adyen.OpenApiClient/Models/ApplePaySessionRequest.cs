@@ -23,6 +23,8 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             else if (parseNode.GetChildNode("domainName") is { } nullNodeDomainName && nullNodeDomainName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DomainName = null;
             if (parseNode.GetChildNode("merchantIdentifier") is null) { _explicitNullValueMerchantIdentifier = default!; _explicitNullProperties?.Remove("merchantIdentifier"); }
             else if (parseNode.GetChildNode("merchantIdentifier") is { } nullNodeMerchantIdentifier && nullNodeMerchantIdentifier.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MerchantIdentifier = null;
+            if (parseNode.GetChildNode("validationURL") is null) { _explicitNullValueValidationURL = default!; _explicitNullProperties?.Remove("validationURL"); }
+            else if (parseNode.GetChildNode("validationURL") is { } nullNodeValidationURL && nullNodeValidationURL.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ValidationURL = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -57,6 +59,16 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string MerchantIdentifier { get => _explicitNullValueMerchantIdentifier; set { _explicitNullValueMerchantIdentifier = value; AdditionalData?.Remove("merchantIdentifier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merchantIdentifier"); else _explicitNullProperties?.Remove("merchantIdentifier"); } }
         private string _explicitNullValueMerchantIdentifier = default!;
 #endif
+        /// <summary>The `validationURL` from the Apple Pay [`onvalidatemerchant`](https://developer.apple.com/documentation/applepayontheweb/applepaysession/onvalidatemerchant) event. Adyen uses it to select the Apple Pay gateway for the merchant session, for example the China gateway for China UnionPay (CUP) Apple Pay.If omitted, the global Apple Pay gateway is used.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ValidationURL { get => _explicitNullValueValidationURL; set { _explicitNullValueValidationURL = value; AdditionalData?.Remove("validationURL"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("validationURL"); else _explicitNullProperties?.Remove("validationURL"); } }
+        private string? _explicitNullValueValidationURL = default!;
+#nullable restore
+#else
+        public string ValidationURL { get => _explicitNullValueValidationURL; set { _explicitNullValueValidationURL = value; AdditionalData?.Remove("validationURL"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("validationURL"); else _explicitNullProperties?.Remove("validationURL"); } }
+        private string _explicitNullValueValidationURL = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Adyen.OpenApiClient.Models.ApplePaySessionRequest"/> and sets the default values.
         /// </summary>
@@ -80,11 +92,12 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "displayName", n => { DisplayName = n.GetStringValue(); } },
                 { "domainName", n => { DomainName = n.GetStringValue(); } },
                 { "merchantIdentifier", n => { MerchantIdentifier = n.GetStringValue(); } },
+                { "validationURL", n => { ValidationURL = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -97,6 +110,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             writer.WriteStringValue("displayName", DisplayName);
             writer.WriteStringValue("domainName", DomainName);
             writer.WriteStringValue("merchantIdentifier", MerchantIdentifier);
+            writer.WriteStringValue("validationURL", ValidationURL);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

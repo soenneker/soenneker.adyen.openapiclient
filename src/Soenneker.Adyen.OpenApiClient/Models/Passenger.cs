@@ -35,7 +35,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <summary>The passenger&apos;s date of birth.* Format `yyyy-MM-dd`* minLength: 10* maxLength: 10* **additionalData key:** `airline.passenger[N].date_of_birth`</summary>
         public Date? DateOfBirth { get => _explicitNullValueDateOfBirth; set { _explicitNullValueDateOfBirth = value; AdditionalData?.Remove("dateOfBirth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dateOfBirth"); else _explicitNullProperties?.Remove("dateOfBirth"); } }
         private Date? _explicitNullValueDateOfBirth = default!;
-        /// <summary>The passenger&apos;s first name.&gt; This field is required if the airline data includes passenger details or leg details.* Encoding: ASCII* **additionalData key:** `airline.passenger[N].first_name`</summary>
+        /// <summary>The passenger&apos;s first name.&gt; This field is required if the airline data includes passenger details or leg details.* Encoding: UTF-8* minLength: 1 character* maxLength: 49 characters* Allowed characters: letters, digits, spaces, and `&apos; ’ . _ * / \ , : &amp; -`* **additionalData key:** `airline.passenger[N].first_name`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FirstName { get => _explicitNullValueFirstName; set { _explicitNullValueFirstName = value; AdditionalData?.Remove("firstName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("firstName"); else _explicitNullProperties?.Remove("firstName"); } }
@@ -45,7 +45,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string FirstName { get => _explicitNullValueFirstName; set { _explicitNullValueFirstName = value; AdditionalData?.Remove("firstName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("firstName"); else _explicitNullProperties?.Remove("firstName"); } }
         private string _explicitNullValueFirstName = default!;
 #endif
-        /// <summary>The passenger&apos;s last name.&gt; This field is required if the airline data includes passenger details or leg details.* Encoding: ASCII* **additionalData key:** `airline.passenger[N].last_name`</summary>
+        /// <summary>The passenger&apos;s last name.&gt; This field is required if the airline data includes passenger details or leg details.* Encoding: UTF-8* minLength: 1 character* maxLength: 49 characters* Allowed characters: letters, digits, spaces, and `&apos; ’ . _ * / \ , : &amp; -`* **additionalData key:** `airline.passenger[N].last_name`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LastName { get => _explicitNullValueLastName; set { _explicitNullValueLastName = value; AdditionalData?.Remove("lastName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lastName"); else _explicitNullProperties?.Remove("lastName"); } }
@@ -65,7 +65,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string PhoneNumber { get => _explicitNullValuePhoneNumber; set { _explicitNullValuePhoneNumber = value; AdditionalData?.Remove("phoneNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phoneNumber"); else _explicitNullProperties?.Remove("phoneNumber"); } }
         private string _explicitNullValuePhoneNumber = default!;
 #endif
-        /// <summary>The IATA passenger type code (PTC).* Encoding: ASCII* minLength: 3 characters* maxLength: 6 characters* **additionalData key:** `airline.passenger[N].traveller_type`</summary>
+        /// <summary>The IATA passenger type code (PTC).* Encoding: ASCII* Format: Alphanumeric (A-Z, a-z, 0-9)* minLength: 3 characters* maxLength: 6 characters* **additionalData key:** `airline.passenger[N].traveller_type`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TravellerType { get => _explicitNullValueTravellerType; set { _explicitNullValueTravellerType = value; AdditionalData?.Remove("travellerType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("travellerType"); else _explicitNullProperties?.Remove("travellerType"); } }

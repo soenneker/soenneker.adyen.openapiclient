@@ -52,7 +52,7 @@ namespace Soenneker.Adyen.OpenApiClient.CheckoutServiceV72.Sessions.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Adyen.OpenApiClient.Models.SessionResultResponse>(requestInfo, global::Soenneker.Adyen.OpenApiClient.Models.SessionResultResponse.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates an existing payment session with the `sessionId` specified in the path.You can update the session&apos;s `amount` and `payable` fields. The session can only be updated if it is not yet payable.
+        /// Updates an existing payment session with the `sessionId` specified in the path.You can update the following fields of the session:* `amount`* `lineItems`* `splits`* `returnUrl`* `payable`Fields that you do not include keep their current value. `lineItems` and `splits` replace the whole array. Send an empty array to remove them.The session can only be updated when you have set it to not payable.After you set `payable` to **true** or after the shopper submits the payment, you can no longer make updates to the session.The response contains new `sessionData`. Use it for any further update and pass it to Drop-in or the Component; the previous `sessionData` can no longer be used to update the session. If an update is rejected, the session is unchanged and your current `sessionData` remains valid.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Adyen.OpenApiClient.Models.CheckoutSessionPatchSessionResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -91,7 +91,7 @@ namespace Soenneker.Adyen.OpenApiClient.CheckoutServiceV72.Sessions.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates an existing payment session with the `sessionId` specified in the path.You can update the session&apos;s `amount` and `payable` fields. The session can only be updated if it is not yet payable.
+        /// Updates an existing payment session with the `sessionId` specified in the path.You can update the following fields of the session:* `amount`* `lineItems`* `splits`* `returnUrl`* `payable`Fields that you do not include keep their current value. `lineItems` and `splits` replace the whole array. Send an empty array to remove them.The session can only be updated when you have set it to not payable.After you set `payable` to **true** or after the shopper submits the payment, you can no longer make updates to the session.The response contains new `sessionData`. Use it for any further update and pass it to Drop-in or the Component; the previous `sessionData` can no longer be used to update the session. If an update is rejected, the session is unchanged and your current `sessionData` remains valid.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
