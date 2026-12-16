@@ -75540,8 +75540,7 @@
           "createdAt",
           "payoutScheduleDescription",
           "userSettlementDelay",
-          "userSettlementTime",
-          "userSettlementTimeZone"
+          "userSettlementTime"
         ],
         "type": "object",
         "properties": {
@@ -121855,7 +121854,6 @@
         ],
         "type": "string",
         "description": "Format or protocol for receiving webhooks. Possible values:\n* **soap**\n* **http**\n* **json** ",
-        "example": "soap",
         "x-ms-enum": {
           "name": "CreateCompanyWebhookRequestCommunicationFormat",
           "modelAsString": false,
@@ -121873,7 +121871,8 @@
               "name": "Soap"
             }
           ]
-        }
+        },
+        "example": "soap"
       },
       "CreateCompanyWebhookRequestEncryptionProtocol": {
         "enum": [
@@ -121883,7 +121882,6 @@
         ],
         "type": "string",
         "description": "SSL version to access the public webhook URL specified in the \u0060url\u0060 field. Possible values:\n* **TLSv1.3**\n* **TLSv1.2**\n* **HTTP** - Only allowed on Test environment.\n\nIf not specified, the webhook will use \u0060sslVersion\u0060: **TLSv1.2**.",
-        "example": "TLSv1.2",
         "x-addedInVersion": "2",
         "x-ms-enum": {
           "name": "CreateCompanyWebhookRequestEncryptionProtocol",
@@ -121902,7 +121900,8 @@
               "name": "TlSv13"
             }
           ]
-        }
+        },
+        "example": "TLSv1.2"
       },
       "CreateCompanyWebhookRequestFilterMerchantAccountType": {
         "enum": [
@@ -121961,7 +121960,6 @@
         ],
         "type": "string",
         "description": "Format or protocol for receiving webhooks. Possible values:\n* **soap**\n* **http**\n* **json** ",
-        "example": "soap",
         "x-ms-enum": {
           "name": "CreateMerchantWebhookRequestCommunicationFormat",
           "modelAsString": false,
@@ -121979,7 +121977,8 @@
               "name": "Soap"
             }
           ]
-        }
+        },
+        "example": "soap"
       },
       "CreateMerchantWebhookRequestEncryptionProtocol": {
         "enum": [
@@ -121989,7 +121988,6 @@
         ],
         "type": "string",
         "description": "SSL version to access the public webhook URL specified in the \u0060url\u0060 field. Possible values:\n* **TLSv1.3**\n* **TLSv1.2**\n* **HTTP** - Only allowed on Test environment.\n\nIf not specified, the webhook will use \u0060sslVersion\u0060: **TLSv1.2**.",
-        "example": "TLSv1.2",
         "x-addedInVersion": "2",
         "x-ms-enum": {
           "name": "CreateMerchantWebhookRequestEncryptionProtocol",
@@ -122008,7 +122006,8 @@
               "name": "TlSv13"
             }
           ]
-        }
+        },
+        "example": "TLSv1.2"
       },
       "CreateMerchantWebhookRequestNetworkType": {
         "enum": [
@@ -124765,7 +124764,6 @@
         ],
         "type": "string",
         "description": "Format or protocol for receiving webhooks. Possible values:\n* **soap**\n* **http**\n* **json** ",
-        "example": "soap",
         "x-ms-enum": {
           "name": "UpdateCompanyWebhookRequestCommunicationFormat",
           "modelAsString": false,
@@ -124783,7 +124781,8 @@
               "name": "Soap"
             }
           ]
-        }
+        },
+        "example": "soap"
       },
       "UpdateCompanyWebhookRequestEncryptionProtocol": {
         "enum": [
@@ -124793,7 +124792,6 @@
         ],
         "type": "string",
         "description": "SSL version to access the public webhook URL specified in the \u0060url\u0060 field. Possible values:\n* **TLSv1.3**\n* **TLSv1.2**\n* **HTTP** - Only allowed on Test environment.\n\nIf not specified, the webhook will use \u0060sslVersion\u0060: **TLSv1.2**.",
-        "example": "TLSv1.2",
         "x-addedInVersion": "2",
         "x-ms-enum": {
           "name": "UpdateCompanyWebhookRequestEncryptionProtocol",
@@ -124812,7 +124810,8 @@
               "name": "TlSv13"
             }
           ]
-        }
+        },
+        "example": "TLSv1.2"
       },
       "UpdateCompanyWebhookRequestFilterMerchantAccountType": {
         "enum": [
@@ -124871,7 +124870,6 @@
         ],
         "type": "string",
         "description": "Format or protocol for receiving webhooks. Possible values:\n* **soap**\n* **http**\n* **json** ",
-        "example": "soap",
         "x-ms-enum": {
           "name": "UpdateMerchantWebhookRequestCommunicationFormat",
           "modelAsString": false,
@@ -124889,7 +124887,8 @@
               "name": "Soap"
             }
           ]
-        }
+        },
+        "example": "soap"
       },
       "UpdateMerchantWebhookRequestEncryptionProtocol": {
         "enum": [
@@ -124899,7 +124898,6 @@
         ],
         "type": "string",
         "description": "SSL version to access the public webhook URL specified in the \u0060url\u0060 field. Possible values:\n* **TLSv1.3**\n* **TLSv1.2**\n* **HTTP** - Only allowed on Test environment.\n\nIf not specified, the webhook will use \u0060sslVersion\u0060: **TLSv1.2**.",
-        "example": "TLSv1.2",
         "x-addedInVersion": "2",
         "x-ms-enum": {
           "name": "UpdateMerchantWebhookRequestEncryptionProtocol",
@@ -124918,7 +124916,8 @@
               "name": "TlSv13"
             }
           ]
-        }
+        },
+        "example": "TLSv1.2"
       },
       "UpdateMerchantWebhookRequestNetworkType": {
         "enum": [
@@ -125366,7 +125365,6 @@
         ],
         "type": "string",
         "description": "Format or protocol for receiving webhooks. Possible values:\n* **soap**\n* **http**\n* **json** ",
-        "example": "soap",
         "x-ms-enum": {
           "name": "WebhookCommunicationFormat",
           "modelAsString": false,
@@ -125384,7 +125382,8 @@
               "name": "Soap"
             }
           ]
-        }
+        },
+        "example": "soap"
       },
       "WebhookEncryptionProtocol": {
         "enum": [
@@ -125394,7 +125393,6 @@
         ],
         "type": "string",
         "description": "SSL version to access the public webhook URL specified in the \u0060url\u0060 field. Possible values:\n* **TLSv1.3**\n* **TLSv1.2**\n* **HTTP** - Only allowed on Test environment.\n\nIf not specified, the webhook will use \u0060sslVersion\u0060: **TLSv1.2**.",
-        "example": "TLSv1.2",
         "x-addedInVersion": "2",
         "x-ms-enum": {
           "name": "WebhookEncryptionProtocol",
@@ -125413,7 +125411,8 @@
               "name": "TlSv13"
             }
           ]
-        }
+        },
+        "example": "TLSv1.2"
       },
       "WebhookFilterMerchantAccountType": {
         "enum": [
@@ -140994,7 +140993,6 @@
         ],
         "type": "string",
         "description": "The environment from which the webhook originated.\n\nPossible values: **test**, **live**.",
-        "example": "live",
         "x-ms-enum": {
           "name": "TokenizationAlreadyExistingDetailsNotificationRequestEnvironment",
           "modelAsString": false,
@@ -141008,7 +141006,8 @@
               "name": "Live"
             }
           ]
-        }
+        },
+        "example": "live"
       },
       "RecurringTokenAlreadyExistingType": {
         "enum": [
@@ -141034,7 +141033,6 @@
         ],
         "type": "string",
         "description": "The environment from which the webhook originated.\n\nPossible values: **test**, **live**.",
-        "example": "live",
         "x-ms-enum": {
           "name": "TokenizationCreatedDetailsNotificationRequestEnvironment",
           "modelAsString": false,
@@ -141048,7 +141046,8 @@
               "name": "Live"
             }
           ]
-        }
+        },
+        "example": "live"
       },
       "RecurringTokenCreatedType": {
         "enum": [
@@ -141074,7 +141073,6 @@
         ],
         "type": "string",
         "description": "The environment from which the webhook originated.\n\nPossible values: **test**, **live**.",
-        "example": "live",
         "x-ms-enum": {
           "name": "TokenizationDisabledDetailsNotificationRequestEnvironment",
           "modelAsString": false,
@@ -141088,7 +141086,8 @@
               "name": "Live"
             }
           ]
-        }
+        },
+        "example": "live"
       },
       "RecurringTokenDisabledType": {
         "enum": [
@@ -141114,7 +141113,6 @@
         ],
         "type": "string",
         "description": "The environment from which the webhook originated.\n\nPossible values: **test**, **live**.",
-        "example": "live",
         "x-ms-enum": {
           "name": "TokenizationUpdatedDetailsNotificationRequestEnvironment",
           "modelAsString": false,
@@ -141128,7 +141126,8 @@
               "name": "Live"
             }
           ]
-        }
+        },
+        "example": "live"
       },
       "RecurringTokenUpdatedType": {
         "enum": [
@@ -152340,7 +152339,6 @@
         ],
         "type": "string",
         "description": "The environment from which the webhook originated.",
-        "example": "live",
         "x-ms-enum": {
           "name": "DirectDebitNoticeOfChangeNotificationRequestEnvironment",
           "modelAsString": false,
@@ -152358,7 +152356,8 @@
               "name": "Beta"
             }
           ]
-        }
+        },
+        "example": "live"
       },
       "DirectDebitNoticeOfChangeNotificationRequestType": {
         "enum": [
@@ -152367,7 +152366,6 @@
         ],
         "type": "string",
         "description": "The type of notification.",
-        "example": "ach.notificationOfChange",
         "x-ms-enum": {
           "name": "DirectDebitNoticeOfChangeNotificationRequestType",
           "modelAsString": false,
@@ -152381,7 +152379,8 @@
               "name": "EftNotificationOfChange"
             }
           ]
-        }
+        },
+        "example": "ach.notificationOfChange"
       },
       "DirectDebitNoticeOfChangeNotificationRequestDataNocNewBankAccountType": {
         "enum": [
@@ -154660,7 +154659,6 @@
         ],
         "type": "string",
         "description": "The source used to obtain the payload. Possible values: \u0060qr\u0060, \u0060redirect\u0060, and \u0060pushNotification\u0060.",
-        "example": "redirect",
         "x-ms-enum": {
           "name": "PaymentSource",
           "modelAsString": false,
@@ -154678,7 +154676,8 @@
               "name": "PushNotification"
             }
           ]
-        }
+        },
+        "example": "redirect"
       },
       "LinksCancel": {
         "required": [
@@ -154762,7 +154761,6 @@
         ],
         "type": "string",
         "description": "The payment method for the transaction.",
-        "example": "ideal",
         "x-ms-enum": {
           "name": "PaymentMethod",
           "modelAsString": false,
@@ -154772,7 +154770,8 @@
               "name": "Ideal"
             }
           ]
-        }
+        },
+        "example": "ideal"
       },
       "PaymentDetailsResponseDetails": {
         "required": [
@@ -165684,7 +165683,6 @@
         ],
         "type": "string",
         "description": "The type of the entity. \n\nPossible values: **accountHolder**, **legalEntity** or **paymentInstrument**.",
-        "example": "accountHolder",
         "x-ms-enum": {
           "name": "ScaEntityType",
           "modelAsString": false,
@@ -165702,7 +165700,8 @@
               "name": "PaymentInstrument"
             }
           ]
-        }
+        },
+        "example": "accountHolder"
       },
       "ApproveAssociationRequestStatus": {
         "enum": [
@@ -165711,7 +165710,6 @@
         ],
         "type": "string",
         "description": "The status of the association. \n\nPossible values: **active** or **pendingApproval**.",
-        "example": "active",
         "x-ms-enum": {
           "name": "AssociationStatus",
           "modelAsString": false,
@@ -165725,7 +165723,8 @@
               "name": "Active"
             }
           ]
-        }
+        },
+        "example": "active"
       },
       "AssociationEntityType": {
         "enum": [
@@ -165735,7 +165734,6 @@
         ],
         "type": "string",
         "description": "The type of entity you are associating the device with. \n\nPossible values: **accountHolder**, **legalEntity** or **paymentInstrument**.",
-        "example": "accountHolder",
         "x-ms-enum": {
           "name": "ScaEntityType",
           "modelAsString": false,
@@ -165753,7 +165751,8 @@
               "name": "PaymentInstrument"
             }
           ]
-        }
+        },
+        "example": "accountHolder"
       },
       "AssociationStatusComposed": {
         "enum": [
@@ -165762,7 +165761,6 @@
         ],
         "type": "string",
         "description": "The status of the association. \n\nPossible values: **active** or **pendingApproval**.",
-        "example": "pendingApproval",
         "x-ms-enum": {
           "name": "AssociationStatus",
           "modelAsString": false,
@@ -165776,7 +165774,8 @@
               "name": "Active"
             }
           ]
-        }
+        },
+        "example": "pendingApproval"
       },
       "AssociationListingEntityType": {
         "enum": [
@@ -165786,7 +165785,6 @@
         ],
         "type": "string",
         "description": "The type of the entity. \n\nPossible values: **accountHolder**, **legalEntity** or **paymentInstrument**.",
-        "example": "accountHolder",
         "x-ms-enum": {
           "name": "ScaEntityType",
           "modelAsString": false,
@@ -165804,7 +165802,8 @@
               "name": "PaymentInstrument"
             }
           ]
-        }
+        },
+        "example": "accountHolder"
       },
       "AssociationListingScaDeviceType": {
         "enum": [
@@ -165814,7 +165813,6 @@
         ],
         "type": "string",
         "description": "The type of the device.",
-        "example": "browser",
         "x-ms-enum": {
           "name": "ScaDeviceType",
           "modelAsString": false,
@@ -165832,7 +165830,8 @@
               "name": "Android"
             }
           ]
-        }
+        },
+        "example": "browser"
       },
       "AssociationListingStatus": {
         "enum": [
@@ -165841,7 +165840,6 @@
         ],
         "type": "string",
         "description": "The status of the association. \n\nPossible values: **active** or **pendingApproval**.",
-        "example": "pendingApproval",
         "x-ms-enum": {
           "name": "AssociationStatus",
           "modelAsString": false,
@@ -165855,7 +165853,8 @@
               "name": "Active"
             }
           ]
-        }
+        },
+        "example": "pendingApproval"
       },
       "BalanceAccountConfigurationsLink": {
         "type": "object",
@@ -166424,7 +166423,6 @@
         ],
         "type": "string",
         "description": "The type of the entity.  \n\nPossible values: **accountHolder**, **legalEntity** or **paymentInstrument**.",
-        "example": "accountHolder",
         "x-ms-enum": {
           "name": "ScaEntityType",
           "modelAsString": false,
@@ -166442,7 +166440,8 @@
               "name": "PaymentInstrument"
             }
           ]
-        }
+        },
+        "example": "accountHolder"
       },
       "ScaDeviceTypeComposed": {
         "enum": [
@@ -166479,7 +166478,6 @@
         ],
         "type": "string",
         "description": "The type of the entity that you are associating with the SCA device. \n\nPossible values: **accountHolder**, **legalEntity** or **paymentInstrument**.",
-        "example": "accountHolder",
         "x-ms-enum": {
           "name": "ScaEntityType",
           "modelAsString": false,
@@ -166497,7 +166495,8 @@
               "name": "PaymentInstrument"
             }
           ]
-        }
+        },
+        "example": "accountHolder"
       },
       "ScaInformationExemption": {
         "enum": [
@@ -244780,8 +244779,8 @@
               },
               "source": {
                 "description": "The source used to obtain the payload. Possible values: \u0060qr\u0060, \u0060redirect\u0060, and \u0060pushNotification\u0060.",
-                "example": "redirect",
-                "$ref": "#/components/schemas/PaymentSource"
+                "$ref": "#/components/schemas/PaymentSource",
+                "example": "redirect"
               }
             }
           },
@@ -267890,7 +267889,7 @@
           "Managed Risk"
         ],
         "summary": "Blocked funds released",
-        "description": "Adyen sends this webhook when funds that were previously blocked are released, making them available.",
+        "description": "This webhook is deprecated. Subscribe to the [Release blocked balance webhook](https://docs.adyen.com/api-explorer/balance-webhooks/1/post/balancePlatform.balanceAccount.balance.block.released) instead.\n\nAdyen sends this webhook when funds that were previously blocked are released, making them available.",
         "operationId": "BalancePlatformManagedRiskNotificationV1PostBalancePlatformManagedRiskBalanceBlockReleased",
         "requestBody": {
           "content": {
@@ -267953,6 +267952,7 @@
             }
           }
         },
+        "deprecated": true,
         "security": [],
         "servers": [
           {

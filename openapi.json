@@ -84742,8 +84742,7 @@
           "createdAt",
           "payoutScheduleDescription",
           "userSettlementDelay",
-          "userSettlementTime",
-          "userSettlementTimeZone"
+          "userSettlementTime"
         ],
         "type": "object",
         "properties": {
@@ -227223,8 +227222,8 @@
               },
               "source": {
                 "description": "The source used to obtain the payload. Possible values: `qr`, `redirect`, and `pushNotification`.",
-                "example": "redirect",
-                "$ref": "#/components/schemas/PaymentSource"
+                "$ref": "#/components/schemas/PaymentSource",
+                "example": "redirect"
               }
             }
           },
@@ -250333,7 +250332,7 @@
           "Managed Risk"
         ],
         "summary": "Blocked funds released",
-        "description": "Adyen sends this webhook when funds that were previously blocked are released, making them available.",
+        "description": "This webhook is deprecated. Subscribe to the [Release blocked balance webhook](https://docs.adyen.com/api-explorer/balance-webhooks/1/post/balancePlatform.balanceAccount.balance.block.released) instead.\n\nAdyen sends this webhook when funds that were previously blocked are released, making them available.",
         "operationId": "BalancePlatformManagedRiskNotification_v1_PostBalancePlatformManagedRiskBalanceBlockReleased",
         "requestBody": {
           "content": {
@@ -250396,6 +250395,7 @@
             }
           }
         },
+        "deprecated": true,
         "security": [ ],
         "servers": [
           {
