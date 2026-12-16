@@ -28,7 +28,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>An array of localized addresses. Used for payment method onboarding in Japan.The `script` of each address selects which fields it carries, so each locale sends the fields its addresses have.For Japanese stores, both **ja-Hani** and **ja-Kana** addresses are required.</summary>
+        /// <summary>An array of localized addresses. Used for payment method onboarding in Japan.An empty array is valid.The `script` of each address selects which fields it carries, so each locale sends the fields its addresses have.For Japanese stores, include both a **ja-Hani** and a **ja-Kana** address, or send an empty array.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Adyen.OpenApiClient.Models.LocalizedInformationLocalizedAddressItem>? LocalizedAddress { get => _explicitNullValueLocalizedAddress; set { _explicitNullValueLocalizedAddress = value; AdditionalData?.Remove("localizedAddress"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("localizedAddress"); else _explicitNullProperties?.Remove("localizedAddress"); } }
@@ -48,7 +48,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public List<global::Soenneker.Adyen.OpenApiClient.Models.LocalShopperStatement> LocalShopperStatement { get => _explicitNullValueLocalShopperStatement; set { _explicitNullValueLocalShopperStatement = value; AdditionalData?.Remove("localShopperStatement"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("localShopperStatement"); else _explicitNullProperties?.Remove("localShopperStatement"); } }
         private List<global::Soenneker.Adyen.OpenApiClient.Models.LocalShopperStatement> _explicitNullValueLocalShopperStatement = default!;
 #endif
-        /// <summary>An array of localized store names. Used for payment method onboarding in Japan.Possible scripts: **ja-Hani**, **ja-Kana**.</summary>
+        /// <summary>An array of localized store names. Used for payment method onboarding in Japan.An empty array is valid.Possible scripts: **ja-Hani**, **ja-Kana**.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Adyen.OpenApiClient.Models.LocalStoreName>? LocalStoreName { get => _explicitNullValueLocalStoreName; set { _explicitNullValueLocalStoreName = value; AdditionalData?.Remove("localStoreName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("localStoreName"); else _explicitNullProperties?.Remove("localStoreName"); } }

@@ -22,6 +22,8 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             else if (parseNode.GetChildNode("contactlessCurrency") is { } nullNodeContactlessCurrency && nullNodeContactlessCurrency.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContactlessCurrency = null;
             if (parseNode.GetChildNode("hideMinorUnitsInCurrencies") is null) { _explicitNullValueHideMinorUnitsInCurrencies = default!; _explicitNullProperties?.Remove("hideMinorUnitsInCurrencies"); }
             else if (parseNode.GetChildNode("hideMinorUnitsInCurrencies") is { } nullNodeHideMinorUnitsInCurrencies && nullNodeHideMinorUnitsInCurrencies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HideMinorUnitsInCurrencies = null;
+            if (parseNode.GetChildNode("preferredAlternativePaymentMethod") is null) { _explicitNullValuePreferredAlternativePaymentMethod = default!; _explicitNullProperties?.Remove("preferredAlternativePaymentMethod"); }
+            else if (parseNode.GetChildNode("preferredAlternativePaymentMethod") is { } nullNodePreferredAlternativePaymentMethod && nullNodePreferredAlternativePaymentMethod.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreferredAlternativePaymentMethod = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -45,6 +47,16 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 #else
         public List<string> HideMinorUnitsInCurrencies { get => _explicitNullValueHideMinorUnitsInCurrencies; set { _explicitNullValueHideMinorUnitsInCurrencies = value; AdditionalData?.Remove("hideMinorUnitsInCurrencies"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hideMinorUnitsInCurrencies"); else _explicitNullProperties?.Remove("hideMinorUnitsInCurrencies"); } }
         private List<string> _explicitNullValueHideMinorUnitsInCurrencies = default!;
+#endif
+        /// <summary>The alternative payment method (such as a QR code wallet) to show as a button on the terminal&apos;s payment screen. This lets customers choose that payment method directly, while they can still select a different one from a list. Specify the [payment method variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen shows a button that lets customers view a list from which they can choose an alternative payment method.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PreferredAlternativePaymentMethod { get => _explicitNullValuePreferredAlternativePaymentMethod; set { _explicitNullValuePreferredAlternativePaymentMethod = value; AdditionalData?.Remove("preferredAlternativePaymentMethod"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferredAlternativePaymentMethod"); else _explicitNullProperties?.Remove("preferredAlternativePaymentMethod"); } }
+        private string? _explicitNullValuePreferredAlternativePaymentMethod = default!;
+#nullable restore
+#else
+        public string PreferredAlternativePaymentMethod { get => _explicitNullValuePreferredAlternativePaymentMethod; set { _explicitNullValuePreferredAlternativePaymentMethod = value; AdditionalData?.Remove("preferredAlternativePaymentMethod"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferredAlternativePaymentMethod"); else _explicitNullProperties?.Remove("preferredAlternativePaymentMethod"); } }
+        private string _explicitNullValuePreferredAlternativePaymentMethod = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsPayment"/> and sets the default values.
@@ -75,6 +87,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             {
                 { "contactlessCurrency", n => { ContactlessCurrency = n.GetStringValue(); } },
                 { "hideMinorUnitsInCurrencies", n => { HideMinorUnitsInCurrencies = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "preferredAlternativePaymentMethod", n => { PreferredAlternativePaymentMethod = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -86,6 +99,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("contactlessCurrency", ContactlessCurrency);
             writer.WriteCollectionOfPrimitiveValues<string>("hideMinorUnitsInCurrencies", HideMinorUnitsInCurrencies);
+            writer.WriteStringValue("preferredAlternativePaymentMethod", PreferredAlternativePaymentMethod);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

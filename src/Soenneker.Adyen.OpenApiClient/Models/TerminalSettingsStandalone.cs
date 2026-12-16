@@ -26,6 +26,10 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             else if (parseNode.GetChildNode("enableStandalone") is { } nullNodeEnableStandalone && nullNodeEnableStandalone.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableStandalone = null;
             if (parseNode.GetChildNode("merchantReference") is null) { _explicitNullValueMerchantReference = default!; _explicitNullProperties?.Remove("merchantReference"); }
             else if (parseNode.GetChildNode("merchantReference") is { } nullNodeMerchantReference && nullNodeMerchantReference.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MerchantReference = null;
+            if (parseNode.GetChildNode("showMerchantReference") is null) { _explicitNullValueShowMerchantReference = default!; _explicitNullProperties?.Remove("showMerchantReference"); }
+            else if (parseNode.GetChildNode("showMerchantReference") is { } nullNodeShowMerchantReference && nullNodeShowMerchantReference.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ShowMerchantReference = null;
+            if (parseNode.GetChildNode("showStandalonePaymentButton") is null) { _explicitNullValueShowStandalonePaymentButton = default!; _explicitNullProperties?.Remove("showStandalonePaymentButton"); }
+            else if (parseNode.GetChildNode("showStandalonePaymentButton") is { } nullNodeShowStandalonePaymentButton && nullNodeShowStandalonePaymentButton.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ShowStandalonePaymentButton = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -56,6 +60,12 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string MerchantReference { get => _explicitNullValueMerchantReference; set { _explicitNullValueMerchantReference = value; AdditionalData?.Remove("merchantReference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merchantReference"); else _explicitNullProperties?.Remove("merchantReference"); } }
         private string _explicitNullValueMerchantReference = default!;
 #endif
+        /// <summary>Indicates whether a standalone payment terminal shows the merchant reference on the last screen of the transaction flow.</summary>
+        public bool? ShowMerchantReference { get => _explicitNullValueShowMerchantReference; set { _explicitNullValueShowMerchantReference = value; AdditionalData?.Remove("showMerchantReference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("showMerchantReference"); else _explicitNullProperties?.Remove("showMerchantReference"); } }
+        private bool? _explicitNullValueShowMerchantReference = default!;
+        /// <summary>Indicates whether a standalone payment terminal shows a button to start a payment.</summary>
+        public bool? ShowStandalonePaymentButton { get => _explicitNullValueShowStandalonePaymentButton; set { _explicitNullValueShowStandalonePaymentButton = value; AdditionalData?.Remove("showStandalonePaymentButton"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("showStandalonePaymentButton"); else _explicitNullProperties?.Remove("showStandalonePaymentButton"); } }
+        private bool? _explicitNullValueShowStandalonePaymentButton = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsStandalone"/> and sets the default values.
         /// </summary>
@@ -81,12 +91,14 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "currencyCode", n => { CurrencyCode = n.GetStringValue(); } },
                 { "enableGratuities", n => { EnableGratuities = n.GetBoolValue(); } },
                 { "enableStandalone", n => { EnableStandalone = n.GetBoolValue(); } },
                 { "merchantReference", n => { MerchantReference = n.GetStringValue(); } },
+                { "showMerchantReference", n => { ShowMerchantReference = n.GetBoolValue(); } },
+                { "showStandalonePaymentButton", n => { ShowStandalonePaymentButton = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -100,6 +112,8 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             writer.WriteBoolValue("enableGratuities", EnableGratuities);
             writer.WriteBoolValue("enableStandalone", EnableStandalone);
             writer.WriteStringValue("merchantReference", MerchantReference);
+            writer.WriteBoolValue("showMerchantReference", ShowMerchantReference);
+            writer.WriteBoolValue("showStandalonePaymentButton", ShowStandalonePaymentButton);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

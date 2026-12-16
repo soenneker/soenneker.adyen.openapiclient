@@ -24,8 +24,6 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             else if (parseNode.GetChildNode("authorisationMid") is { } nullNodeAuthorisationMid && nullNodeAuthorisationMid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AuthorisationMid = null;
             if (parseNode.GetChildNode("pinSupport") is null) { _explicitNullValuePinSupport = default!; _explicitNullProperties?.Remove("pinSupport"); }
             else if (parseNode.GetChildNode("pinSupport") is { } nullNodePinSupport && nullNodePinSupport.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PinSupport = null;
-            if (parseNode.GetChildNode("terminalId") is null) { _explicitNullValueTerminalId = default!; _explicitNullProperties?.Remove("terminalId"); }
-            else if (parseNode.GetChildNode("terminalId") is { } nullNodeTerminalId && nullNodeTerminalId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TerminalId = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -53,16 +51,6 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <summary>PIN Support. For ecommerce, PIN is required.</summary>
         public global::Soenneker.Adyen.OpenApiClient.Models.ValuelinkInfoPinSupport? PinSupport { get => _explicitNullValuePinSupport; set { _explicitNullValuePinSupport = value; AdditionalData?.Remove("pinSupport"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pinSupport"); else _explicitNullProperties?.Remove("pinSupport"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.ValuelinkInfoPinSupport? _explicitNullValuePinSupport = default!;
-        /// <summary>Terminal ID</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? TerminalId { get => _explicitNullValueTerminalId; set { _explicitNullValueTerminalId = value; AdditionalData?.Remove("terminalId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("terminalId"); else _explicitNullProperties?.Remove("terminalId"); } }
-        private string? _explicitNullValueTerminalId = default!;
-#nullable restore
-#else
-        public string TerminalId { get => _explicitNullValueTerminalId; set { _explicitNullValueTerminalId = value; AdditionalData?.Remove("terminalId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("terminalId"); else _explicitNullProperties?.Remove("terminalId"); } }
-        private string _explicitNullValueTerminalId = default!;
-#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Adyen.OpenApiClient.Models.PaymentMethodSetupInfoValuelink"/> and sets the default values.
         /// </summary>
@@ -86,12 +74,11 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>
             {
                 { "alternateMerchantNumber", n => { AlternateMerchantNumber = n.GetStringValue(); } },
                 { "authorisationMid", n => { AuthorisationMid = n.GetStringValue(); } },
                 { "pinSupport", n => { var parsed = n.GetEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.ValuelinkInfoPinSupport>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePinSupport = default; _explicitNullProperties?.Remove("pinSupport"); AdditionalData["pinSupport"] = unknown; } else { PinSupport = parsed; AdditionalData.Remove("pinSupport"); } } },
-                { "terminalId", n => { TerminalId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -104,7 +91,6 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             writer.WriteStringValue("alternateMerchantNumber", AlternateMerchantNumber);
             writer.WriteStringValue("authorisationMid", AuthorisationMid);
             writer.WriteEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.ValuelinkInfoPinSupport>("pinSupport", PinSupport);
-            writer.WriteStringValue("terminalId", TerminalId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -17,8 +17,12 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("applicationFirmwareVersion") is null) { _explicitNullValueApplicationFirmwareVersion = default!; _explicitNullProperties?.Remove("applicationFirmwareVersion"); }
+            else if (parseNode.GetChildNode("applicationFirmwareVersion") is { } nullNodeApplicationFirmwareVersion && nullNodeApplicationFirmwareVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApplicationFirmwareVersion = null;
             if (parseNode.GetChildNode("assignment") is null) { _explicitNullValueAssignment = default!; _explicitNullProperties?.Remove("assignment"); }
             else if (parseNode.GetChildNode("assignment") is { } nullNodeAssignment && nullNodeAssignment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Assignment = null;
+            if (parseNode.GetChildNode("bluetoothFirmwareVersion") is null) { _explicitNullValueBluetoothFirmwareVersion = default!; _explicitNullProperties?.Remove("bluetoothFirmwareVersion"); }
+            else if (parseNode.GetChildNode("bluetoothFirmwareVersion") is { } nullNodeBluetoothFirmwareVersion && nullNodeBluetoothFirmwareVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BluetoothFirmwareVersion = null;
             if (parseNode.GetChildNode("cloudDeviceApiEndpoint") is null) { _explicitNullValueCloudDeviceApiEndpoint = default!; _explicitNullProperties?.Remove("cloudDeviceApiEndpoint"); }
             else if (parseNode.GetChildNode("cloudDeviceApiEndpoint") is { } nullNodeCloudDeviceApiEndpoint && nullNodeCloudDeviceApiEndpoint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CloudDeviceApiEndpoint = null;
             if (parseNode.GetChildNode("connectivity") is null) { _explicitNullValueConnectivity = default!; _explicitNullProperties?.Remove("connectivity"); }
@@ -45,6 +49,16 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The application firmware version currently in use on the card reader. Only returned for NYC1 card readers.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ApplicationFirmwareVersion { get => _explicitNullValueApplicationFirmwareVersion; set { _explicitNullValueApplicationFirmwareVersion = value; AdditionalData?.Remove("applicationFirmwareVersion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("applicationFirmwareVersion"); else _explicitNullProperties?.Remove("applicationFirmwareVersion"); } }
+        private string? _explicitNullValueApplicationFirmwareVersion = default!;
+#nullable restore
+#else
+        public string ApplicationFirmwareVersion { get => _explicitNullValueApplicationFirmwareVersion; set { _explicitNullValueApplicationFirmwareVersion = value; AdditionalData?.Remove("applicationFirmwareVersion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("applicationFirmwareVersion"); else _explicitNullProperties?.Remove("applicationFirmwareVersion"); } }
+        private string _explicitNullValueApplicationFirmwareVersion = default!;
+#endif
         /// <summary>Indicates the account level to which the terminal is assigned, the [assignment status](https://docs.adyen.com/point-of-sale/automating-terminal-management/assign-terminals-api), and where the terminals is in the process of being reassigned to.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -54,6 +68,16 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 #else
         public global::Soenneker.Adyen.OpenApiClient.Models.TerminalAssignmentComposed Assignment { get => _explicitNullValueAssignment; set { _explicitNullValueAssignment = value; AdditionalData?.Remove("assignment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignment"); else _explicitNullProperties?.Remove("assignment"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.TerminalAssignmentComposed _explicitNullValueAssignment = default!;
+#endif
+        /// <summary>The Bluetooth firmware version currently in use on the card reader. Only returned for NYC1 card readers.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BluetoothFirmwareVersion { get => _explicitNullValueBluetoothFirmwareVersion; set { _explicitNullValueBluetoothFirmwareVersion = value; AdditionalData?.Remove("bluetoothFirmwareVersion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bluetoothFirmwareVersion"); else _explicitNullProperties?.Remove("bluetoothFirmwareVersion"); } }
+        private string? _explicitNullValueBluetoothFirmwareVersion = default!;
+#nullable restore
+#else
+        public string BluetoothFirmwareVersion { get => _explicitNullValueBluetoothFirmwareVersion; set { _explicitNullValueBluetoothFirmwareVersion = value; AdditionalData?.Remove("bluetoothFirmwareVersion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bluetoothFirmwareVersion"); else _explicitNullProperties?.Remove("bluetoothFirmwareVersion"); } }
+        private string _explicitNullValueBluetoothFirmwareVersion = default!;
 #endif
         /// <summary>The [regional base URL](https://docs.adyen.com/api-explorer/terminal-api/1/overview#endpoints-for-cloud-communications) to use for sending Terminal API requests when using cloud communications.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -85,7 +109,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string CountryCode { get => _explicitNullValueCountryCode; set { _explicitNullValueCountryCode = value; AdditionalData?.Remove("countryCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("countryCode"); else _explicitNullProperties?.Remove("countryCode"); } }
         private string _explicitNullValueCountryCode = default!;
 #endif
-        /// <summary>The software release currently in use on the terminal.</summary>
+        /// <summary>The software release currently in use on the terminal. For NYC1 card readers, this is the vendor-reported card reader firmware version instead of an Adyen software release.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FirmwareVersion { get => _explicitNullValueFirmwareVersion; set { _explicitNullValueFirmwareVersion = value; AdditionalData?.Remove("firmwareVersion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("firmwareVersion"); else _explicitNullProperties?.Remove("firmwareVersion"); } }
@@ -174,9 +198,11 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
+                { "applicationFirmwareVersion", n => { ApplicationFirmwareVersion = n.GetStringValue(); } },
                 { "assignment", n => { Assignment = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalAssignmentComposed>(global::Soenneker.Adyen.OpenApiClient.Models.TerminalAssignmentComposed.CreateFromDiscriminatorValue); } },
+                { "bluetoothFirmwareVersion", n => { BluetoothFirmwareVersion = n.GetStringValue(); } },
                 { "cloudDeviceApiEndpoint", n => { CloudDeviceApiEndpoint = n.GetStringValue(); } },
                 { "connectivity", n => { Connectivity = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalConnectivityComposed>(global::Soenneker.Adyen.OpenApiClient.Models.TerminalConnectivityComposed.CreateFromDiscriminatorValue); } },
                 { "countryCode", n => { CountryCode = n.GetStringValue(); } },
@@ -197,7 +223,9 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("applicationFirmwareVersion", ApplicationFirmwareVersion);
             writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalAssignmentComposed>("assignment", Assignment);
+            writer.WriteStringValue("bluetoothFirmwareVersion", BluetoothFirmwareVersion);
             writer.WriteStringValue("cloudDeviceApiEndpoint", CloudDeviceApiEndpoint);
             writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalConnectivityComposed>("connectivity", Connectivity);
             writer.WriteStringValue("countryCode", CountryCode);

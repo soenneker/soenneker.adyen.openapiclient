@@ -20,8 +20,12 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("headerLine1") is null) { _explicitNullValueHeaderLine1 = default!; _explicitNullProperties?.Remove("headerLine1"); }
             else if (parseNode.GetChildNode("headerLine1") is { } nullNodeHeaderLine1 && nullNodeHeaderLine1.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HeaderLine1 = null;
+            if (parseNode.GetChildNode("headerLine1Format") is null) { _explicitNullValueHeaderLine1Format = default!; _explicitNullProperties?.Remove("headerLine1Format"); }
+            else if (parseNode.GetChildNode("headerLine1Format") is { } nullNodeHeaderLine1Format && nullNodeHeaderLine1Format.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HeaderLine1Format = null;
             if (parseNode.GetChildNode("headerLine2") is null) { _explicitNullValueHeaderLine2 = default!; _explicitNullProperties?.Remove("headerLine2"); }
             else if (parseNode.GetChildNode("headerLine2") is { } nullNodeHeaderLine2 && nullNodeHeaderLine2.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HeaderLine2 = null;
+            if (parseNode.GetChildNode("headerLine2Format") is null) { _explicitNullValueHeaderLine2Format = default!; _explicitNullProperties?.Remove("headerLine2Format"); }
+            else if (parseNode.GetChildNode("headerLine2Format") is { } nullNodeHeaderLine2Format && nullNodeHeaderLine2Format.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HeaderLine2Format = null;
             if (parseNode.GetChildNode("logo") is null) { _explicitNullValueLogo = default!; _explicitNullProperties?.Remove("logo"); }
             else if (parseNode.GetChildNode("logo") is { } nullNodeLogo && nullNodeLogo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Logo = null;
             if (parseNode.GetChildNode("promptBeforePrinting") is null) { _explicitNullValuePromptBeforePrinting = default!; _explicitNullProperties?.Remove("promptBeforePrinting"); }
@@ -42,6 +46,9 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string HeaderLine1 { get => _explicitNullValueHeaderLine1; set { _explicitNullValueHeaderLine1 = value; AdditionalData?.Remove("headerLine1"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("headerLine1"); else _explicitNullProperties?.Remove("headerLine1"); } }
         private string _explicitNullValueHeaderLine1 = default!;
 #endif
+        /// <summary>The text style of the first header line on the receipt. Default: **emphasis**.Possible values:* **normal**: regular text.* **emphasis**: bold text.</summary>
+        public global::Soenneker.Adyen.OpenApiClient.Models.ReceiptOptionsHeaderLine1Format? HeaderLine1Format { get => _explicitNullValueHeaderLine1Format; set { _explicitNullValueHeaderLine1Format = value; AdditionalData?.Remove("headerLine1Format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("headerLine1Format"); else _explicitNullProperties?.Remove("headerLine1Format"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.ReceiptOptionsHeaderLine1Format? _explicitNullValueHeaderLine1Format = default!;
         /// <summary>The text of the second header line to be shown on the receipt.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -52,6 +59,9 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string HeaderLine2 { get => _explicitNullValueHeaderLine2; set { _explicitNullValueHeaderLine2 = value; AdditionalData?.Remove("headerLine2"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("headerLine2"); else _explicitNullProperties?.Remove("headerLine2"); } }
         private string _explicitNullValueHeaderLine2 = default!;
 #endif
+        /// <summary>The text style of the second header line on the receipt. Default: **emphasis**.Possible values:* **normal**: regular text.* **emphasis**: bold text.</summary>
+        public global::Soenneker.Adyen.OpenApiClient.Models.ReceiptOptionsHeaderLine2Format? HeaderLine2Format { get => _explicitNullValueHeaderLine2Format; set { _explicitNullValueHeaderLine2Format = value; AdditionalData?.Remove("headerLine2Format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("headerLine2Format"); else _explicitNullProperties?.Remove("headerLine2Format"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.ReceiptOptionsHeaderLine2Format? _explicitNullValueHeaderLine2Format = default!;
         /// <summary>The receipt logo converted to a Base64-encoded string. The image must be a .bmp file of &lt; 256 KB, dimensions 240 (H) x 384 (W) px.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -100,10 +110,12 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "headerLine1", n => { HeaderLine1 = n.GetStringValue(); } },
+                { "headerLine1Format", n => { var parsed = n.GetEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.ReceiptOptionsHeaderLine1Format>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueHeaderLine1Format = default; _explicitNullProperties?.Remove("headerLine1Format"); AdditionalData["headerLine1Format"] = unknown; } else { HeaderLine1Format = parsed; AdditionalData.Remove("headerLine1Format"); } } },
                 { "headerLine2", n => { HeaderLine2 = n.GetStringValue(); } },
+                { "headerLine2Format", n => { var parsed = n.GetEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.ReceiptOptionsHeaderLine2Format>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueHeaderLine2Format = default; _explicitNullProperties?.Remove("headerLine2Format"); AdditionalData["headerLine2Format"] = unknown; } else { HeaderLine2Format = parsed; AdditionalData.Remove("headerLine2Format"); } } },
                 { "logo", n => { Logo = n.GetStringValue(); } },
                 { "promptBeforePrinting", n => { PromptBeforePrinting = n.GetBoolValue(); } },
                 { "qrCodeData", n => { QrCodeData = n.GetStringValue(); } },
@@ -117,7 +129,9 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("headerLine1", HeaderLine1);
+            writer.WriteEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.ReceiptOptionsHeaderLine1Format>("headerLine1Format", HeaderLine1Format);
             writer.WriteStringValue("headerLine2", HeaderLine2);
+            writer.WriteEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.ReceiptOptionsHeaderLine2Format>("headerLine2Format", HeaderLine2Format);
             writer.WriteStringValue("logo", Logo);
             writer.WriteBoolValue("promptBeforePrinting", PromptBeforePrinting);
             writer.WriteStringValue("qrCodeData", QrCodeData);

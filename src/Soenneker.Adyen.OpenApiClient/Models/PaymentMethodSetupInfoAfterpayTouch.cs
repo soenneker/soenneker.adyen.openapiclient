@@ -26,7 +26,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Support Email</summary>
+        /// <summary>Your customer support email address, used by Afterpay as your support contact. Use a real support email address that you monitor. Do not use a placeholder, no-reply, internal, or personal email address.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SupportEmail { get => _explicitNullValueSupportEmail; set { _explicitNullValueSupportEmail = value; AdditionalData?.Remove("supportEmail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supportEmail"); else _explicitNullProperties?.Remove("supportEmail"); } }

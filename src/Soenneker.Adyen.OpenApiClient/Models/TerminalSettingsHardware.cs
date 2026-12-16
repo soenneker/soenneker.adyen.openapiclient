@@ -18,25 +18,54 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("accessibility") is null) { _explicitNullValueAccessibility = default!; _explicitNullProperties?.Remove("accessibility"); }
+            else if (parseNode.GetChildNode("accessibility") is { } nullNodeAccessibility && nullNodeAccessibility.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Accessibility = null;
             if (parseNode.GetChildNode("displayMaximumBackLight") is null) { _explicitNullValueDisplayMaximumBackLight = default!; _explicitNullProperties?.Remove("displayMaximumBackLight"); }
             else if (parseNode.GetChildNode("displayMaximumBackLight") is { } nullNodeDisplayMaximumBackLight && nullNodeDisplayMaximumBackLight.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayMaximumBackLight = null;
+            if (parseNode.GetChildNode("maintenanceInterval") is null) { _explicitNullValueMaintenanceInterval = default!; _explicitNullProperties?.Remove("maintenanceInterval"); }
+            else if (parseNode.GetChildNode("maintenanceInterval") is { } nullNodeMaintenanceInterval && nullNodeMaintenanceInterval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaintenanceInterval = null;
             if (parseNode.GetChildNode("resetTotalsHour") is null) { _explicitNullValueResetTotalsHour = default!; _explicitNullProperties?.Remove("resetTotalsHour"); }
             else if (parseNode.GetChildNode("resetTotalsHour") is { } nullNodeResetTotalsHour && nullNodeResetTotalsHour.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResetTotalsHour = null;
             if (parseNode.GetChildNode("restartHour") is null) { _explicitNullValueRestartHour = default!; _explicitNullProperties?.Remove("restartHour"); }
             else if (parseNode.GetChildNode("restartHour") is { } nullNodeRestartHour && nullNodeRestartHour.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RestartHour = null;
+            if (parseNode.GetChildNode("volume") is null) { _explicitNullValueVolume = default!; _explicitNullProperties?.Remove("volume"); }
+            else if (parseNode.GetChildNode("volume") is { } nullNodeVolume && nullNodeVolume.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Volume = null;
         }
 
+        /// <summary>Accessibility settings for the terminal.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Adyen.OpenApiClient.Models.HardwareAccessibility? Accessibility { get => _explicitNullValueAccessibility; set { _explicitNullValueAccessibility = value; AdditionalData?.Remove("accessibility"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accessibility"); else _explicitNullProperties?.Remove("accessibility"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.HardwareAccessibility? _explicitNullValueAccessibility = default!;
+#nullable restore
+#else
+        public global::Soenneker.Adyen.OpenApiClient.Models.HardwareAccessibility Accessibility { get => _explicitNullValueAccessibility; set { _explicitNullValueAccessibility = value; AdditionalData?.Remove("accessibility"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accessibility"); else _explicitNullProperties?.Remove("accessibility"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.HardwareAccessibility _explicitNullValueAccessibility = default!;
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The brightness of the display when the terminal is being used, expressed as a percentage.</summary>
         public int? DisplayMaximumBackLight { get => _explicitNullValueDisplayMaximumBackLight; set { _explicitNullValueDisplayMaximumBackLight = value; AdditionalData?.Remove("displayMaximumBackLight"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("displayMaximumBackLight"); else _explicitNullProperties?.Remove("displayMaximumBackLight"); } }
         private int? _explicitNullValueDisplayMaximumBackLight = default!;
+        /// <summary>The time, in minutes, between maintenance calls, when the terminal checks the Adyen platform for pending configuration changes or releases. By default, the maintenance interval is 180 minutes. Minimum value: 15, maximum value: 720.</summary>
+        public int? MaintenanceInterval { get => _explicitNullValueMaintenanceInterval; set { _explicitNullValueMaintenanceInterval = value; AdditionalData?.Remove("maintenanceInterval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("maintenanceInterval"); else _explicitNullProperties?.Remove("maintenanceInterval"); } }
+        private int? _explicitNullValueMaintenanceInterval = default!;
         /// <summary>The hour of the day when the terminal is set to reset the Totals report. By default, the reset hour is at 6:00 AM in the timezone of the terminal. Minimum value: 0, maximum value: 23.</summary>
         public int? ResetTotalsHour { get => _explicitNullValueResetTotalsHour; set { _explicitNullValueResetTotalsHour = value; AdditionalData?.Remove("resetTotalsHour"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resetTotalsHour"); else _explicitNullProperties?.Remove("resetTotalsHour"); } }
         private int? _explicitNullValueResetTotalsHour = default!;
         /// <summary>The hour of the day when the terminal is set to reboot to apply the configuration and software updates. By default, the restart hour is at 6:00 AM in the timezone of the terminal. Minimum value: 0, maximum value: 23.</summary>
         public int? RestartHour { get => _explicitNullValueRestartHour; set { _explicitNullValueRestartHour = value; AdditionalData?.Remove("restartHour"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restartHour"); else _explicitNullProperties?.Remove("restartHour"); } }
         private int? _explicitNullValueRestartHour = default!;
+        /// <summary>Settings for the volume of terminal sounds.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Adyen.OpenApiClient.Models.HardwareVolume? Volume { get => _explicitNullValueVolume; set { _explicitNullValueVolume = value; AdditionalData?.Remove("volume"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("volume"); else _explicitNullProperties?.Remove("volume"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.HardwareVolume? _explicitNullValueVolume = default!;
+#nullable restore
+#else
+        public global::Soenneker.Adyen.OpenApiClient.Models.HardwareVolume Volume { get => _explicitNullValueVolume; set { _explicitNullValueVolume = value; AdditionalData?.Remove("volume"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("volume"); else _explicitNullProperties?.Remove("volume"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.HardwareVolume _explicitNullValueVolume = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsHardware"/> and sets the default values.
         /// </summary>
@@ -62,11 +91,14 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
+                { "accessibility", n => { Accessibility = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.HardwareAccessibility>(global::Soenneker.Adyen.OpenApiClient.Models.HardwareAccessibility.CreateFromDiscriminatorValue); } },
                 { "displayMaximumBackLight", n => { DisplayMaximumBackLight = n.GetIntValue(); } },
+                { "maintenanceInterval", n => { MaintenanceInterval = n.GetIntValue(); } },
                 { "resetTotalsHour", n => { ResetTotalsHour = n.GetIntValue(); } },
                 { "restartHour", n => { RestartHour = n.GetIntValue(); } },
+                { "volume", n => { Volume = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.HardwareVolume>(global::Soenneker.Adyen.OpenApiClient.Models.HardwareVolume.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -76,9 +108,12 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.HardwareAccessibility>("accessibility", Accessibility);
             writer.WriteIntValue("displayMaximumBackLight", DisplayMaximumBackLight);
+            writer.WriteIntValue("maintenanceInterval", MaintenanceInterval);
             writer.WriteIntValue("resetTotalsHour", ResetTotalsHour);
             writer.WriteIntValue("restartHour", RestartHour);
+            writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.HardwareVolume>("volume", Volume);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

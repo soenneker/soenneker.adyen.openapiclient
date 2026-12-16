@@ -80,7 +80,7 @@ namespace Soenneker.Adyen.OpenApiClient.ManagementServiceV3.Companies.Item.Users
             return await RequestAdapter.SendAsync<global::Soenneker.Adyen.OpenApiClient.Models.ListCompanyUsersResponse>(requestInfo, global::Soenneker.Adyen.OpenApiClient.Models.ListCompanyUsersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates the user for the `companyId` identified in the path.To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions):* Management API—Users read and write
+        /// Creates the user for the `companyId` identified in the path.To set the user&apos;s access, include `accountAccess` with all three fields. An empty list assigns nothing of that type. The user needs at least one of these: company access, a merchant account, or an account group. Otherwise, the request returns HTTP **422** and the user is not created. If you already use `associatedMerchantAccounts` and `accountGroups`, you can keep using them, but do not combine them with `accountAccess`.If you use `associatedMerchantAccounts` and `accountGroups`, and both are empty or not included, the user gets company access. Otherwise, the user gets access only to the merchant accounts and account groups in the request.To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions):* Management API—Users read and write
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Adyen.OpenApiClient.Models.CreateCompanyUserResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -134,7 +134,7 @@ namespace Soenneker.Adyen.OpenApiClient.ManagementServiceV3.Companies.Item.Users
             return requestInfo;
         }
         /// <summary>
-        /// Creates the user for the `companyId` identified in the path.To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions):* Management API—Users read and write
+        /// Creates the user for the `companyId` identified in the path.To set the user&apos;s access, include `accountAccess` with all three fields. An empty list assigns nothing of that type. The user needs at least one of these: company access, a merchant account, or an account group. Otherwise, the request returns HTTP **422** and the user is not created. If you already use `associatedMerchantAccounts` and `accountGroups`, you can keep using them, but do not combine them with `accountAccess`.If you use `associatedMerchantAccounts` and `accountGroups`, and both are empty or not included, the user gets company access. Otherwise, the user gets access only to the merchant accounts and account groups in the request.To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions):* Management API—Users read and write
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

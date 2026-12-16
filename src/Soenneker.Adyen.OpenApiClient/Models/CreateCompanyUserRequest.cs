@@ -17,6 +17,8 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("accountAccess") is null) { _explicitNullValueAccountAccess = default!; _explicitNullProperties?.Remove("accountAccess"); }
+            else if (parseNode.GetChildNode("accountAccess") is { } nullNodeAccountAccess && nullNodeAccountAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccountAccess = null;
             if (parseNode.GetChildNode("accountGroups") is null) { _explicitNullValueAccountGroups = default!; _explicitNullProperties?.Remove("accountGroups"); }
             else if (parseNode.GetChildNode("accountGroups") is { } nullNodeAccountGroups && nullNodeAccountGroups.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccountGroups = null;
             if (parseNode.GetChildNode("associatedMerchantAccounts") is null) { _explicitNullValueAssociatedMerchantAccounts = default!; _explicitNullProperties?.Remove("associatedMerchantAccounts"); }
@@ -35,6 +37,16 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             else if (parseNode.GetChildNode("username") is { } nullNodeUsername && nullNodeUsername.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Username = null;
         }
 
+        /// <summary>The company, merchant account, and account group access to give the user. Include all three fields. An empty list assigns nothing of that type. If the request leaves the user with no access, it returns HTTP **422**. If you already use `associatedMerchantAccounts` and `accountGroups`, you can keep using them, but do not combine them with this object.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Adyen.OpenApiClient.Models.CreateCompanyUserRequestAccountAccess? AccountAccess { get => _explicitNullValueAccountAccess; set { _explicitNullValueAccountAccess = value; AdditionalData?.Remove("accountAccess"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountAccess"); else _explicitNullProperties?.Remove("accountAccess"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.CreateCompanyUserRequestAccountAccess? _explicitNullValueAccountAccess = default!;
+#nullable restore
+#else
+        public global::Soenneker.Adyen.OpenApiClient.Models.CreateCompanyUserRequestAccountAccess AccountAccess { get => _explicitNullValueAccountAccess; set { _explicitNullValueAccountAccess = value; AdditionalData?.Remove("accountAccess"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountAccess"); else _explicitNullProperties?.Remove("accountAccess"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.CreateCompanyUserRequestAccountAccess _explicitNullValueAccountAccess = default!;
+#endif
         /// <summary>The list of [account groups](https://docs.adyen.com/account/account-structure#account-groups) associated with this user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -140,8 +152,9 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
+                { "accountAccess", n => { AccountAccess = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.CreateCompanyUserRequestAccountAccess>(global::Soenneker.Adyen.OpenApiClient.Models.CreateCompanyUserRequestAccountAccess.CreateFromDiscriminatorValue); } },
                 { "accountGroups", n => { AccountGroups = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "associatedMerchantAccounts", n => { AssociatedMerchantAccounts = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
@@ -159,6 +172,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.CreateCompanyUserRequestAccountAccess>("accountAccess", AccountAccess);
             writer.WriteCollectionOfPrimitiveValues<string>("accountGroups", AccountGroups);
             writer.WriteCollectionOfPrimitiveValues<string>("associatedMerchantAccounts", AssociatedMerchantAccounts);
             writer.WriteStringValue("email", Email);
