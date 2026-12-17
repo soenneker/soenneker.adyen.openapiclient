@@ -2,7 +2,7 @@
   "descriptionHash": "9E2B2200C1F585913D036A324E30CA56BC14921353970527F9E7BFEE7087B855F5938FD8C5DE6D8E765C9FB4E9B0A4A6847003B2CB10508B6E21AAFBEC17ACDD",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "AdyenOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Adyen.OpenApiClient",
