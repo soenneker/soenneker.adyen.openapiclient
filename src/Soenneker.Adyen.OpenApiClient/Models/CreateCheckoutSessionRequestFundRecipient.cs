@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Adyen.OpenApiClient.Models
 {
     /// <summary>
-    /// the person or entity receiving the money
+    /// the person or entity receiving the moneyNot supported when `mode` is **hosted**.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateCheckoutSessionRequestFundRecipient : IAdditionalDataHolder, IParsable

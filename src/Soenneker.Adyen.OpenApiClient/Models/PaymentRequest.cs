@@ -789,7 +789,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public global::Soenneker.Adyen.OpenApiClient.Models.PaymentRequestSurcharge Surcharge { get => _explicitNullValueSurcharge; set { _explicitNullValueSurcharge = value; AdditionalData?.Remove("surcharge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("surcharge"); else _explicitNullProperties?.Remove("surcharge"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.PaymentRequestSurcharge _explicitNullValueSurcharge = default!;
 #endif
-        /// <summary>The tax calculated by Adyen for this payment. Contains the token returned by `/calculateTax`.</summary>
+        /// <summary>The tax data for this payment. The fields depend on `taxCountryCode`:* **IN**: the `taxCalculationToken` returned by `/calculateTax`.* **BR**: the CBS and IBS amounts included in `amount.value`, for Pix payments.`taxCountryCode` is required.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Adyen.OpenApiClient.Models.PaymentRequestTaxCalculation? TaxCalculation { get => _explicitNullValueTaxCalculation; set { _explicitNullValueTaxCalculation = value; AdditionalData?.Remove("taxCalculation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taxCalculation"); else _explicitNullProperties?.Remove("taxCalculation"); } }

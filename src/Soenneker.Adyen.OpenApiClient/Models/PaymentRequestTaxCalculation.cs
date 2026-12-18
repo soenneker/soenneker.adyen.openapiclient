@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Adyen.OpenApiClient.Models
 {
     /// <summary>
-    /// The tax calculated by Adyen for this payment. Contains the token returned by `/calculateTax`.
+    /// The tax data for this payment. The fields depend on `taxCountryCode`:* **IN**: the `taxCalculationToken` returned by `/calculateTax`.* **BR**: the CBS and IBS amounts included in `amount.value`, for Pix payments.`taxCountryCode` is required.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PaymentRequestTaxCalculation : IAdditionalDataHolder, IParsable
@@ -18,21 +18,21 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("taxCalculationToken") is null) { _explicitNullValueTaxCalculationToken = default!; _explicitNullProperties?.Remove("taxCalculationToken"); }
-            else if (parseNode.GetChildNode("taxCalculationToken") is { } nullNodeTaxCalculationToken && nullNodeTaxCalculationToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TaxCalculationToken = null;
+            if (parseNode.GetChildNode("taxCountryCode") is null) { _explicitNullValueTaxCountryCode = default!; _explicitNullProperties?.Remove("taxCountryCode"); }
+            else if (parseNode.GetChildNode("taxCountryCode") is { } nullNodeTaxCountryCode && nullNodeTaxCountryCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TaxCountryCode = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The `taxCalculationToken` returned by `/calculateTax`. Treat the token as opaque: do not parse or modify it.</summary>
+        /// <summary>The taxCountryCode property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? TaxCalculationToken { get => _explicitNullValueTaxCalculationToken; set { _explicitNullValueTaxCalculationToken = value; AdditionalData?.Remove("taxCalculationToken"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taxCalculationToken"); else _explicitNullProperties?.Remove("taxCalculationToken"); } }
-        private string? _explicitNullValueTaxCalculationToken = default!;
+        public string? TaxCountryCode { get => _explicitNullValueTaxCountryCode; set { _explicitNullValueTaxCountryCode = value; AdditionalData?.Remove("taxCountryCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taxCountryCode"); else _explicitNullProperties?.Remove("taxCountryCode"); } }
+        private string? _explicitNullValueTaxCountryCode = default!;
 #nullable restore
 #else
-        public string TaxCalculationToken { get => _explicitNullValueTaxCalculationToken; set { _explicitNullValueTaxCalculationToken = value; AdditionalData?.Remove("taxCalculationToken"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taxCalculationToken"); else _explicitNullProperties?.Remove("taxCalculationToken"); } }
-        private string _explicitNullValueTaxCalculationToken = default!;
+        public string TaxCountryCode { get => _explicitNullValueTaxCountryCode; set { _explicitNullValueTaxCountryCode = value; AdditionalData?.Remove("taxCountryCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taxCountryCode"); else _explicitNullProperties?.Remove("taxCountryCode"); } }
+        private string _explicitNullValueTaxCountryCode = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Adyen.OpenApiClient.Models.PaymentRequestTaxCalculation"/> and sets the default values.
@@ -59,7 +59,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "taxCalculationToken", n => { TaxCalculationToken = n.GetStringValue(); } },
+                { "taxCountryCode", n => { TaxCountryCode = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -69,7 +69,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("taxCalculationToken", TaxCalculationToken);
+            writer.WriteStringValue("taxCountryCode", TaxCountryCode);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Adyen.OpenApiClient.Models
 {
     /// <summary>
-    /// Configuration data for 3DS payments.
+    /// Configuration data for 3DS payments.Not supported when `mode` is **hosted**.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateCheckoutSessionResponseAuthenticationData : IAdditionalDataHolder, IParsable
