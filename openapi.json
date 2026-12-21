@@ -139444,7 +139444,7 @@
         "properties": {
           "fnaNumber": {
             "type": "string",
-            "description": "Food and Nutrition Administration (FNA) number for EBT."
+            "description": "The seven-digit Food and Nutrition Administration (FNA) number used to accept Electronic Benefits Transfer (EBT) payments."
           }
         },
         "additionalProperties": {
@@ -147039,6 +147039,17 @@
           "object"
         ],
         "properties": {
+          "sim2Apn": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The Access Point Name (APN) that the terminal uses to connect to the mobile network through the SIM card in its second SIM slot. Use this setting when configuring a third-party SIM card. For more information, see [activating a third-party SIM card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).",
+            "example": "example.apn"
+          },
           "simcardStatus": {
             "$ref": "#/components/schemas/ConnectivitySimcardStatus"
           },
@@ -147423,11 +147434,18 @@
             "type": "string",
             "description": "The passcode for referenced and unreferenced refunds on standalone terminals."
           },
+          "screenLockEnabled": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Indicates if a passcode is needed to unlock the terminal after a period of inactivity:\n\n* If **true** and a `screenLockPin` is set, the passcode must be entered.\n* No passcode is needed if **false**, or if **true** and no `screenLockPin` is set."
+          },
           "screenLockPin": {
             "maxLength": 6,
             "minLength": 4,
             "type": "string",
-            "description": "The passcode to unlock the terminal screen after a timeout."
+            "description": "The passcode to unlock the terminal screen after a period of inactivity."
           },
           "txMenuPin": {
             "maxLength": 6,
@@ -151753,6 +151771,7 @@
           "credtodos_private_debit",
           "cup",
           "diners",
+          "directdebit_AU",
           "directdebit_GB",
           "discover",
           "ebanking_FI",
@@ -152083,6 +152102,10 @@
             {
               "value": "diners",
               "name": "Diners"
+            },
+            {
+              "value": "directdebit_AU",
+              "name": "DirectdebitAu"
             },
             {
               "value": "directdebit_GB",
@@ -152566,6 +152589,7 @@
           "credtodos_private_debit",
           "cup",
           "diners",
+          "directdebit_AU",
           "directdebit_GB",
           "discover",
           "ebanking_FI",
@@ -152897,6 +152921,10 @@
             {
               "value": "diners",
               "name": "Diners"
+            },
+            {
+              "value": "directdebit_AU",
+              "name": "DirectdebitAu"
             },
             {
               "value": "directdebit_GB",
@@ -239920,6 +239948,17 @@
           "Connectivity": {
             "type": "object",
             "properties": {
+              "sim2Apn": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$",
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "The Access Point Name (APN) that the terminal uses to connect to the mobile network through the SIM card in its second SIM slot. Use this setting when configuring a third-party SIM card. For more information, see [activating a third-party SIM card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).",
+                "example": "example.apn"
+              },
               "simcardStatus": {
                 "$ref": "#/components/schemas/ConnectivitySimcardStatus"
               },
@@ -240169,11 +240208,18 @@
                 "type": "string",
                 "description": "The passcode for referenced and unreferenced refunds on standalone terminals."
               },
+              "screenLockEnabled": {
+                "type": [
+                  "null",
+                  "boolean"
+                ],
+                "description": "Indicates if a passcode is needed to unlock the terminal after a period of inactivity:\n\n* If **true** and a `screenLockPin` is set, the passcode must be entered.\n* No passcode is needed if **false**, or if **true** and no `screenLockPin` is set."
+              },
               "screenLockPin": {
                 "maxLength": 6,
                 "minLength": 4,
                 "type": "string",
-                "description": "The passcode to unlock the terminal screen after a timeout."
+                "description": "The passcode to unlock the terminal screen after a period of inactivity."
               },
               "txMenuPin": {
                 "maxLength": 6,

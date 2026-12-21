@@ -22,6 +22,8 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             else if (parseNode.GetChildNode("adminMenuPin") is { } nullNodeAdminMenuPin && nullNodeAdminMenuPin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdminMenuPin = null;
             if (parseNode.GetChildNode("refundPin") is null) { _explicitNullValueRefundPin = default!; _explicitNullProperties?.Remove("refundPin"); }
             else if (parseNode.GetChildNode("refundPin") is { } nullNodeRefundPin && nullNodeRefundPin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RefundPin = null;
+            if (parseNode.GetChildNode("screenLockEnabled") is null) { _explicitNullValueScreenLockEnabled = default!; _explicitNullProperties?.Remove("screenLockEnabled"); }
+            else if (parseNode.GetChildNode("screenLockEnabled") is { } nullNodeScreenLockEnabled && nullNodeScreenLockEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScreenLockEnabled = null;
             if (parseNode.GetChildNode("screenLockPin") is null) { _explicitNullValueScreenLockPin = default!; _explicitNullProperties?.Remove("screenLockPin"); }
             else if (parseNode.GetChildNode("screenLockPin") is { } nullNodeScreenLockPin && nullNodeScreenLockPin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScreenLockPin = null;
             if (parseNode.GetChildNode("txMenuPin") is null) { _explicitNullValueTxMenuPin = default!; _explicitNullProperties?.Remove("txMenuPin"); }
@@ -50,7 +52,10 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string RefundPin { get => _explicitNullValueRefundPin; set { _explicitNullValueRefundPin = value; AdditionalData?.Remove("refundPin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refundPin"); else _explicitNullProperties?.Remove("refundPin"); } }
         private string _explicitNullValueRefundPin = default!;
 #endif
-        /// <summary>The passcode to unlock the terminal screen after a timeout.</summary>
+        /// <summary>Indicates if a passcode is needed to unlock the terminal after a period of inactivity:* If **true** and a `screenLockPin` is set, the passcode must be entered.* No passcode is needed if **false**, or if **true** and no `screenLockPin` is set.</summary>
+        public bool? ScreenLockEnabled { get => _explicitNullValueScreenLockEnabled; set { _explicitNullValueScreenLockEnabled = value; AdditionalData?.Remove("screenLockEnabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("screenLockEnabled"); else _explicitNullProperties?.Remove("screenLockEnabled"); } }
+        private bool? _explicitNullValueScreenLockEnabled = default!;
+        /// <summary>The passcode to unlock the terminal screen after a period of inactivity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ScreenLockPin { get => _explicitNullValueScreenLockPin; set { _explicitNullValueScreenLockPin = value; AdditionalData?.Remove("screenLockPin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("screenLockPin"); else _explicitNullProperties?.Remove("screenLockPin"); } }
@@ -95,10 +100,11 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "adminMenuPin", n => { AdminMenuPin = n.GetStringValue(); } },
                 { "refundPin", n => { RefundPin = n.GetStringValue(); } },
+                { "screenLockEnabled", n => { ScreenLockEnabled = n.GetBoolValue(); } },
                 { "screenLockPin", n => { ScreenLockPin = n.GetStringValue(); } },
                 { "txMenuPin", n => { TxMenuPin = n.GetStringValue(); } },
             };
@@ -112,6 +118,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("adminMenuPin", AdminMenuPin);
             writer.WriteStringValue("refundPin", RefundPin);
+            writer.WriteBoolValue("screenLockEnabled", ScreenLockEnabled);
             writer.WriteStringValue("screenLockPin", ScreenLockPin);
             writer.WriteStringValue("txMenuPin", TxMenuPin);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -18,6 +18,8 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("sim2Apn") is null) { _explicitNullValueSim2Apn = default!; _explicitNullProperties?.Remove("sim2Apn"); }
+            else if (parseNode.GetChildNode("sim2Apn") is { } nullNodeSim2Apn && nullNodeSim2Apn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sim2Apn = null;
             if (parseNode.GetChildNode("simcardStatus") is null) { _explicitNullValueSimcardStatus = default!; _explicitNullProperties?.Remove("simcardStatus"); }
             else if (parseNode.GetChildNode("simcardStatus") is { } nullNodeSimcardStatus && nullNodeSimcardStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SimcardStatus = null;
             if (parseNode.GetChildNode("terminalIPAddressURL") is null) { _explicitNullValueTerminalIPAddressURL = default!; _explicitNullProperties?.Remove("terminalIPAddressURL"); }
@@ -26,6 +28,16 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The Access Point Name (APN) that the terminal uses to connect to the mobile network through the SIM card in its second SIM slot. Use this setting when configuring a third-party SIM card. For more information, see [activating a third-party SIM card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Sim2Apn { get => _explicitNullValueSim2Apn; set { _explicitNullValueSim2Apn = value; AdditionalData?.Remove("sim2Apn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sim2Apn"); else _explicitNullProperties?.Remove("sim2Apn"); } }
+        private string? _explicitNullValueSim2Apn = default!;
+#nullable restore
+#else
+        public string Sim2Apn { get => _explicitNullValueSim2Apn; set { _explicitNullValueSim2Apn = value; AdditionalData?.Remove("sim2Apn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sim2Apn"); else _explicitNullProperties?.Remove("sim2Apn"); } }
+        private string _explicitNullValueSim2Apn = default!;
+#endif
         /// <summary>Indicates the status of the SIM card in the payment terminal. Can be updated and received only at terminal level, and only for models that support cellular connectivity.Possible values:* **ACTIVATED**: the SIM card is activated. Cellular connectivity may still need to be enabled on the terminal itself, in the **Network** settings.* **INVENTORY**: the SIM card is not activated. The terminal can&apos;t use cellular connectivity.</summary>
         public global::Soenneker.Adyen.OpenApiClient.Models.ConnectivitySimcardStatus? SimcardStatus { get => _explicitNullValueSimcardStatus; set { _explicitNullValueSimcardStatus = value; AdditionalData?.Remove("simcardStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("simcardStatus"); else _explicitNullProperties?.Remove("simcardStatus"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.ConnectivitySimcardStatus? _explicitNullValueSimcardStatus = default!;
@@ -66,6 +78,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "sim2Apn", n => { Sim2Apn = n.GetStringValue(); } },
                 { "simcardStatus", n => { var parsed = n.GetEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.ConnectivitySimcardStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSimcardStatus = default; _explicitNullProperties?.Remove("simcardStatus"); AdditionalData["simcardStatus"] = unknown; } else { SimcardStatus = parsed; AdditionalData.Remove("simcardStatus"); } } },
                 { "terminalIPAddressURL", n => { TerminalIPAddressURL = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsConnectivityTerminalIpAddressUrl>(global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsConnectivityTerminalIpAddressUrl.CreateFromDiscriminatorValue); } },
             };
@@ -77,6 +90,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("sim2Apn", Sim2Apn);
             writer.WriteEnumValue<global::Soenneker.Adyen.OpenApiClient.Models.ConnectivitySimcardStatus>("simcardStatus", SimcardStatus);
             writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsConnectivityTerminalIpAddressUrl>("terminalIPAddressURL", TerminalIPAddressURL);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

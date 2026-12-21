@@ -118178,6 +118178,17 @@
           "object"
         ],
         "properties": {
+          "sim2Apn": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The Access Point Name (APN) that the terminal uses to connect to the mobile network through the SIM card in its second SIM slot. Use this setting when configuring a third-party SIM card. For more information, see [activating a third-party SIM card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).",
+            "example": "example.apn"
+          },
           "simcardStatus": {
             "description": "Indicates the status of the SIM card in the payment terminal. Can be updated and received only at terminal level, and only for models that support cellular connectivity.\n\nPossible values:\n* **ACTIVATED**: the SIM card is activated. Cellular connectivity may still need to be enabled on the terminal itself, in the **Network** settings.\n* **INVENTORY**: the SIM card is not activated. The terminal can\u0027t use cellular connectivity.",
             "$ref": "#/components/schemas/ConnectivitySimcardStatus"
@@ -118540,11 +118551,18 @@
             "type": "string",
             "description": "The passcode for referenced and unreferenced refunds on standalone terminals."
           },
+          "screenLockEnabled": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Indicates if a passcode is needed to unlock the terminal after a period of inactivity:\n\n* If **true** and a \u0060screenLockPin\u0060 is set, the passcode must be entered.\n* No passcode is needed if **false**, or if **true** and no \u0060screenLockPin\u0060 is set."
+          },
           "screenLockPin": {
             "maxLength": 6,
             "minLength": 4,
             "type": "string",
-            "description": "The passcode to unlock the terminal screen after a timeout."
+            "description": "The passcode to unlock the terminal screen after a period of inactivity."
           },
           "txMenuPin": {
             "maxLength": 6,
@@ -122827,6 +122845,7 @@
           "credtodos_private_debit",
           "cup",
           "diners",
+          "directdebit_AU",
           "directdebit_GB",
           "discover",
           "ebanking_FI",
@@ -123157,6 +123176,10 @@
             {
               "value": "diners",
               "name": "Diners"
+            },
+            {
+              "value": "directdebit_AU",
+              "name": "DirectdebitAu"
             },
             {
               "value": "directdebit_GB",
@@ -123640,6 +123663,7 @@
           "credtodos_private_debit",
           "cup",
           "diners",
+          "directdebit_AU",
           "directdebit_GB",
           "discover",
           "ebanking_FI",
@@ -123971,6 +123995,10 @@
             {
               "value": "diners",
               "name": "Diners"
+            },
+            {
+              "value": "directdebit_AU",
+              "name": "DirectdebitAu"
             },
             {
               "value": "directdebit_GB",
@@ -188275,7 +188303,7 @@
         "properties": {
           "fnaNumber": {
             "type": "string",
-            "description": "Food and Nutrition Administration (FNA) number for EBT."
+            "description": "The seven-digit Food and Nutrition Administration (FNA) number used to accept Electronic Benefits Transfer (EBT) payments."
           }
         },
         "additionalProperties": {
@@ -257615,6 +257643,17 @@
           "Connectivity": {
             "type": "object",
             "properties": {
+              "sim2Apn": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$",
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "The Access Point Name (APN) that the terminal uses to connect to the mobile network through the SIM card in its second SIM slot. Use this setting when configuring a third-party SIM card. For more information, see [activating a third-party SIM card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).",
+                "example": "example.apn"
+              },
               "simcardStatus": {
                 "$ref": "#/components/schemas/ConnectivitySimcardStatus"
               },
@@ -257864,11 +257903,18 @@
                 "type": "string",
                 "description": "The passcode for referenced and unreferenced refunds on standalone terminals."
               },
+              "screenLockEnabled": {
+                "type": [
+                  "null",
+                  "boolean"
+                ],
+                "description": "Indicates if a passcode is needed to unlock the terminal after a period of inactivity:\n\n* If **true** and a \u0060screenLockPin\u0060 is set, the passcode must be entered.\n* No passcode is needed if **false**, or if **true** and no \u0060screenLockPin\u0060 is set."
+              },
               "screenLockPin": {
                 "maxLength": 6,
                 "minLength": 4,
                 "type": "string",
-                "description": "The passcode to unlock the terminal screen after a timeout."
+                "description": "The passcode to unlock the terminal screen after a period of inactivity."
               },
               "txMenuPin": {
                 "maxLength": 6,
@@ -289198,7 +289244,7 @@
       "properties": {
         "fnaNumber": {
           "type": "string",
-          "description": "Food and Nutrition Administration (FNA) number for EBT."
+          "description": "The seven-digit Food and Nutrition Administration (FNA) number used to accept Electronic Benefits Transfer (EBT) payments."
         }
       },
       "additionalProperties": {

@@ -236,6 +236,10 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         #pragma warning disable CS1591
         Diners,
         #pragma warning restore CS1591
+        [EnumMember(Value = "directdebit_AU")]
+        #pragma warning disable CS1591
+        DirectdebitAu,
+        #pragma warning restore CS1591
         [EnumMember(Value = "directdebit_GB")]
         #pragma warning disable CS1591
         DirectdebitGb,
