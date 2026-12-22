@@ -21,6 +21,7 @@ using Soenneker.Adyen.OpenApiClient.ForeignExchangeServiceV1;
 using Soenneker.Adyen.OpenApiClient.FundServiceV6;
 using Soenneker.Adyen.OpenApiClient.HopServiceV6;
 using Soenneker.Adyen.OpenApiClient.LegalEntityServiceV4;
+using Soenneker.Adyen.OpenApiClient.ManagementDevicesServiceV1;
 using Soenneker.Adyen.OpenApiClient.ManagementServiceV3;
 using Soenneker.Adyen.OpenApiClient.NotificationConfigurationServiceV6;
 using Soenneker.Adyen.OpenApiClient.OpenBankingServiceV1;
@@ -124,6 +125,11 @@ namespace Soenneker.Adyen.OpenApiClient
         public global::Soenneker.Adyen.OpenApiClient.LegalEntityServiceV4.LegalEntityServiceV4RequestBuilder LegalEntityServiceV4
         {
             get => new global::Soenneker.Adyen.OpenApiClient.LegalEntityServiceV4.LegalEntityServiceV4RequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The ManagementDevicesServiceV1 property</summary>
+        public global::Soenneker.Adyen.OpenApiClient.ManagementDevicesServiceV1.ManagementDevicesServiceV1RequestBuilder ManagementDevicesServiceV1
+        {
+            get => new global::Soenneker.Adyen.OpenApiClient.ManagementDevicesServiceV1.ManagementDevicesServiceV1RequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The ManagementServiceV3 property</summary>
         public global::Soenneker.Adyen.OpenApiClient.ManagementServiceV3.ManagementServiceV3RequestBuilder ManagementServiceV3
