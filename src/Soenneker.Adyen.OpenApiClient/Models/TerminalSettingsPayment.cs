@@ -22,8 +22,14 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             else if (parseNode.GetChildNode("contactlessCurrency") is { } nullNodeContactlessCurrency && nullNodeContactlessCurrency.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContactlessCurrency = null;
             if (parseNode.GetChildNode("hideMinorUnitsInCurrencies") is null) { _explicitNullValueHideMinorUnitsInCurrencies = default!; _explicitNullProperties?.Remove("hideMinorUnitsInCurrencies"); }
             else if (parseNode.GetChildNode("hideMinorUnitsInCurrencies") is { } nullNodeHideMinorUnitsInCurrencies && nullNodeHideMinorUnitsInCurrencies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HideMinorUnitsInCurrencies = null;
+            if (parseNode.GetChildNode("manualKeyEntry") is null) { _explicitNullValueManualKeyEntry = default!; _explicitNullProperties?.Remove("manualKeyEntry"); }
+            else if (parseNode.GetChildNode("manualKeyEntry") is { } nullNodeManualKeyEntry && nullNodeManualKeyEntry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManualKeyEntry = null;
+            if (parseNode.GetChildNode("preAuthorization") is null) { _explicitNullValuePreAuthorization = default!; _explicitNullProperties?.Remove("preAuthorization"); }
+            else if (parseNode.GetChildNode("preAuthorization") is { } nullNodePreAuthorization && nullNodePreAuthorization.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreAuthorization = null;
             if (parseNode.GetChildNode("preferredAlternativePaymentMethod") is null) { _explicitNullValuePreferredAlternativePaymentMethod = default!; _explicitNullProperties?.Remove("preferredAlternativePaymentMethod"); }
             else if (parseNode.GetChildNode("preferredAlternativePaymentMethod") is { } nullNodePreferredAlternativePaymentMethod && nullNodePreferredAlternativePaymentMethod.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreferredAlternativePaymentMethod = null;
+            if (parseNode.GetChildNode("transactionLimits") is null) { _explicitNullValueTransactionLimits = default!; _explicitNullProperties?.Remove("transactionLimits"); }
+            else if (parseNode.GetChildNode("transactionLimits") is { } nullNodeTransactionLimits && nullNodeTransactionLimits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TransactionLimits = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -48,6 +54,26 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public List<string> HideMinorUnitsInCurrencies { get => _explicitNullValueHideMinorUnitsInCurrencies; set { _explicitNullValueHideMinorUnitsInCurrencies = value; AdditionalData?.Remove("hideMinorUnitsInCurrencies"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hideMinorUnitsInCurrencies"); else _explicitNullProperties?.Remove("hideMinorUnitsInCurrencies"); } }
         private List<string> _explicitNullValueHideMinorUnitsInCurrencies = default!;
 #endif
+        /// <summary>Settings for Manual Key Entry (MKE).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Adyen.OpenApiClient.Models.PaymentManualKeyEntry? ManualKeyEntry { get => _explicitNullValueManualKeyEntry; set { _explicitNullValueManualKeyEntry = value; AdditionalData?.Remove("manualKeyEntry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manualKeyEntry"); else _explicitNullProperties?.Remove("manualKeyEntry"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.PaymentManualKeyEntry? _explicitNullValueManualKeyEntry = default!;
+#nullable restore
+#else
+        public global::Soenneker.Adyen.OpenApiClient.Models.PaymentManualKeyEntry ManualKeyEntry { get => _explicitNullValueManualKeyEntry; set { _explicitNullValueManualKeyEntry = value; AdditionalData?.Remove("manualKeyEntry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manualKeyEntry"); else _explicitNullProperties?.Remove("manualKeyEntry"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.PaymentManualKeyEntry _explicitNullValueManualKeyEntry = default!;
+#endif
+        /// <summary>Settings for smart pre-authorization.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Adyen.OpenApiClient.Models.PaymentPreAuthorization? PreAuthorization { get => _explicitNullValuePreAuthorization; set { _explicitNullValuePreAuthorization = value; AdditionalData?.Remove("preAuthorization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preAuthorization"); else _explicitNullProperties?.Remove("preAuthorization"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.PaymentPreAuthorization? _explicitNullValuePreAuthorization = default!;
+#nullable restore
+#else
+        public global::Soenneker.Adyen.OpenApiClient.Models.PaymentPreAuthorization PreAuthorization { get => _explicitNullValuePreAuthorization; set { _explicitNullValuePreAuthorization = value; AdditionalData?.Remove("preAuthorization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preAuthorization"); else _explicitNullProperties?.Remove("preAuthorization"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.PaymentPreAuthorization _explicitNullValuePreAuthorization = default!;
+#endif
         /// <summary>The alternative payment method (such as a QR code wallet) to show as a button on the terminal&apos;s payment screen. This lets customers choose that payment method directly, while they can still select a different one from a list. Specify the [payment method variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen shows a button that lets customers view a list from which they can choose an alternative payment method.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -57,6 +83,16 @@ namespace Soenneker.Adyen.OpenApiClient.Models
 #else
         public string PreferredAlternativePaymentMethod { get => _explicitNullValuePreferredAlternativePaymentMethod; set { _explicitNullValuePreferredAlternativePaymentMethod = value; AdditionalData?.Remove("preferredAlternativePaymentMethod"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferredAlternativePaymentMethod"); else _explicitNullProperties?.Remove("preferredAlternativePaymentMethod"); } }
         private string _explicitNullValuePreferredAlternativePaymentMethod = default!;
+#endif
+        /// <summary>Settings for transaction amount limits.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Adyen.OpenApiClient.Models.PaymentTransactionLimits? TransactionLimits { get => _explicitNullValueTransactionLimits; set { _explicitNullValueTransactionLimits = value; AdditionalData?.Remove("transactionLimits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transactionLimits"); else _explicitNullProperties?.Remove("transactionLimits"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.PaymentTransactionLimits? _explicitNullValueTransactionLimits = default!;
+#nullable restore
+#else
+        public global::Soenneker.Adyen.OpenApiClient.Models.PaymentTransactionLimits TransactionLimits { get => _explicitNullValueTransactionLimits; set { _explicitNullValueTransactionLimits = value; AdditionalData?.Remove("transactionLimits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transactionLimits"); else _explicitNullProperties?.Remove("transactionLimits"); } }
+        private global::Soenneker.Adyen.OpenApiClient.Models.PaymentTransactionLimits _explicitNullValueTransactionLimits = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsPayment"/> and sets the default values.
@@ -83,11 +119,14 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "contactlessCurrency", n => { ContactlessCurrency = n.GetStringValue(); } },
                 { "hideMinorUnitsInCurrencies", n => { HideMinorUnitsInCurrencies = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "manualKeyEntry", n => { ManualKeyEntry = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentManualKeyEntry>(global::Soenneker.Adyen.OpenApiClient.Models.PaymentManualKeyEntry.CreateFromDiscriminatorValue); } },
+                { "preAuthorization", n => { PreAuthorization = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentPreAuthorization>(global::Soenneker.Adyen.OpenApiClient.Models.PaymentPreAuthorization.CreateFromDiscriminatorValue); } },
                 { "preferredAlternativePaymentMethod", n => { PreferredAlternativePaymentMethod = n.GetStringValue(); } },
+                { "transactionLimits", n => { TransactionLimits = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentTransactionLimits>(global::Soenneker.Adyen.OpenApiClient.Models.PaymentTransactionLimits.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -99,7 +138,10 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("contactlessCurrency", ContactlessCurrency);
             writer.WriteCollectionOfPrimitiveValues<string>("hideMinorUnitsInCurrencies", HideMinorUnitsInCurrencies);
+            writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentManualKeyEntry>("manualKeyEntry", ManualKeyEntry);
+            writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentPreAuthorization>("preAuthorization", PreAuthorization);
             writer.WriteStringValue("preferredAlternativePaymentMethod", PreferredAlternativePaymentMethod);
+            writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentTransactionLimits>("transactionLimits", TransactionLimits);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

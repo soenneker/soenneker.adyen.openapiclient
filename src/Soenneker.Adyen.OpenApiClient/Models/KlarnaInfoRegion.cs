@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Adyen.OpenApiClient.Models
 {
-    /// <summary>The region of operation. For example, **NA**, **EU**, **CH**, **AU**.</summary>
+    /// <summary>The region of operation.Possible values:*  **NA**: North America.*  **EU**: Europe.*  **CH**: Switzerland.*  **AU**: Australia.*  **US**: United States.*  **CA**: Canada.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum KlarnaInfoRegion
     {
@@ -22,6 +22,14 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         [EnumMember(Value = "AU")]
         #pragma warning disable CS1591
         Au,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "US")]
+        #pragma warning disable CS1591
+        Us,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CA")]
+        #pragma warning disable CS1591
+        Ca,
         #pragma warning restore CS1591
     }
 }

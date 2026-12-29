@@ -45182,12 +45182,10 @@
           {
             "name": "goal",
             "in": "query",
-            "description": "One or more United Nations Sustainable Development Goals to return nonprofit organizations for. Format: \u0060unsdg_\u003Cnumber\u003E\u0060, for example, \u0060\u0026goal=unsdg_6\u0026goal=unsdg_2\u0060.",
+            "description": "One or more United Nations Sustainable Development Goals to return nonprofit organizations for. Format: \u0060unsdg_\u003Cnumber\u003E\u0060, for example, \u0060?goal=unsdg_6,unsdg_2\u0060.",
+            "explode": false,
             "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
+              "type": "string"
             }
           },
           {
@@ -113741,7 +113739,7 @@
             "$ref": "#/components/schemas/CreateCompanyWebhookRequestEncryptionProtocol"
           },
           "filterMerchantAccountType": {
-            "description": "Shows how merchant accounts are filtered when configuring the webhook. \n\nPossible values:\n*  **allAccounts** : Includes all merchant accounts, and does not require specifying \u0060filterMerchantAccounts\u0060.\n*  **includeAccounts** : The webhook is configured for the merchant accounts listed in \u0060filterMerchantAccounts\u0060.\n*  **excludeAccounts** : The webhook is not configured for the merchant accounts listed in \u0060filterMerchantAccounts\u0060.\n\n",
+            "description": "Shows how merchant accounts are filtered when configuring the webhook. \n\nPossible values:\n*  **allAccounts**: Includes all merchant accounts, and does not require specifying \u0060filterMerchantAccounts\u0060.\n*  **includeAccounts**: The webhook is configured for the merchant accounts listed in \u0060filterMerchantAccounts\u0060.\n*  **excludeAccounts**: The webhook is not configured for the merchant accounts listed in \u0060filterMerchantAccounts\u0060.\n\n",
             "$ref": "#/components/schemas/CreateCompanyWebhookRequestFilterMerchantAccountType"
           },
           "filterMerchantAccounts": {
@@ -118426,6 +118424,116 @@
           }
         }
       },
+      "PaymentManualKeyEntry": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxAmount": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The maximum transaction amount that the terminal accepts for [Manual Key Entry (MKE)](https://docs.adyen.com/point-of-sale/enter-payment-manually), specified in [minor units](https://docs.adyen.com/development-resources/currency-codes) of the processing currency. Minimum value: 1, maximum value: 999999999. Example: **10000** for EUR 100.00.",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": {
+          "not": {}
+        },
+        "description": "Settings for Manual Key Entry (MKE).",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "description": "Settings for Manual Key Entry (MKE).",
+              "$ref": "#/components/schemas/ManualKeyEntry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "PaymentPreAuthorization": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "enabled": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Indicates whether smart pre-authorization is enabled. When enabled, the terminal checks whether the shopper\u0027s card brand supports authorization adjustment before continuing with a pre-authorization request. See [Smart pre-authorization](https://docs.adyen.com/point-of-sale/pre-authorisation/#smart-pre-auth)."
+          },
+          "excludedFundingSources": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PreAuthorizationExcludedFundingSourcesItem"
+            },
+            "description": "The card types that you do not want to accept for a pre-authorization, because of their funding source. For example, \u0060[\u0022debit\u0022, \u0022prepaid\u0022]\u0060.\n\nPossible values:\n* **debit**: excludes debit cards from pre-authorization.\n* **prepaid**: excludes prepaid cards from pre-authorization.\n\nSend **null** or an empty array (\u0060[]\u0060) to reset this setting and restore any value inherited from a higher configuration level."
+          }
+        },
+        "additionalProperties": {
+          "not": {}
+        },
+        "description": "Settings for smart pre-authorization.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "description": "Settings for smart pre-authorization.",
+              "$ref": "#/components/schemas/PreAuthorization"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "PaymentTransactionLimits": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxAmount": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The maximum amount that the terminal accepts for a transaction, specified in [minor units](https://docs.adyen.com/development-resources/currency-codes) of the processing currency. Must be greater than \u0060minAmount\u0060. Minimum value: 0, maximum value: 999999999. Example: **100000** for EUR 1000.00.",
+            "format": "int64"
+          },
+          "minAmount": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The minimum amount that the terminal accepts for a transaction, specified in [minor units](https://docs.adyen.com/development-resources/currency-codes) of the processing currency. Must be less than \u0060maxAmount\u0060. Minimum value: 0, maximum value: 999999999. Example: **100** for EUR 1.00.",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": {
+          "not": {}
+        },
+        "description": "Settings for transaction amount limits.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "description": "Settings for transaction amount limits.",
+              "$ref": "#/components/schemas/TransactionLimits"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
       "ScheduleTerminalActionsRequestActionDetails": {
         "required": [
           "type"
@@ -119091,11 +119199,23 @@
             },
             "description": "Hides the minor units for the listed [ISO currency codes](https://en.wikipedia.org/wiki/ISO_4217)."
           },
+          "manualKeyEntry": {
+            "description": "Settings for Manual Key Entry (MKE).",
+            "$ref": "#/components/schemas/PaymentManualKeyEntry"
+          },
+          "preAuthorization": {
+            "description": "Settings for smart pre-authorization.",
+            "$ref": "#/components/schemas/PaymentPreAuthorization"
+          },
           "preferredAlternativePaymentMethod": {
             "maxLength": 50,
             "minLength": 1,
             "type": "string",
             "description": "The alternative payment method (such as a QR code wallet) to show as a button on the terminal\u0027s payment screen. This lets customers choose that payment method directly, while they can still select a different one from a list. Specify the [payment method variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen shows a button that lets customers view a list from which they can choose an alternative payment method."
+          },
+          "transactionLimits": {
+            "description": "Settings for transaction amount limits.",
+            "$ref": "#/components/schemas/PaymentTransactionLimits"
           }
         },
         "additionalProperties": {
@@ -119346,7 +119466,7 @@
           },
           "merchantReference": {
             "type": "string",
-            "description": "The merchant reference to be sent with every transaction when the terminal is in standalone mode. Used for reconciliation.\n\nThis property also accepts one or more variables as input, together with plain text. When this property reaches the terminal, the terminal replaces the variables with the values that apply to it. For the list of allowed variables, see [Configure the merchant reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference).\n"
+            "description": "The merchant reference to be sent with every transaction that is initiated from a standalone payment terminal. Used for reconciliation.\n\nThis parameter accepts one or more variables as input, together with plain text. The terminal replaces the variables with the values that apply at the time of the transaction. For the list of allowed variables, see [Configure the merchant reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference).\n\nIf you do not set a custom reference, the terminal uses the current timestamp as the merchant reference."
           },
           "showMerchantReference": {
             "type": [
@@ -122801,7 +122921,7 @@
           "includeAccounts"
         ],
         "type": "string",
-        "description": "Shows how merchant accounts are filtered when configuring the webhook. \n\nPossible values:\n*  **allAccounts** : Includes all merchant accounts, and does not require specifying \u0060filterMerchantAccounts\u0060.\n*  **includeAccounts** : The webhook is configured for the merchant accounts listed in \u0060filterMerchantAccounts\u0060.\n*  **excludeAccounts** : The webhook is not configured for the merchant accounts listed in \u0060filterMerchantAccounts\u0060.\n\n",
+        "description": "Shows how merchant accounts are filtered when configuring the webhook. \n\nPossible values:\n*  **allAccounts**: Includes all merchant accounts, and does not require specifying \u0060filterMerchantAccounts\u0060.\n*  **includeAccounts**: The webhook is configured for the merchant accounts listed in \u0060filterMerchantAccounts\u0060.\n*  **excludeAccounts**: The webhook is not configured for the merchant accounts listed in \u0060filterMerchantAccounts\u0060.\n\n",
         "x-ms-enum": {
           "name": "CreateCompanyWebhookRequestFilterMerchantAccountType",
           "modelAsString": false,
@@ -123018,10 +123138,12 @@
           "NA",
           "EU",
           "CH",
-          "AU"
+          "AU",
+          "US",
+          "CA"
         ],
         "type": "string",
-        "description": "The region of operation. For example, **NA**, **EU**, **CH**, **AU**.",
+        "description": "The region of operation.\n\nPossible values:\n*  **NA**: North America.\n*  **EU**: Europe.\n*  **CH**: Switzerland.\n*  **AU**: Australia.\n*  **US**: United States.\n*  **CA**: Canada.\n\n",
         "x-ms-enum": {
           "name": "KlarnaInfoRegion",
           "modelAsString": false,
@@ -123041,6 +123163,14 @@
             {
               "value": "AU",
               "name": "Au"
+            },
+            {
+              "value": "US",
+              "name": "Us"
+            },
+            {
+              "value": "CA",
+              "name": "Ca"
             }
           ]
         }
@@ -123048,12 +123178,14 @@
       "KlarnaResponseInfoRegion": {
         "enum": [
           "AU",
+          "CA",
           "CH",
           "EU",
-          "NA"
+          "NA",
+          "US"
         ],
         "type": "string",
-        "description": "The region of operation.",
+        "description": "The region of operation.\n\nPossible values:\n*  **NA**: North America.\n*  **EU**: Europe.\n*  **CH**: Switzerland.\n*  **AU**: Australia.\n*  **US**: United States.\n*  **CA**: Canada.\n\n",
         "x-ms-enum": {
           "name": "KlarnaResponseInfoRegion",
           "modelAsString": false,
@@ -123061,6 +123193,10 @@
             {
               "value": "AU",
               "name": "Au"
+            },
+            {
+              "value": "CA",
+              "name": "Ca"
             },
             {
               "value": "CH",
@@ -123073,6 +123209,10 @@
             {
               "value": "NA",
               "name": "Na"
+            },
+            {
+              "value": "US",
+              "name": "Us"
             }
           ]
         }
@@ -124897,6 +125037,27 @@
             {
               "value": "valid",
               "name": "Valid"
+            }
+          ]
+        }
+      },
+      "PreAuthorizationExcludedFundingSourcesItem": {
+        "enum": [
+          "debit",
+          "prepaid"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PreAuthorizationExcludedFundingSourcesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "debit",
+              "name": "Debit"
+            },
+            {
+              "value": "prepaid",
+              "name": "Prepaid"
             }
           ]
         }
@@ -189038,7 +189199,7 @@
             "description": "The email address for disputes."
           },
           "region": {
-            "description": "The region of operation.",
+            "description": "The region of operation.\n\nPossible values:\n*  **NA**: North America.\n*  **EU**: Europe.\n*  **CH**: Switzerland.\n*  **AU**: Australia.\n*  **US**: United States.\n*  **CA**: Canada.\n\n",
             "$ref": "#/components/schemas/KlarnaResponseInfoRegion"
           },
           "supportEmail": {
@@ -189880,7 +190041,7 @@
             "description": "The email address for disputes."
           },
           "region": {
-            "description": "The region of operation. For example, **NA**, **EU**, **CH**, **AU**.",
+            "description": "The region of operation.\n\nPossible values:\n*  **NA**: North America.\n*  **EU**: Europe.\n*  **CH**: Switzerland.\n*  **AU**: Australia.\n*  **US**: United States.\n*  **CA**: Canada.\n\n",
             "$ref": "#/components/schemas/KlarnaInfoRegion"
           },
           "supportEmail": {
@@ -258498,6 +258659,20 @@
             },
             "additionalProperties": false
           },
+          "ManualKeyEntry": {
+            "type": "object",
+            "properties": {
+              "maxAmount": {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "description": "The maximum transaction amount that the terminal accepts for [Manual Key Entry (MKE)](https://docs.adyen.com/point-of-sale/enter-payment-manually), specified in [minor units](https://docs.adyen.com/development-resources/currency-codes) of the processing currency. Minimum value: 1, maximum value: 999999999. Example: **10000** for EUR 100.00.",
+                "format": "int32"
+              }
+            },
+            "additionalProperties": false
+          },
           "Moto": {
             "type": "object",
             "properties": {
@@ -258640,11 +258815,43 @@
                 },
                 "description": "Hides the minor units for the listed [ISO currency codes](https://en.wikipedia.org/wiki/ISO_4217)."
               },
+              "manualKeyEntry": {
+                "$ref": "#/components/schemas/PaymentManualKeyEntry"
+              },
+              "preAuthorization": {
+                "$ref": "#/components/schemas/PaymentPreAuthorization"
+              },
               "preferredAlternativePaymentMethod": {
                 "maxLength": 50,
                 "minLength": 1,
                 "type": "string",
                 "description": "The alternative payment method (such as a QR code wallet) to show as a button on the terminal\u0027s payment screen. This lets customers choose that payment method directly, while they can still select a different one from a list. Specify the [payment method variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen shows a button that lets customers view a list from which they can choose an alternative payment method."
+              },
+              "transactionLimits": {
+                "$ref": "#/components/schemas/PaymentTransactionLimits"
+              }
+            },
+            "additionalProperties": false
+          },
+          "PreAuthorization": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": [
+                  "null",
+                  "boolean"
+                ],
+                "description": "Indicates whether smart pre-authorization is enabled. When enabled, the terminal checks whether the shopper\u0027s card brand supports authorization adjustment before continuing with a pre-authorization request. See [Smart pre-authorization](https://docs.adyen.com/point-of-sale/pre-authorisation/#smart-pre-auth)."
+              },
+              "excludedFundingSources": {
+                "type": [
+                  "null",
+                  "array"
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/PreAuthorizationExcludedFundingSourcesItem"
+                },
+                "description": "The card types that you do not want to accept for a pre-authorization, because of their funding source. For example, \u0060[\u0022debit\u0022, \u0022prepaid\u0022]\u0060.\n\nPossible values:\n* **debit**: excludes debit cards from pre-authorization.\n* **prepaid**: excludes prepaid cards from pre-authorization.\n\nSend **null** or an empty array (\u0060[]\u0060) to reset this setting and restore any value inherited from a higher configuration level."
               }
             },
             "additionalProperties": false
@@ -258823,7 +259030,7 @@
               },
               "merchantReference": {
                 "type": "string",
-                "description": "The merchant reference to be sent with every transaction when the terminal is in standalone mode. Used for reconciliation.\n\nThis property also accepts one or more variables as input, together with plain text. When this property reaches the terminal, the terminal replaces the variables with the values that apply to it. For the list of allowed variables, see [Configure the merchant reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference).\n"
+                "description": "The merchant reference to be sent with every transaction that is initiated from a standalone payment terminal. Used for reconciliation.\n\nThis parameter accepts one or more variables as input, together with plain text. The terminal replaces the variables with the values that apply at the time of the transaction. For the list of allowed variables, see [Configure the merchant reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference).\n\nIf you do not set a custom reference, the terminal uses the current timestamp as the merchant reference."
               },
               "showMerchantReference": {
                 "type": [
@@ -258915,6 +259122,28 @@
                 "type": "integer",
                 "description": "Indicates the number of seconds of inactivity after which the terminal display goes into sleep mode.",
                 "format": "int32"
+              }
+            },
+            "additionalProperties": false
+          },
+          "TransactionLimits": {
+            "type": "object",
+            "properties": {
+              "maxAmount": {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "description": "The maximum amount that the terminal accepts for a transaction, specified in [minor units](https://docs.adyen.com/development-resources/currency-codes) of the processing currency. Must be greater than \u0060minAmount\u0060. Minimum value: 0, maximum value: 999999999. Example: **100000** for EUR 1000.00.",
+                "format": "int64"
+              },
+              "minAmount": {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "description": "The minimum amount that the terminal accepts for a transaction, specified in [minor units](https://docs.adyen.com/development-resources/currency-codes) of the processing currency. Must be less than \u0060maxAmount\u0060. Minimum value: 0, maximum value: 999999999. Example: **100** for EUR 1.00.",
+                "format": "int64"
               }
             },
             "additionalProperties": false
@@ -290354,7 +290583,7 @@
           "description": "The email address for disputes."
         },
         "region": {
-          "description": "The region of operation. For example, **NA**, **EU**, **CH**, **AU**.",
+          "description": "The region of operation.\n\nPossible values:\n*  **NA**: North America.\n*  **EU**: Europe.\n*  **CH**: Switzerland.\n*  **AU**: Australia.\n*  **US**: United States.\n*  **CA**: Canada.\n\n",
           "$ref": "#/components/schemas/KlarnaInfoRegion"
         },
         "supportEmail": {
@@ -290378,7 +290607,7 @@
           "description": "The email address for disputes."
         },
         "region": {
-          "description": "The region of operation.",
+          "description": "The region of operation.\n\nPossible values:\n*  **NA**: North America.\n*  **EU**: Europe.\n*  **CH**: Switzerland.\n*  **AU**: Australia.\n*  **US**: United States.\n*  **CA**: Canada.\n\n",
           "$ref": "#/components/schemas/KlarnaResponseInfoRegion"
         },
         "supportEmail": {

@@ -22,7 +22,7 @@ namespace Soenneker.Adyen.OpenApiClient.ManagementServiceV3.Companies.Item.Nonpr
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public NonprofitsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/ManagementService-v3/companies/{companyId}/nonprofits{?goal*,pageNumber*,pageSize*,searchTerm*}", pathParameters)
+        public NonprofitsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/ManagementService-v3/companies/{companyId}/nonprofits{?goal,pageNumber*,pageSize*,searchTerm*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Adyen.OpenApiClient.ManagementServiceV3.Companies.Item.Nonpr
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public NonprofitsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/ManagementService-v3/companies/{companyId}/nonprofits{?goal*,pageNumber*,pageSize*,searchTerm*}", rawUrl)
+        public NonprofitsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/ManagementService-v3/companies/{companyId}/nonprofits{?goal,pageNumber*,pageSize*,searchTerm*}", rawUrl)
         {
         }
         /// <summary>
@@ -107,15 +107,15 @@ namespace Soenneker.Adyen.OpenApiClient.ManagementServiceV3.Companies.Item.Nonpr
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class NonprofitsRequestBuilderPostQueryParameters 
         {
-            /// <summary>One or more United Nations Sustainable Development Goals to return nonprofit organizations for. Format: `unsdg_&lt;number&gt;`, for example, `&amp;goal=unsdg_6&amp;goal=unsdg_2`.</summary>
+            /// <summary>One or more United Nations Sustainable Development Goals to return nonprofit organizations for. Format: `unsdg_&lt;number&gt;`, for example, `?goal=unsdg_6,unsdg_2`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("goal")]
-            public string[]? Goal { get; set; }
+            public string? Goal { get; set; }
 #nullable restore
 #else
             [QueryParameter("goal")]
-            public string[] Goal { get; set; }
+            public string Goal { get; set; }
 #endif
             /// <summary>The number of the page to fetch.</summary>
             [QueryParameter("pageNumber")]

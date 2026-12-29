@@ -43,7 +43,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string DisputeEmail { get => _explicitNullValueDisputeEmail; set { _explicitNullValueDisputeEmail = value; AdditionalData?.Remove("disputeEmail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disputeEmail"); else _explicitNullProperties?.Remove("disputeEmail"); } }
         private string _explicitNullValueDisputeEmail = default!;
 #endif
-        /// <summary>The region of operation. For example, **NA**, **EU**, **CH**, **AU**.</summary>
+        /// <summary>The region of operation.Possible values:*  **NA**: North America.*  **EU**: Europe.*  **CH**: Switzerland.*  **AU**: Australia.*  **US**: United States.*  **CA**: Canada.</summary>
         public global::Soenneker.Adyen.OpenApiClient.Models.KlarnaInfoRegion? Region { get => _explicitNullValueRegion; set { _explicitNullValueRegion = value; AdditionalData?.Remove("region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("region"); else _explicitNullProperties?.Remove("region"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.KlarnaInfoRegion? _explicitNullValueRegion = default!;
         /// <summary>The email address of merchant support.</summary>
