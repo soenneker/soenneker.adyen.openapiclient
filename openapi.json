@@ -124883,11 +124883,24 @@
                 "type": "string",
                 "description": "The checkout attempt identifier."
               },
+              "recurringDetailReference": {
+                "type": "string",
+                "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
+                "deprecated": true,
+                "x-deprecatedInVersion": "49",
+                "x-deprecatedMessage": "Use `storedPaymentMethodId` instead."
+              },
               "sdkData": {
                 "maxLength": 50000,
                 "type": "string",
                 "description": "Base64-encoded JSON object containing SDK related parameters required by the SDK",
                 "x-addedInVersion": "67"
+              },
+              "storedPaymentMethodId": {
+                "maxLength": 64,
+                "type": "string",
+                "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
+                "x-addedInVersion": "49"
               },
               "type": {
                 "enum": [
@@ -133213,7 +133226,7 @@
           "proofOfDirector"
         ],
         "type": "string",
-        "description": "Type of document, used when providing an ID number or uploading a document. The possible values depend on the legal entity type.\n\n* For **organization**, the `type` values can be **proofOfAddress**, **registrationDocument**, **vatDocument**, **proofOfOrganizationTaxInfo**, **proofOfOwnership**, **proofOfIndustry**, **proofOfSignatory**, **proofOfDirector**, or **proofOfFundingOrWealthSource**.\n\n* For **individual**, the `type` values can be **identityCard**, **driversLicense**, **passport**, **liveSelfie**, **proofOfNationalIdNumber**, **proofOfResidency**, **proofOfIndustry**, **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource** or **proofOfRelationship**.\n\n* For **soleProprietorship**, the `type` values can be **constitutionalDocument**, **proofOfAddress**, or **proofOfIndustry**.\n\n* For **trust**, the `type` value is **constitutionalDocument**.\n\n* For **unincorporatedPartnership**, the `type` value is **constitutionalDocument**.\n\n* Use **bankStatement** to upload documents for a [transfer instrument](https://docs.adyen.com/api-explorer/#/legalentity/latest/post/transferInstruments__resParam_id).",
+        "description": "Type of document, used when providing an ID number or uploading a document. The possible values depend on the legal entity type.\n\n* For **organization**, the `type` values can be **proofOfAddress**, **registrationDocument**, **vatDocument**, **proofOfOrganizationTaxInfo**, **proofOfOwnership**, **proofOfIndustry**, **proofOfSignatory**, **proofOfDirector**, or **proofOfFundingOrWealthSource**.\n\n* For **individual**, the `type` values can be **identityCard**, **driversLicense**, **passport**, **liveSelfie**, **proofOfNationalIdNumber**, **proofOfResidency**, **proofOfIndustry**, **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource**, or **proofOfRelationship**.\n\n* For **soleProprietorship**, the `type` values can be **constitutionalDocument**, **proofOfAddress**, or **proofOfIndustry**.\n\n* For **trust**, the `type` value is **constitutionalDocument**.\n\n* For **unincorporatedPartnership**, the `type` value is **constitutionalDocument**.\n\n* Use **bankStatement** to upload documents for a [transfer instrument](https://docs.adyen.com/api-explorer/#/legalentity/latest/post/transferInstruments__resParam_id).",
         "x-ms-enum": {
           "name": "DocumentType",
           "modelAsString": false,
@@ -234569,11 +234582,24 @@
                 "type": "string",
                 "description": "The checkout attempt identifier."
               },
+              "recurringDetailReference": {
+                "type": "string",
+                "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
+                "deprecated": true,
+                "x-deprecatedInVersion": "49",
+                "x-deprecatedMessage": "Use `storedPaymentMethodId` instead."
+              },
               "sdkData": {
                 "maxLength": 50000,
                 "type": "string",
                 "description": "Base64-encoded JSON object containing SDK related parameters required by the SDK",
                 "x-addedInVersion": "67"
+              },
+              "storedPaymentMethodId": {
+                "maxLength": 64,
+                "type": "string",
+                "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
+                "x-addedInVersion": "49"
               },
               "type": {
                 "$ref": "#/components/schemas/WeChatPayDetailsType"
@@ -239747,11 +239773,24 @@
                 "type": "string",
                 "description": "The checkout attempt identifier."
               },
+              "recurringDetailReference": {
+                "type": "string",
+                "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
+                "deprecated": true,
+                "x-deprecatedInVersion": "49",
+                "x-deprecatedMessage": "Use `storedPaymentMethodId` instead."
+              },
               "sdkData": {
                 "maxLength": 50000,
                 "type": "string",
                 "description": "Base64-encoded JSON object containing SDK related parameters required by the SDK",
                 "x-addedInVersion": "67"
+              },
+              "storedPaymentMethodId": {
+                "maxLength": 64,
+                "type": "string",
+                "description": "This is the `recurringDetailReference` returned in the response when you created the token.",
+                "x-addedInVersion": "49"
               },
               "type": {
                 "enum": [
