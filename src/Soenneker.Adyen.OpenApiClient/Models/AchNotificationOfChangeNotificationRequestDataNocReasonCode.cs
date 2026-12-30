@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Adyen.OpenApiClient.Models
 {
-    /// <summary>Notification of Change reason code.Possible values:*  **C01** : Incorrect bank account number.*  **C02** : Incorrect transit/routing number.*  **C03** : Incorrect transit/routing number and bank account number.*  **C04** : Bank account name change.*  **C05** : Incorrect payment code.*  **C06** : Incorrect bank account number and transit code.*  **C07** : Incorrect transit/routing number, bank account number and payment code.*  **C09** : Incorrect individual ID number.*  **C10** : Incorrect company name.*  **C11** : Incorrect company identification.*  **C12** : Incorrect company name and company ID.</summary>
+    /// <summary>Notification of Change reason code.Possible values:*  **C01**: Incorrect bank account number.*  **C02**: Incorrect transit/routing number.*  **C03**: Incorrect transit/routing number and bank account number.*  **C04**: Bank account name change.*  **C05**: Incorrect payment code.*  **C06**: Incorrect bank account number and transit code.*  **C07**: Incorrect transit/routing number, bank account number and payment code.*  **C09**: Incorrect individual ID number.*  **C10**: Incorrect company name.*  **C11**: Incorrect company identification.*  **C12**: Incorrect company name and company ID.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AchNotificationOfChangeNotificationRequestDataNocReasonCode
     {

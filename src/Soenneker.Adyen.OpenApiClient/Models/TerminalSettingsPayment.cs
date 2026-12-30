@@ -28,6 +28,8 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             else if (parseNode.GetChildNode("preAuthorization") is { } nullNodePreAuthorization && nullNodePreAuthorization.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreAuthorization = null;
             if (parseNode.GetChildNode("preferredAlternativePaymentMethod") is null) { _explicitNullValuePreferredAlternativePaymentMethod = default!; _explicitNullProperties?.Remove("preferredAlternativePaymentMethod"); }
             else if (parseNode.GetChildNode("preferredAlternativePaymentMethod") is { } nullNodePreferredAlternativePaymentMethod && nullNodePreferredAlternativePaymentMethod.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreferredAlternativePaymentMethod = null;
+            if (parseNode.GetChildNode("skipShopperAidSelection") is null) { _explicitNullValueSkipShopperAidSelection = default!; _explicitNullProperties?.Remove("skipShopperAidSelection"); }
+            else if (parseNode.GetChildNode("skipShopperAidSelection") is { } nullNodeSkipShopperAidSelection && nullNodeSkipShopperAidSelection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkipShopperAidSelection = null;
             if (parseNode.GetChildNode("transactionLimits") is null) { _explicitNullValueTransactionLimits = default!; _explicitNullProperties?.Remove("transactionLimits"); }
             else if (parseNode.GetChildNode("transactionLimits") is { } nullNodeTransactionLimits && nullNodeTransactionLimits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TransactionLimits = null;
         }
@@ -84,6 +86,9 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public string PreferredAlternativePaymentMethod { get => _explicitNullValuePreferredAlternativePaymentMethod; set { _explicitNullValuePreferredAlternativePaymentMethod = value; AdditionalData?.Remove("preferredAlternativePaymentMethod"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferredAlternativePaymentMethod"); else _explicitNullProperties?.Remove("preferredAlternativePaymentMethod"); } }
         private string _explicitNullValuePreferredAlternativePaymentMethod = default!;
 #endif
+        /// <summary>Indicates if the terminal skips the screen where the shopper selects which payment network on the card to use. This applies to cards with multiple &apos;applications&apos; such as co-badged cards, combo cards, and debit cards in the US. See [card application selection](https://docs.adyen.com/point-of-sale/aid-selection-rules).* Set to **true** to make the terminal automatically select an application without prompting the shopper. * Set to **false** to let the terminal ask the shopper to select an application.</summary>
+        public bool? SkipShopperAidSelection { get => _explicitNullValueSkipShopperAidSelection; set { _explicitNullValueSkipShopperAidSelection = value; AdditionalData?.Remove("skipShopperAidSelection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skipShopperAidSelection"); else _explicitNullProperties?.Remove("skipShopperAidSelection"); } }
+        private bool? _explicitNullValueSkipShopperAidSelection = default!;
         /// <summary>Settings for transaction amount limits.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -119,13 +124,14 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "contactlessCurrency", n => { ContactlessCurrency = n.GetStringValue(); } },
                 { "hideMinorUnitsInCurrencies", n => { HideMinorUnitsInCurrencies = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "manualKeyEntry", n => { ManualKeyEntry = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentManualKeyEntry>(global::Soenneker.Adyen.OpenApiClient.Models.PaymentManualKeyEntry.CreateFromDiscriminatorValue); } },
                 { "preAuthorization", n => { PreAuthorization = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentPreAuthorization>(global::Soenneker.Adyen.OpenApiClient.Models.PaymentPreAuthorization.CreateFromDiscriminatorValue); } },
                 { "preferredAlternativePaymentMethod", n => { PreferredAlternativePaymentMethod = n.GetStringValue(); } },
+                { "skipShopperAidSelection", n => { SkipShopperAidSelection = n.GetBoolValue(); } },
                 { "transactionLimits", n => { TransactionLimits = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentTransactionLimits>(global::Soenneker.Adyen.OpenApiClient.Models.PaymentTransactionLimits.CreateFromDiscriminatorValue); } },
             };
         }
@@ -141,6 +147,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentManualKeyEntry>("manualKeyEntry", ManualKeyEntry);
             writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentPreAuthorization>("preAuthorization", PreAuthorization);
             writer.WriteStringValue("preferredAlternativePaymentMethod", PreferredAlternativePaymentMethod);
+            writer.WriteBoolValue("skipShopperAidSelection", SkipShopperAidSelection);
             writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.PaymentTransactionLimits>("transactionLimits", TransactionLimits);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

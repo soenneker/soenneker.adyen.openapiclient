@@ -20,6 +20,8 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("displayUrls") is null) { _explicitNullValueDisplayUrls = default!; _explicitNullProperties?.Remove("displayUrls"); }
             else if (parseNode.GetChildNode("displayUrls") is { } nullNodeDisplayUrls && nullNodeDisplayUrls.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayUrls = null;
+            if (parseNode.GetChildNode("enabled") is null) { _explicitNullValueEnabled = default!; _explicitNullProperties?.Remove("enabled"); }
+            else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
             if (parseNode.GetChildNode("encryptionKey") is null) { _explicitNullValueEncryptionKey = default!; _explicitNullProperties?.Remove("encryptionKey"); }
             else if (parseNode.GetChildNode("encryptionKey") is { } nullNodeEncryptionKey && nullNodeEncryptionKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EncryptionKey = null;
             if (parseNode.GetChildNode("eventUrls") is null) { _explicitNullValueEventUrls = default!; _explicitNullProperties?.Remove("eventUrls"); }
@@ -42,6 +44,9 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         public global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsNexoDisplayUrls DisplayUrls { get => _explicitNullValueDisplayUrls; set { _explicitNullValueDisplayUrls = value; AdditionalData?.Remove("displayUrls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("displayUrls"); else _explicitNullProperties?.Remove("displayUrls"); } }
         private global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsNexoDisplayUrls _explicitNullValueDisplayUrls = default!;
 #endif
+        /// <summary>Indicates whether the Adyen Terminal API is enabled. Enabling this setting is required for point-of-sale integrations with local or cloud communications and for Mobile (SoftPOS) point-of-sale solutions. Cloud communications also require WebSockets to be enabled by Adyen. See [Terminal API](https://docs.adyen.com/point-of-sale/design-your-integration/terminal-api).</summary>
+        public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
+        private bool? _explicitNullValueEnabled = default!;
         /// <summary>The key you share with Adyen to secure local communications when using Terminal API.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -108,9 +113,10 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "displayUrls", n => { DisplayUrls = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsNexoDisplayUrls>(global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsNexoDisplayUrls.CreateFromDiscriminatorValue); } },
+                { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "encryptionKey", n => { EncryptionKey = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsNexoEncryptionKey>(global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsNexoEncryptionKey.CreateFromDiscriminatorValue); } },
                 { "eventUrls", n => { EventUrls = n.GetObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsNexoEventUrls>(global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsNexoEventUrls.CreateFromDiscriminatorValue); } },
                 { "nexoEventUrls", n => { NexoEventUrls = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -125,6 +131,7 @@ namespace Soenneker.Adyen.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsNexoDisplayUrls>("displayUrls", DisplayUrls);
+            writer.WriteBoolValue("enabled", Enabled);
             writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsNexoEncryptionKey>("encryptionKey", EncryptionKey);
             writer.WriteObjectValue<global::Soenneker.Adyen.OpenApiClient.Models.TerminalSettingsNexoEventUrls>("eventUrls", EventUrls);
             writer.WriteCollectionOfPrimitiveValues<string>("nexoEventUrls", NexoEventUrls);

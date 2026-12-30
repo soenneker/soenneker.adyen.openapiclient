@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Adyen.OpenApiClient.BalancePlatformServiceV2.BalanceAccounts.Item.CloseSalesDay;
 using Soenneker.Adyen.OpenApiClient.BalancePlatformServiceV2.BalanceAccounts.Item.PaymentInstruments;
 using Soenneker.Adyen.OpenApiClient.BalancePlatformServiceV2.BalanceAccounts.Item.PayoutSchedules;
 using Soenneker.Adyen.OpenApiClient.BalancePlatformServiceV2.BalanceAccounts.Item.RecurringTopUps;
@@ -23,6 +24,11 @@ namespace Soenneker.Adyen.OpenApiClient.BalancePlatformServiceV2.BalanceAccounts
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithBalanceAccountItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The closeSalesDay property</summary>
+        public global::Soenneker.Adyen.OpenApiClient.BalancePlatformServiceV2.BalanceAccounts.Item.CloseSalesDay.CloseSalesDayRequestBuilder CloseSalesDay
+        {
+            get => new global::Soenneker.Adyen.OpenApiClient.BalancePlatformServiceV2.BalanceAccounts.Item.CloseSalesDay.CloseSalesDayRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The paymentInstruments property</summary>
         public global::Soenneker.Adyen.OpenApiClient.BalancePlatformServiceV2.BalanceAccounts.Item.PaymentInstruments.PaymentInstrumentsRequestBuilder PaymentInstruments
         {

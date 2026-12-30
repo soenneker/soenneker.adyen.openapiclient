@@ -11212,6 +11212,103 @@
         "x-sortIndex": 6
       }
     },
+    "/BalancePlatformService-v2/balanceAccounts/{balanceAccountId}/closeSalesDay": {
+      "post": {
+        "tags": [
+          "Balance accounts"
+        ],
+        "summary": "Close the current sales day for a balance account",
+        "description": "Closes the current sales day for a balance account. Transactions captured after the close are included in the settlement batch of the next sales day.",
+        "operationId": "BalancePlatformServiceV2PostBalanceAccountsBalanceAccountIdCloseSalesDay",
+        "parameters": [
+          {
+            "name": "balanceAccountId",
+            "in": "path",
+            "description": "The unique identifier of the balance account.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK - The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CloseSalesDayResponse"
+                },
+                "examples": {
+                  "close-sales-day": {
+                    "summary": "Sales day closed",
+                    "description": "The response returned when you close the current sales day for a balance account.",
+                    "value": {
+                      "closedSalesDay": "2026-02-16"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - authentication required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BalancePlatformServiceV2DefaultErrorResponseEntity"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - the resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BalancePlatformServiceV2DefaultErrorResponseEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity - a request validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BalancePlatformServiceV2DefaultErrorResponseEntity"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - the server could not process the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BalancePlatformServiceV2DefaultErrorResponseEntity"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BalancePlatformService_v2_BasicAuth": []
+          },
+          {
+            "BalancePlatformService_v2_ApiKeyAuth": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://balanceplatform-api-test.adyen.com/bcl/v2"
+          }
+        ],
+        "x-methodName": "closeSalesDay",
+        "x-sortIndex": 7
+      }
+    },
     "/BalancePlatformService-v2/balanceAccounts/{balanceAccountId}/payoutSchedules": {
       "get": {
         "tags": [
@@ -76112,6 +76209,19 @@
           }
         }
       },
+      "CloseSalesDayResponse": {
+        "required": [
+          "closedSalesDay"
+        ],
+        "type": "object",
+        "properties": {
+          "closedSalesDay": {
+            "type": "string",
+            "description": "The sales day that was closed.",
+            "format": "date"
+          }
+        }
+      },
       "Condition": {
         "required": [
           "balanceType",
@@ -118995,6 +119105,13 @@
           "displayUrls": {
             "$ref": "#/components/schemas/TerminalSettingsNexoDisplayUrls"
           },
+          "enabled": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Indicates whether the Adyen Terminal API is enabled. Enabling this setting is required for point-of-sale integrations with local or cloud communications and for Mobile (SoftPOS) point-of-sale solutions. Cloud communications also require WebSockets to be enabled by Adyen. See [Terminal API](https://docs.adyen.com/point-of-sale/design-your-integration/terminal-api)."
+          },
           "encryptionKey": {
             "$ref": "#/components/schemas/TerminalSettingsNexoEncryptionKey"
           },
@@ -119212,6 +119329,13 @@
             "minLength": 1,
             "type": "string",
             "description": "The alternative payment method (such as a QR code wallet) to show as a button on the terminal\u0027s payment screen. This lets customers choose that payment method directly, while they can still select a different one from a list. Specify the [payment method variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen shows a button that lets customers view a list from which they can choose an alternative payment method."
+          },
+          "skipShopperAidSelection": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Indicates if the terminal skips the screen where the shopper selects which payment network on the card to use. This applies to cards with multiple \u0027applications\u0027 such as co-badged cards, combo cards, and debit cards in the US. See [card application selection](https://docs.adyen.com/point-of-sale/aid-selection-rules).\n\n* Set to **true** to make the terminal automatically select an application without prompting the shopper. \n* Set to **false** to let the terminal ask the shopper to select an application."
           },
           "transactionLimits": {
             "description": "Settings for transaction amount limits.",
@@ -152141,7 +152265,7 @@
           "C12"
         ],
         "type": "string",
-        "description": "Notification of Change reason code.\n\nPossible values:\n*  **C01** : Incorrect bank account number.\n*  **C02** : Incorrect transit/routing number.\n*  **C03** : Incorrect transit/routing number and bank account number.\n*  **C04** : Bank account name change.\n*  **C05** : Incorrect payment code.\n*  **C06** : Incorrect bank account number and transit code.\n*  **C07** : Incorrect transit/routing number, bank account number and payment code.\n*  **C09** : Incorrect individual ID number.\n*  **C10** : Incorrect company name.\n*  **C11** : Incorrect company identification.\n*  **C12** : Incorrect company name and company ID.\n\n"
+        "description": "Notification of Change reason code.\n\nPossible values:\n*  **C01**: Incorrect bank account number.\n*  **C02**: Incorrect transit/routing number.\n*  **C03**: Incorrect transit/routing number and bank account number.\n*  **C04**: Bank account name change.\n*  **C05**: Incorrect payment code.\n*  **C06**: Incorrect bank account number and transit code.\n*  **C07**: Incorrect transit/routing number, bank account number and payment code.\n*  **C09**: Incorrect individual ID number.\n*  **C10**: Incorrect company name.\n*  **C11**: Incorrect company identification.\n*  **C12**: Incorrect company name and company ID.\n\n"
       },
       "AuthorisationAdjustmentNotificationRequestItemEventCode": {
         "enum": [
@@ -153522,7 +153646,7 @@
           "C12"
         ],
         "type": "string",
-        "description": "A standard code from the ACH network that specifies the reason for a Notice of Change (e.g., an incorrect account number). This field is specific to ACH Direct Debit transactions.\n\nPossible values:\n*  **C01** : Incorrect bank account number.\n*  **C02** : Incorrect transit/routing number.\n*  **C03** : Incorrect transit/routing number and bank account number.\n*  **C04** : Bank account name change.\n*  **C05** : Incorrect payment code.\n*  **C06** : Incorrect bank account number and transit code.\n*  **C07** : Incorrect transit/routing number, bank account number and payment code.\n*  **C09** : Incorrect individual ID number.\n*  **C10** : Incorrect company name.\n*  **C11** : Incorrect company identification.\n*  **C12** : Incorrect company name and company ID.\n\n",
+        "description": "A standard code from the ACH network that specifies the reason for a Notice of Change (e.g., an incorrect account number). This field is specific to ACH Direct Debit transactions.\n\nPossible values:\n*  **C01**: Incorrect bank account number.\n*  **C02**: Incorrect transit/routing number.\n*  **C03**: Incorrect transit/routing number and bank account number.\n*  **C04**: Bank account name change.\n*  **C05**: Incorrect payment code.\n*  **C06**: Incorrect bank account number and transit code.\n*  **C07**: Incorrect transit/routing number, bank account number and payment code.\n*  **C09**: Incorrect individual ID number.\n*  **C10**: Incorrect company name.\n*  **C11**: Incorrect company identification.\n*  **C12**: Incorrect company name and company ID.\n\n",
         "example": "C01"
       },
       "DisputesNotificationAdditionalDataDisputeStatus": {
@@ -210960,7 +211084,7 @@
             "description": "New branch code."
           },
           "reasonCode": {
-            "description": "Notification of Change reason code.\n\nPossible values:\n*  **C01** : Incorrect bank account number.\n*  **C02** : Incorrect transit/routing number.\n*  **C03** : Incorrect transit/routing number and bank account number.\n*  **C04** : Bank account name change.\n*  **C05** : Incorrect payment code.\n*  **C06** : Incorrect bank account number and transit code.\n*  **C07** : Incorrect transit/routing number, bank account number and payment code.\n*  **C09** : Incorrect individual ID number.\n*  **C10** : Incorrect company name.\n*  **C11** : Incorrect company identification.\n*  **C12** : Incorrect company name and company ID.\n\n",
+            "description": "Notification of Change reason code.\n\nPossible values:\n*  **C01**: Incorrect bank account number.\n*  **C02**: Incorrect transit/routing number.\n*  **C03**: Incorrect transit/routing number and bank account number.\n*  **C04**: Bank account name change.\n*  **C05**: Incorrect payment code.\n*  **C06**: Incorrect bank account number and transit code.\n*  **C07**: Incorrect transit/routing number, bank account number and payment code.\n*  **C09**: Incorrect individual ID number.\n*  **C10**: Incorrect company name.\n*  **C11**: Incorrect company identification.\n*  **C12**: Incorrect company name and company ID.\n\n",
             "$ref": "#/components/schemas/AchNotificationOfChangeNotificationRequestDataNocReasonCode"
           }
         },
@@ -212376,7 +212500,7 @@
             "example": "987654321"
           },
           "reasonCode": {
-            "description": "A standard code from the ACH network that specifies the reason for a Notice of Change (e.g., an incorrect account number). This field is specific to ACH Direct Debit transactions.\n\nPossible values:\n*  **C01** : Incorrect bank account number.\n*  **C02** : Incorrect transit/routing number.\n*  **C03** : Incorrect transit/routing number and bank account number.\n*  **C04** : Bank account name change.\n*  **C05** : Incorrect payment code.\n*  **C06** : Incorrect bank account number and transit code.\n*  **C07** : Incorrect transit/routing number, bank account number and payment code.\n*  **C09** : Incorrect individual ID number.\n*  **C10** : Incorrect company name.\n*  **C11** : Incorrect company identification.\n*  **C12** : Incorrect company name and company ID.\n\n",
+            "description": "A standard code from the ACH network that specifies the reason for a Notice of Change (e.g., an incorrect account number). This field is specific to ACH Direct Debit transactions.\n\nPossible values:\n*  **C01**: Incorrect bank account number.\n*  **C02**: Incorrect transit/routing number.\n*  **C03**: Incorrect transit/routing number and bank account number.\n*  **C04**: Bank account name change.\n*  **C05**: Incorrect payment code.\n*  **C06**: Incorrect bank account number and transit code.\n*  **C07**: Incorrect transit/routing number, bank account number and payment code.\n*  **C09**: Incorrect individual ID number.\n*  **C10**: Incorrect company name.\n*  **C11**: Incorrect company identification.\n*  **C12**: Incorrect company name and company ID.\n\n",
             "$ref": "#/components/schemas/DirectDebitNoticeOfChangeNotificationRequestDataNocReasonCode"
           }
         },
@@ -258695,6 +258819,13 @@
                 "description": "The list of local and public URLs to send display notifications to when using Terminal API.",
                 "$ref": "#/components/schemas/NotificationUrl"
               },
+              "enabled": {
+                "type": [
+                  "null",
+                  "boolean"
+                ],
+                "description": "Indicates whether the Adyen Terminal API is enabled. Enabling this setting is required for point-of-sale integrations with local or cloud communications and for Mobile (SoftPOS) point-of-sale solutions. Cloud communications also require WebSockets to be enabled by Adyen. See [Terminal API](https://docs.adyen.com/point-of-sale/design-your-integration/terminal-api)."
+              },
               "encryptionKey": {
                 "description": "The key you share with Adyen to secure local communications when using Terminal API.",
                 "$ref": "#/components/schemas/Key"
@@ -258826,6 +258957,13 @@
                 "minLength": 1,
                 "type": "string",
                 "description": "The alternative payment method (such as a QR code wallet) to show as a button on the terminal\u0027s payment screen. This lets customers choose that payment method directly, while they can still select a different one from a list. Specify the [payment method variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen shows a button that lets customers view a list from which they can choose an alternative payment method."
+              },
+              "skipShopperAidSelection": {
+                "type": [
+                  "null",
+                  "boolean"
+                ],
+                "description": "Indicates if the terminal skips the screen where the shopper selects which payment network on the card to use. This applies to cards with multiple \u0027applications\u0027 such as co-badged cards, combo cards, and debit cards in the US. See [card application selection](https://docs.adyen.com/point-of-sale/aid-selection-rules).\n\n* Set to **true** to make the terminal automatically select an application without prompting the shopper. \n* Set to **false** to let the terminal ask the shopper to select an application."
               },
               "transactionLimits": {
                 "$ref": "#/components/schemas/PaymentTransactionLimits"
@@ -302621,7 +302759,7 @@
           "description": "New branch code."
         },
         "reasonCode": {
-          "description": "Notification of Change reason code.\n\nPossible values:\n*  **C01** : Incorrect bank account number.\n*  **C02** : Incorrect transit/routing number.\n*  **C03** : Incorrect transit/routing number and bank account number.\n*  **C04** : Bank account name change.\n*  **C05** : Incorrect payment code.\n*  **C06** : Incorrect bank account number and transit code.\n*  **C07** : Incorrect transit/routing number, bank account number and payment code.\n*  **C09** : Incorrect individual ID number.\n*  **C10** : Incorrect company name.\n*  **C11** : Incorrect company identification.\n*  **C12** : Incorrect company name and company ID.\n\n",
+          "description": "Notification of Change reason code.\n\nPossible values:\n*  **C01**: Incorrect bank account number.\n*  **C02**: Incorrect transit/routing number.\n*  **C03**: Incorrect transit/routing number and bank account number.\n*  **C04**: Bank account name change.\n*  **C05**: Incorrect payment code.\n*  **C06**: Incorrect bank account number and transit code.\n*  **C07**: Incorrect transit/routing number, bank account number and payment code.\n*  **C09**: Incorrect individual ID number.\n*  **C10**: Incorrect company name.\n*  **C11**: Incorrect company identification.\n*  **C12**: Incorrect company name and company ID.\n\n",
           "$ref": "#/components/schemas/AchNotificationOfChangeNotificationRequestDataNocReasonCode"
         }
       },
@@ -303901,7 +304039,7 @@
           "example": "987654321"
         },
         "reasonCode": {
-          "description": "A standard code from the ACH network that specifies the reason for a Notice of Change (e.g., an incorrect account number). This field is specific to ACH Direct Debit transactions.\n\nPossible values:\n*  **C01** : Incorrect bank account number.\n*  **C02** : Incorrect transit/routing number.\n*  **C03** : Incorrect transit/routing number and bank account number.\n*  **C04** : Bank account name change.\n*  **C05** : Incorrect payment code.\n*  **C06** : Incorrect bank account number and transit code.\n*  **C07** : Incorrect transit/routing number, bank account number and payment code.\n*  **C09** : Incorrect individual ID number.\n*  **C10** : Incorrect company name.\n*  **C11** : Incorrect company identification.\n*  **C12** : Incorrect company name and company ID.\n\n",
+          "description": "A standard code from the ACH network that specifies the reason for a Notice of Change (e.g., an incorrect account number). This field is specific to ACH Direct Debit transactions.\n\nPossible values:\n*  **C01**: Incorrect bank account number.\n*  **C02**: Incorrect transit/routing number.\n*  **C03**: Incorrect transit/routing number and bank account number.\n*  **C04**: Bank account name change.\n*  **C05**: Incorrect payment code.\n*  **C06**: Incorrect bank account number and transit code.\n*  **C07**: Incorrect transit/routing number, bank account number and payment code.\n*  **C09**: Incorrect individual ID number.\n*  **C10**: Incorrect company name.\n*  **C11**: Incorrect company identification.\n*  **C12**: Incorrect company name and company ID.\n\n",
           "$ref": "#/components/schemas/DirectDebitNoticeOfChangeNotificationRequestDataNocReasonCode"
         }
       },
